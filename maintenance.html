@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maintenance Report & Laboratory Guidelines | UMT CLMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --color-sage-600: #4A6B5D;
+      --color-sage-700: #3B564B;
+      --color-sage-800: #2F4F4F;
+      --color-cream-50: #FAF9F6;
+      --color-cream-100: #F3F0E6;
+      --color-slateink: #1F2933;
+      --color-border: #E2E0D8;
+    }
+    body {
+      background-color: var(--color-cream-50);
+      color: var(--color-slateink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .page-transition {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="sharedHeader"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 page-transition space-y-10">
+    <!-- Top Page Header -->
+    <div class="border-b border-[#E2E0D8] pb-6">
+      <span class="text-xs font-bold uppercase tracking-wider text-[#4A6B5D]">Compliance & Technical Support</span>
+      <h1 class="text-3xl font-extrabold text-[#1F2933] mt-1">Maintenance Report & Laboratory Guidelines</h1>
+      <p class="text-sm text-slate-600 mt-1">Review mandatory UMT computer laboratory rules and submit technical fault reports directly to FSKM administrators.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column: Laboratory Guidelines (01 - 04 Cards) -->
+      <section class="lg:col-span-6 space-y-4">
+        <div>
+          <h2 class="text-xl font-bold text-[#1F2933]">Laboratory Guidelines</h2>
+          <p class="text-xs text-slate-500 mt-0.5">All students and lecturers must comply with these rules when using FSKM facilities.</p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Card 01 -->
+          <div class="bg-[#F3F0E6] border border-[#CFE0D7] rounded-2xl p-5 shadow-2xs">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-[#3B564B] text-white font-display font-bold text-xs">01</span>
+              <h3 class="font-bold text-[#1F2933] text-base">QR Code Scanning Procedure</h3>
+            </div>
+            <ol class="text-xs sm:text-sm text-slate-700 space-y-1.5 pl-1 list-decimal list-inside">
+              <li>Locate the official UMT QR code sticker displayed at your workstation.</li>
+              <li>Scan the QR code using your smartphone camera or QR scanner app.</li>
+              <li>Open the check-in page and verify the Laboratory and Computer ID.</li>
+              <li>Submit your attendance confirmation before starting your session.</li>
+            </ol>
+          </div>
+
+          <!-- Card 02 -->
+          <div class="bg-white border border-[#E2E0D8] rounded-2xl p-5 shadow-2xs">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 font-display font-bold text-xs">02</span>
+              <h3 class="font-bold text-[#1F2933] text-base">Food & Drink Restrictions</h3>
+            </div>
+            <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 pl-1 list-disc list-inside">
+              <li>No food or drinks are permitted inside any FSKM computer laboratory.</li>
+              <li>Keep desks, keyboards, and workstations clean and tidy after use.</li>
+              <li>Notify laboratory staff immediately if any spill occurs.</li>
+            </ul>
+          </div>
+
+          <!-- Card 03 -->
+          <div class="bg-white border border-[#E2E0D8] rounded-2xl p-5 shadow-2xs">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 font-display font-bold text-xs">03</span>
+              <h3 class="font-bold text-[#1F2933] text-base">Personal Belongings Rules</h3>
+            </div>
+            <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 pl-1 list-disc list-inside">
+              <li>Store bags in designated racks and keep walkways clear at all times.</li>
+              <li>Do not leave personal items or devices unattended.</li>
+              <li>Sign out of accounts and take all belongings before leaving.</li>
+            </ul>
+          </div>
+
+          <!-- Card 04 -->
+          <div class="bg-white border border-[#E2E0D8] rounded-2xl p-5 shadow-2xs">
+            <div class="flex items-center gap-3 mb-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-[#E8F0EC] text-[#2F4F4F] font-display font-bold text-xs">04</span>
+              <h3 class="font-bold text-[#1F2933] text-base">Responsible Laboratory Use</h3>
+            </div>
+            <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 pl-1 list-disc list-inside">
+              <li>Use computers strictly for approved learning, teaching, or research activities.</li>
+              <li>Do not alter system settings or install unauthorized software.</li>
+              <li>Report equipment faults promptly via the Maintenance Report form.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Submit Maintenance Report Form -->
+      <section class="lg:col-span-6 bg-white border border-[#E2E0D8] rounded-2xl p-6 sm:p-8 shadow-2xs space-y-5">
+        <div>
+          <h2 class="text-xl font-bold text-[#1F2933]">Submit Maintenance Report</h2>
+          <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Report a damaged computer or technical problem so the FSKM technical team can follow up.</p>
+        </div>
+
+        <form onsubmit="submitFaultReport(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-[#1F2933] mb-1.5">Laboratory Location *</label>
+              <select id="reportLabSelect" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#4A6B5D] focus:bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#1F2933] mb-1.5">Computer ID *</label>
+              <input type="text" id="reportPcId" required placeholder="E.G. LAB01-PC012"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm uppercase focus:outline-none focus:border-[#4A6B5D] focus:bg-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-[#1F2933] mb-1.5">Problem Category *</label>
+            <select id="reportCategory" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#4A6B5D] focus:bg-white">
+              <option value="">Select a problem category...</option>
+              <option value="Power / Display Issue">Power / Display Issue (PC won't boot, monitor blank)</option>
+              <option value="Peripherals (Keyboard/Mouse)">Peripherals (Keyboard, mouse, or USB port faulty)</option>
+              <option value="Software / OS Error">Software / OS Error (Missing compiler, system error)</option>
+              <option value="Network / Internet">Network / Internet (No LAN connection, slow network)</option>
+              <option value="Other Facility Issue">Other Facility Issue (Projector, air-conditioning)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-[#1F2933] mb-1.5">Problem Description *</label>
+            <textarea id="reportDesc" rows="4" required placeholder="Describe the issue, any error messages shown, and when it occurred..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#4A6B5D] focus:bg-white"></textarea>
+          </div>
+
+          <!-- Checkbox to flag workstation -->
+          <div class="flex items-center gap-2.5 pt-1">
+            <input type="checkbox" id="flagMaintenanceCheck" checked class="w-4 h-4 rounded accent-[#3B564B] cursor-pointer" />
+            <label for="flagMaintenanceCheck" class="text-xs text-slate-600 cursor-pointer">
+              Flag matching workstation as <strong class="text-[#1F2933]">Under Maintenance</strong> in Computer Availability
+            </label>
+          </div>
+
+          <!-- Before you submit info box -->
+          <div class="p-4 rounded-xl bg-[#F3F0E6] border border-[#E2E0D8] text-xs text-slate-600 space-y-1.5">
+            <div class="font-bold text-[#1F2933] flex items-center gap-1.5">
+              <i class="fa-solid fa-clipboard-check text-[#4A6B5D]"></i>
+              <span>Before you submit:</span>
+            </div>
+            <ul class="space-y-1 pl-1">
+              <li>• Check the physical Computer ID label on the workstation.</li>
+              <li>• For urgent safety concerns, stop using the equipment and notify laboratory staff.</li>
+            </ul>
+          </div>
+
+          <div class="flex items-center gap-3 pt-2">
+            <button type="submit" class="px-6 py-3 rounded-xl bg-[#3B564B] hover:bg-[#2F4F4F] text-white text-sm font-semibold transition shadow-2xs">
+              Submit Report
+            </button>
+            <button type="reset" class="px-5 py-3 rounded-xl border border-[#E2E0D8] hover:bg-[#FAF9F6] text-slate-600 text-sm font-semibold transition">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div id="sharedFooter"></div>
+
+  <!-- Standalone-Safe + Multi-Page Shared Logic -->
+  <script>
+    (function bootstrapMaintenancePage() {
+      const STORAGE_KEY = 'umt_clms_multipage_v1';
+      const USER_SESSION_KEY = 'umt_clms_current_user_v1';
+
+      const DEFAULT_DATA = {
+        laboratories: [
+          { id: 'LAB-01', name: 'Computer Laboratory 1' },
+          { id: 'LAB-02', name: 'Computer Laboratory 2' },
+          { id: 'LAB-03', name: 'Computer Laboratory 3' },
+          { id: 'LAB-04', name: 'Multimedia Laboratory' },
+          { id: 'LAB-05', name: 'Programming Laboratory 1' },
+          { id: 'LAB-06', name: 'Programming Laboratory 2' },
+          { id: 'LAB-07', name: 'Open Access Laboratory' }
+        ],
+        computers: [
+          { id: 'LAB01-PC001', labId: 'LAB-01', labName: 'Computer Laboratory 1', status: 'Available' },
+          { id: 'LAB01-PC012', labId: 'LAB-01', labName: 'Computer Laboratory 1', status: 'Under Maintenance' },
+          { id: 'LAB02-PC018', labId: 'LAB-02', labName: 'Computer Laboratory 2', status: 'Under Maintenance' }
+        ],
+        reports: [
+          { id: 'RPT-001', labName: 'Computer Laboratory 1', computerId: 'LAB01-PC012', category: 'Power / Display Issue', description: 'Computer does not power on.', reportedBy: 'Asna Syamimi (Student)', date: '2026-12-06', status: 'In Progress' }
+        ]
+      };
+
+      if (typeof window.getState !== 'function') {
+        window.getState = function () {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && Array.isArray(parsed.laboratories)) return parsed;
+            }
+          } catch (e) {}
+          return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        };
+      }
+
+      if (typeof window.saveState !== 'function') {
+        window.saveState = function (st) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+        };
+      }
+
+      if (typeof window.getCurrentUser !== 'function') {
+        window.getCurrentUser = function () {
+          try {
+            const raw = localStorage.getItem(USER_SESSION_KEY);
+            if (raw) return JSON.parse(raw);
+          } catch (e) {}
+          return null;
+        };
+      }
+
+      if (typeof window.showToast !== 'function') {
+        window.showToast = function (message, type = 'success') {
+          let container = document.getElementById('toastContainer');
+          if (!container) {
+            container = document.createElement('div');
+            container.id = 'toastContainer';
+            container.className = 'fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0';
+            document.body.appendChild(container);
+          }
+          const colors = {
+            success: 'bg-[#2F4F4F] text-white border-[#3B564B]',
+            info: 'bg-slate-800 text-white border-slate-700',
+            warning: 'bg-amber-700 text-white border-amber-600',
+            error: 'bg-rose-700 text-white border-rose-600'
+          };
+          const toast = document.createElement('div');
+          toast.className = `pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm page-transition ${colors[type] || colors.info}`;
+          toast.innerHTML = `<i class="fa-solid fa-circle-check mt-0.5"></i><div class="flex-1 font-medium">${message}</div>`;
+          container.appendChild(toast);
+          setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 250);
+          }, 3000);
+        };
+      }
+
+      // Render Shared Header & Footer if standalone
+      const user = getCurrentUser();
+      const headerEl = document.getElementById('sharedHeader');
+      if (headerEl && !headerEl.innerHTML.trim()) {
+        headerEl.innerHTML = `
+          <div class="bg-[#2F4F4F] text-[#FAF9F6] text-xs py-2 px-4 sm:px-6 lg:px-8 border-b border-[#3B564B]">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span class="font-medium tracking-wide">UNIVERSITI MALAYSIA TERENGGANU (UMT)</span>
+                <span class="hidden sm:inline text-emerald-200">| Faculty of Computer Science and Mathematics (FSKM)</span>
+              </div>
+              <div>Viewing as: <strong class="text-white">${user ? `${user.name} (${user.role})` : 'Guest Visitor'}</strong></div>
+            </div>
+          </div>
+          <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E0D8] shadow-2xs">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+              <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#4A6B5D] text-white flex items-center justify-center font-display font-extrabold text-sm">UMT</div>
+                <div>
+                  <div class="font-display font-bold text-[#1F2933] text-sm sm:text-base leading-tight">Computer Lab Management</div>
+                  <div class="text-[11px] text-slate-500 font-medium">FSKM Laboratory Portal</div>
+                </div>
+              </a>
+              <nav class="hidden md:flex items-center gap-1 text-xs font-semibold">
+                <a href="index.html" class="px-3 py-2 rounded-xl text-slate-600 hover:bg-[#F3F0E6]">Home</a>
+                <a href="about.html" class="px-3 py-2 rounded-xl text-slate-600 hover:bg-[#F3F0E6]">About & Contact</a>
+                <a href="labs.html" class="px-3 py-2 rounded-xl text-slate-600 hover:bg-[#F3F0E6]">Labs & Availability</a>
+                <a href="booking.html" class="px-3 py-2 rounded-xl text-slate-600 hover:bg-[#F3F0E6]">Booking & My Bookings</a>
+                <a href="maintenance.html" class="px-3 py-2 rounded-xl bg-[#E8F0EC] text-[#1F3333]">Maintenance & Guidelines</a>
+              </nav>
+            </div>
+          </header>
+        `;
+      }
+
+      const footerEl = document.getElementById('sharedFooter');
+      if (footerEl && !footerEl.innerHTML.trim()) {
+        footerEl.innerHTML = `
+          <footer class="bg-white border-t border-[#E2E0D8] mt-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+              <span><strong>UMT Computer Laboratory Management System</strong> • Faculty of Computer Science and Mathematics (FSKM)</span>
+              <span>lab.fskm@umt.edu.my • +609-668 3320</span>
+            </div>
+          </footer>
+        `;
+      }
+    })();
+
+    // Populate Laboratory Dropdown & Pre-fill URL Parameters
+    const state = getState();
+    const labSel = document.getElementById('reportLabSelect');
+    labSel.innerHTML = `<option value="">Select a laboratory...</option>` +
+      state.laboratories.map(l => `<option value="${l.name}">${l.name}</option>`).join('');
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('lab')) labSel.value = params.get('lab');
+    if (params.get('pc')) document.getElementById('reportPcId').value = params.get('pc');
+
+    function submitFaultReport(e) {
+      e.preventDefault();
+      const currentState = getState();
+      const user = getCurrentUser();
+      const labName = labSel.value;
+      const computerId = document.getElementById('reportPcId').value.trim().toUpperCase();
+      const category = document.getElementById('reportCategory').value;
+      const description = document.getElementById('reportDesc').value.trim();
+      const autoFlag = document.getElementById('flagMaintenanceCheck').checked;
+
+      if (!currentState.reports) currentState.reports = [];
+      const newId = 'RPT-' + String(currentState.reports.length + 1).padStart(3, '0');
+
+      currentState.reports.unshift({
+        id: newId,
+        labName,
+        computerId,
+        category,
+        description,
+        reportedBy: user ? `${user.name} (${user.role})` : 'FSKM Student (Guest)',
+        date: '2026-12-11',
+        status: 'Submitted'
+      });
+
+      if (autoFlag && Array.isArray(currentState.computers)) {
+        const pc = currentState.computers.find(c => c.id.toUpperCase() === computerId);
+        if (pc) pc.status = 'Under Maintenance';
+      }
+
+      saveState(currentState);
+      e.target.reset();
+      showToast(`Maintenance Report ${newId} submitted! FSKM technical staff will follow up.`, 'success');
+    }
+  </script>
+</body>
+</html>

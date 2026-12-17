@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratory Booking & My Bookings | UMT CLMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --color-sage-600: #4A6B5D;
+      --color-sage-700: #3B564B;
+      --color-sage-800: #2F4F4F;
+      --color-cream-50: #FAF9F6;
+      --color-cream-100: #F3F0E6;
+      --color-slateink: #1F2933;
+      --color-border: #E2E0D8;
+    }
+    body {
+      background-color: var(--color-cream-50);
+      color: var(--color-slateink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .page-transition {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="sharedHeader"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 page-transition space-y-10">
+    <!-- Top Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E2E0D8] pb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#4A6B5D]">Laboratory Reservations</span>
+        <h1 class="text-3xl font-extrabold text-[#1F2933] mt-1">Laboratory Booking & My Bookings</h1>
+        <p class="text-sm text-slate-600 mt-1">Pick a date on the interactive calendar, submit a reservation request, and track your booking status.</p>
+      </div>
+      <div id="authBannerAction"></div>
+    </div>
+
+    <!-- Schedule Explorer Calendar + Reservation Details Form -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left: Schedule Explorer Calendar -->
+      <div id="calendarWidget" class="lg:col-span-5 bg-white border border-[#E2E0D8] rounded-2xl p-6 shadow-2xs space-y-4"></div>
+
+      <!-- Right: Reservation Details Form -->
+      <div class="lg:col-span-7 bg-white border border-[#E2E0D8] rounded-2xl p-6 sm:p-8 shadow-2xs">
+        <div class="mb-5">
+          <h2 class="text-xl font-bold text-[#1F2933]">Reservation Details</h2>
+          <p class="text-xs text-slate-500 mt-0.5">All fields are required. Bookings are subject to laboratory staff review.</p>
+        </div>
+
+        <form onsubmit="submitBooking(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-[#1F2933] mb-1.5">Select Laboratory *</label>
+              <select id="bookingLabSelect" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#4A6B5D] focus:bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#1F2933] mb-1.5">Booking Date *</label>
+              <input type="date" id="bookingDate" required value="2026-12-22" onchange="selectedDate=this.value; renderCalendar();"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#4A6B5D] focus:bg-white" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-[#1F2933] mb-1.5">Start Time *</label>
+              <select id="bookingStartTime" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#4A6B5D]">
+                <option value="08:00">08:00 AM</option>
+                <option value="09:00" selected>09:00 AM</option>
+                <option value="10:00">10:00 AM</option>
+                <option value="11:00">11:00 AM</option>
+                <option value="14:00">02:00 PM</option>
+                <option value="15:00">03:00 PM</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#1F2933] mb-1.5">End Time *</label>
+              <select id="bookingEndTime" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#4A6B5D]">
+                <option value="10:00">10:00 AM</option>
+                <option value="11:00" selected>11:00 AM</option>
+                <option value="12:00">12:00 PM</option>
+                <option value="13:00">01:00 PM</option>
+                <option value="16:00">04:00 PM</option>
+                <option value="17:00">05:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-[#1F2933] mb-1.5">Purpose of Booking *</label>
+              <input type="text" id="bookingPurpose" required placeholder="e.g. Programming tutorial / FYP testing"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#4A6B5D] focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#1F2933] mb-1.5">Participants *</label>
+              <input type="number" id="bookingParticipants" min="1" max="100" required placeholder="e.g. 30"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#4A6B5D] focus:bg-white" />
+            </div>
+          </div>
+
+          <!-- Info Note Banner -->
+          <div class="p-3.5 rounded-xl bg-[#F3F0E6] border border-[#E2E0D8] text-xs text-slate-600 flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-[#4A6B5D]"></i>
+            <span>Check the laboratory capacity and ensure end time is later than start time before submitting.</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="submit" class="px-6 py-3 rounded-xl bg-[#4A6B5D] hover:bg-[#3B564B] text-white text-sm font-semibold transition shadow-2xs">
+              Submit Booking Request
+            </button>
+            <button type="button" onclick="clearBookingForm()" class="px-5 py-3 rounded-xl border border-[#E2E0D8] hover:bg-[#FAF9F6] text-slate-600 text-sm font-semibold transition">
+              Clear Form
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Bottom Section: My Bookings -->
+    <section id="myBookingsSection" class="pt-6 border-t border-[#E2E0D8] space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-[#1F2933]">My Bookings</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Review laboratory reservations and track their approval status.</p>
+        </div>
+
+        <!-- Pill Filter Buttons (All, Pending, Approved, Rejected) -->
+        <div id="statusPillBar" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+
+      <div class="bg-white border border-[#E2E0D8] rounded-2xl overflow-hidden shadow-2xs">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#F3F0E6] border-b border-[#E2E0D8] text-xs font-bold uppercase text-slate-600">
+                <th class="py-3.5 px-5">Booking ID</th>
+                <th class="py-3.5 px-5">Laboratory</th>
+                <th class="py-3.5 px-5">Date & Time</th>
+                <th class="py-3.5 px-5">Purpose</th>
+                <th class="py-3.5 px-5 text-right sm:text-left">Status</th>
+              </tr>
+            </thead>
+            <tbody id="myBookingsBody" class="divide-y divide-[#E2E0D8] text-sm"></tbody>
+          </table>
+        </div>
+        <div class="px-5 py-3.5 bg-[#FAF9F6] border-t border-[#E2E0D8] text-xs text-slate-600">
+          <strong>Understanding your booking status:</strong>
+          <span class="ml-1">Pending = awaiting staff review • Approved = reservation confirmed • Rejected = choose another time slot and submit a new request.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="sharedFooter"></div>
+
+  <!-- Standalone-Safe + Multi-Page Shared Logic -->
+  <script>
+    (function bootstrapBookingPage() {
+      const STORAGE_KEY = 'umt_clms_multipage_v1';
+      const USER_SESSION_KEY = 'umt_clms_current_user_v1';
+
+      const DEFAULT_DATA = {
+        laboratories: [
+          { id: 'LAB-01', name: 'Computer Laboratory 1', location: 'Academic Block A, Level 1', capacity: 40 },
+          { id: 'LAB-02', name: 'Computer Laboratory 2', location: 'Academic Block A, Level 2', capacity: 40 },
+          { id: 'LAB-03', name: 'Computer Laboratory 3', location: 'Academic Block B, Level 1', capacity: 32 },
+          { id: 'LAB-04', name: 'Multimedia Laboratory', location: 'Academic Block B, Level 2', capacity: 30 },
+          { id: 'LAB-05', name: 'Programming Laboratory 1', location: 'Academic Block C, Level 1', capacity: 40 },
+          { id: 'LAB-06', name: 'Programming Laboratory 2', location: 'Academic Block C, Level 1', capacity: 36 },
+          { id: 'LAB-07', name: 'Open Access Laboratory', location: 'Academic Block C, Level 2', capacity: 24 }
+        ],
+        bookings: [
+          { id: 'BKG-001', userId: 'USR-001', userName: 'Asna Syamimi (S79437)', userRole: 'Student', labId: 'LAB-01', labName: 'Computer Laboratory 1', date: '2026-12-14', time: '09:00 - 11:00', purpose: 'CSF3133 Web UI Group Project Discussion', participants: 28, status: 'Pending' },
+          { id: 'BKG-002', userId: 'USR-003', userName: 'Dr. Siti Rahman', userRole: 'Lecturer', labId: 'LAB-02', labName: 'Computer Laboratory 2', date: '2026-12-15', time: '14:00 - 16:00', purpose: 'Database Systems Practical Lab Session', participants: 38, status: 'Approved' },
+          { id: 'BKG-003', userId: 'USR-002', userName: 'Amir Hakim (S78910)', userRole: 'Student', labId: 'LAB-03', labName: 'Computer Laboratory 3', date: '2026-12-16', time: '10:00 - 12:00', purpose: 'FYP Software Testing & Benchmarking', participants: 15, status: 'Rejected' },
+          { id: 'BKG-004', userId: 'USR-003', userName: 'Dr. Siti Rahman', userRole: 'Lecturer', labId: 'LAB-04', labName: 'Multimedia Laboratory', date: '2026-12-18', time: '09:00 - 11:00', purpose: 'Interactive Media & UI Prototyping Workshop', participants: 25, status: 'Pending' },
+          { id: 'BKG-005', userId: 'USR-001', userName: 'Asna Syamimi (S79437)', userRole: 'Student', labId: 'LAB-05', labName: 'Programming Laboratory 1', date: '2026-12-20', time: '11:00 - 13:00', purpose: 'Algorithm & Data Structure Revision Clinic', participants: 30, status: 'Approved' }
+        ]
+      };
+
+      if (typeof window.getState !== 'function') {
+        window.getState = function () {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && Array.isArray(parsed.bookings) && Array.isArray(parsed.laboratories)) return parsed;
+            }
+          } catch (e) {}
+          return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        };
+      }
+
+      if (typeof window.saveState !== 'function') {
+        window.saveState = function (st) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+        };
+      }
+
+      if (typeof window.getCurrentUser !== 'function') {
+        window.getCurrentUser = function () {
+          try {
+            const raw = localStorage.getItem(USER_SESSION_KEY);
+            if (raw) return JSON.parse(raw);
+          } catch (e) {}
+          return null;
+        };
+      }
+
+      if (typeof window.getStatusBadge !== 'function') {
+        window.getStatusBadge = function (status) {
+          const map = {
+            'Pending': 'bg-amber-50 text-amber-700 border-amber-200',
+            'Approved': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            'Rejected': 'bg-rose-50 text-rose-700 border-rose-200'
+          };
+          const cls = map[status] || 'bg-slate-100 text-slate-700 border-slate-200';
+          return `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${cls}">${status}</span>`;
+        };
+      }
+
+      if (typeof window.showToast !== 'function') {
+        window.showToast = function (message, type = 'success') {
+          let container = document.getElementById('toastContainer');
+          if (!container) {
+            container = document.createElement('div');
+            container.id = 'toastContainer';
+            container.className = 'fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0';
+            document.body.appendChild(container);
+          }
+          const colors = {
+            success: 'bg-[#2F4F4F] text-white border-[#3B564B]',
+            info: 'bg-slate-800 text-white border-slate-700',
+            warning: 'bg-amber-700 text-white border-amber-600',
+            error: 'bg-rose-700 text-white border-rose-600'
+          };
+          const toast = document.createElement('div');
+          toast.className = `pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm page-transition ${colors[type] || colors.info}`;
+          toast.innerHTML = `<i class="fa-solid fa-circle-info mt-0.5"></i><div class="flex-1 font-medium">${message}</div>`;
+          container.appendChild(toast);
+          setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 250);
+          }, 3000);
+        };
+      }
+
+      // Render Top Sign-in Pill matching screenshot
+      const user = getCurrentUser();
+      const authActionEl = document.getElementById('authBannerAction');
+      if (authActionEl) {
+        if (user) {
+          authActionEl.innerHTML = `
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E8F0EC] border border-[#CFE0D7] text-[#1F3333] text-xs font-semibold">
+              <i class="fa-solid fa-circle-user text-[#4A6B5D]"></i>
+              <span>Signed in: ${user.name} (${user.role})</span>
+            </div>
+          `;
+        } else {
+          authActionEl.innerHTML = `
+            <a href="login.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 text-xs font-semibold transition">
+              <i class="fa-solid fa-user-lock"></i>
+              <span>Sign in as Student/Lecturer</span>
+            </a>
+          `;
+        }
+      }
+
+      // Render Shared Header & Footer if app.js wasn't loaded
+      const headerEl = document.getElementById('sharedHeader');
+      if (headerEl && !headerEl.innerHTML.trim()) {
+        headerEl.innerHTML = `
+          <div class="bg-[#2F4F4F] text-[#FAF9F6] text-xs py-2 px-4 sm:px-6 lg:px-8 border-b border-[#3B564B]">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span class="font-medium tracking-wide">UNIVERSITI MALAYSIA TERENGGANU (UMT)</span>
+                <span class="hidden sm:inline text-emerald-200">| Faculty of Computer Science and Mathematics (FSKM)</span>
+              </div>
+              <div>Viewing as: <strong class="text-white">${user ? `${user.name} (${user.role})` : 'Guest Visitor'}</strong></div>
+            </div>
+          </div>
+          <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E0D8] shadow-2xs">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+              <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#4A6B5D] text-white flex items-center justify-center font-display font-extrabold text-sm">UMT</div>
+                <div>
+                  <div class="font-display font-bold text-[#1F2933] text-sm sm:text-base leading-tight">Computer Lab Management</div>
+                  <div class="text-[11px] text-slate-500 font-medium">FSKM Laboratory Portal</div>
+                </div>
+              </a>
+              <nav class="hidden md:flex items-center gap-1 text-xs font-semibold">
+                <a href="index.html" class="px-3 py-2 rounded-xl text-slate-600 hover:bg-[#F3F0E6]">Home</a>
+                <a href="about.html" class="px-3 py-2 rounded-xl text-slate-600 hover:bg-[#F3F0E6]">About & Contact</a>
+                <a href="labs.html" class="px-3 py-2 rounded-xl text-slate-600 hover:bg-[#F3F0E6]">Labs & Availability</a>
+                <a href="booking.html" class="px-3 py-2 rounded-xl bg-[#E8F0EC] text-[#1F3333]">Booking & My Bookings</a>
+                <a href="maintenance.html" class="px-3 py-2 rounded-xl text-slate-600 hover:bg-[#F3F0E6]">Maintenance & Guidelines</a>
+              </nav>
+            </div>
+          </header>
+        `;
+      }
+
+      const footerEl = document.getElementById('sharedFooter');
+      if (footerEl && !footerEl.innerHTML.trim()) {
+        footerEl.innerHTML = `
+          <footer class="bg-white border-t border-[#E2E0D8] mt-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+              <span><strong>UMT Computer Laboratory Management System</strong> • Faculty of Computer Science and Mathematics (FSKM)</span>
+              <span>lab.fskm@umt.edu.my • +609-668 3320</span>
+            </div>
+          </footer>
+        `;
+      }
+    })();
+
+    // Calendar & Booking Interactive Logic
+    let calYear = 2026;
+    let calMonth = 11; // December 2026 (0-indexed)
+    let selectedDate = '2026-12-22';
+    let activeStatusFilter = 'ALL';
+
+    const initialState = getState();
+    document.getElementById('bookingLabSelect').innerHTML =
+      `<option value="">Choose a laboratory...</option>` +
+      initialState.laboratories.map(l => `<option value="${l.id}">${l.name} (Cap: ${l.capacity})</option>`).join('');
+
+    function changeMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar();
+    }
+
+    function pickCalDay(dateStr) {
+      selectedDate = dateStr;
+      document.getElementById('bookingDate').value = dateStr;
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const state = getState();
+      const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const firstDay = new Date(calYear, calMonth, 1).getDay();
+      const totalDays = new Date(calYear, calMonth + 1, 0).getDate();
+
+      let cells = '';
+      for (let i = 0; i < firstDay; i++) {
+        cells += `<div class="h-11 rounded-xl bg-transparent"></div>`;
+      }
+
+      for (let d = 1; d <= totalDays; d++) {
+        const key = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const list = state.bookings.filter(b => b.date === key);
+        const isSelected = key === selectedDate;
+        const hasApproved = list.some(b => b.status === 'Approved');
+        const hasPending = list.some(b => b.status === 'Pending');
+        const hasRejected = list.some(b => b.status === 'Rejected');
+
+        let dotHtml = '';
+        if (list.length > 0) {
+          dotHtml = `<div class="flex items-center justify-center gap-1 mt-0.5">
+            ${hasApproved ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-emerald-600'}"></span>` : ''}
+            ${hasPending ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-amber-500'}"></span>` : ''}
+            ${!hasApproved && !hasPending && hasRejected ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-rose-500'}"></span>` : ''}
+          </div>`;
+        }
+
+        cells += `
+          <button type="button" onclick="pickCalDay('${key}')"
+            class="h-11 rounded-xl border text-xs font-semibold flex flex-col items-center justify-center transition ${
+              isSelected
+                ? 'bg-[#3B564B] text-white border-[#2F4F4F] shadow-xs'
+                : list.length > 0
+                  ? 'bg-[#F3F0E6] hover:bg-[#E8F0EC] text-[#1F2933] border-[#CFE0D7]'
+                  : 'bg-white hover:bg-[#FAF9F6] text-slate-700 border-[#E2E0D8]'
+            }">
+            <span>${d}</span>
+            ${dotHtml}
+          </button>
+        `;
+      }
+
+      const dayBookings = state.bookings.filter(b => b.date === selectedDate);
+      document.getElementById('calendarWidget').innerHTML = `
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#4A6B5D]">Schedule Explorer</span>
+            <h3 class="text-lg font-bold text-[#1F2933]">${monthNames[calMonth]} ${calYear}</h3>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="changeMonth(-1)" class="w-8 h-8 rounded-lg border border-[#E2E0D8] hover:bg-[#F3F0E6] flex items-center justify-center text-slate-600" aria-label="Previous Month">
+              <i class="fa-solid fa-chevron-left text-xs"></i>
+            </button>
+            <button type="button" onclick="changeMonth(1)" class="w-8 h-8 rounded-lg border border-[#E2E0D8] hover:bg-[#F3F0E6] flex items-center justify-center text-slate-600" aria-label="Next Month">
+              <i class="fa-solid fa-chevron-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-400 uppercase pt-1">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1.5">
+          ${cells}
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-[11px] text-slate-500 pt-2 border-t border-[#E2E0D8]">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span> Approved Slot</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span> Pending Request</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#3B564B]"></span> Selected Date</span>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-[#F3F0E6] border border-[#E2E0D8] text-xs space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-[#1F2933]">Bookings on ${selectedDate}</span>
+            <span class="text-slate-500 font-medium">${dayBookings.length} record(s)</span>
+          </div>
+          ${dayBookings.length === 0 ? `
+            <p class="text-slate-500">No existing reservations recorded on this date. Available to request.</p>
+          ` : `
+            <div class="space-y-1.5">
+              ${dayBookings.map(b => `
+                <div class="p-2.5 rounded-lg bg-white border border-[#E2E0D8] flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-bold text-[#1F2933]">${b.labName}</p>
+                    <p class="text-[11px] text-slate-500">${b.time} • ${b.purpose}</p>
+                  </div>
+                  ${getStatusBadge(b.status)}
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function clearBookingForm() {
+      document.getElementById('bookingLabSelect').value = '';
+      document.getElementById('bookingPurpose').value = '';
+      document.getElementById('bookingParticipants').value = '';
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const state = getState();
+      const labId = document.getElementById('bookingLabSelect').value;
+      const lab = state.laboratories.find(l => l.id === labId);
+      const date = document.getElementById('bookingDate').value;
+      const start = document.getElementById('bookingStartTime').value;
+      const end = document.getElementById('bookingEndTime').value;
+      const purpose = document.getElementById('bookingPurpose').value.trim();
+      const participants = Number(document.getElementById('bookingParticipants').value);
+
+      if (!lab) return;
+      if (end <= start) {
+        showToast('End time must be later than start time.', 'error');
+        return;
+      }
+      if (participants > lab.capacity) {
+        showToast(`Participants (${participants}) exceed ${lab.name} capacity (${lab.capacity}).`, 'warning');
+        return;
+      }
+
+      const user = getCurrentUser();
+      const newId = 'BKG-' + String(state.bookings.length + 1).padStart(3, '0');
+
+      state.bookings.unshift({
+        id: newId,
+        userId: user ? user.id : 'USR-001',
+        userName: user ? `${user.name} (${user.matricOrStaffId})` : 'Asna Syamimi (S79437)',
+        userRole: user ? user.role : 'Student',
+        labId: lab.id,
+        labName: lab.name,
+        date,
+        time: `${start} - ${end}`,
+        purpose,
+        participants,
+        status: 'Pending'
+      });
+
+      saveState(state);
+      clearBookingForm();
+      selectedDate = date;
+      showToast(`Booking ${newId} submitted! Status is now Pending.`, 'success');
+      renderCalendar();
+      renderMyBookings();
+    }
+
+    function setStatusFilter(status) {
+      activeStatusFilter = status;
+      renderMyBookings();
+    }
+
+    function renderMyBookings() {
+      const state = getState();
+
+      // Render pill filter buttons matching screenshot
+      const pills = [
+        { key: 'ALL', label: 'All' },
+        { key: 'Pending', label: 'Pending' },
+        { key: 'Approved', label: 'Approved' },
+        { key: 'Rejected', label: 'Rejected' }
+      ];
+      document.getElementById('statusPillBar').innerHTML = pills.map(p => `
+        <button type="button" onclick="setStatusFilter('${p.key}')"
+          class="px-4 py-1.5 rounded-full text-xs font-semibold border transition ${
+            activeStatusFilter === p.key
+              ? 'bg-[#3B564B] text-white border-[#3B564B] shadow-2xs'
+              : 'bg-white text-slate-600 border-[#E2E0D8] hover:bg-[#F3F0E6]'
+          }">
+          ${p.label}
+        </button>
+      `).join('');
+
+      const list = state.bookings.filter(b => activeStatusFilter === 'ALL' || b.status === activeStatusFilter);
+      const tbody = document.getElementById('myBookingsBody');
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-500 text-xs">No booking records match this status filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(b => `
+        <tr class="hover:bg-[#FAF9F6] transition">
+          <td class="py-4 px-5 font-bold text-[#1F2933] text-xs">${b.id}</td>
+          <td class="py-4 px-5">
+            <div class="font-bold text-[#1F2933]">${b.labName}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${b.participants} participants • ${b.userName}</div>
+          </td>
+          <td class="py-4 px-5">
+            <div class="font-semibold text-[#1F2933] text-xs">${b.date}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${b.time}</div>
+          </td>
+          <td class="py-4 px-5 text-xs text-slate-600">${b.purpose}</td>
+          <td class="py-4 px-5">${getStatusBadge(b.status)}</td>
+        </tr>
+      `).join('');
+    }
+
+    renderCalendar();
+    renderMyBookings();
+  </script>
+</body>
+</html>

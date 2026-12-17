@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login & Register | UMT CLMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --color-sage-600: #4A6B5D;
+      --color-sage-700: #3B564B;
+      --color-sage-800: #2F4F4F;
+      --color-cream-50: #FAF9F6;
+      --color-cream-100: #F3F0E6;
+      --color-slateink: #1F2933;
+      --color-border: #E2E0D8;
+    }
+    body {
+      background-color: var(--color-cream-50);
+      color: var(--color-slateink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .page-transition {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="sharedHeader"></div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 page-transition">
+    <div class="max-w-md mx-auto">
+      <div class="bg-white border border-[#E2E0D8] rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+        <!-- UMT Header -->
+        <div class="text-center space-y-2">
+          <div class="w-14 h-14 rounded-2xl bg-[#3B564B] text-white font-display font-extrabold text-lg flex items-center justify-center mx-auto shadow-xs">
+            UMT
+          </div>
+          <h1 class="text-2xl font-extrabold text-[#1F2933]">UMT Laboratory Portal</h1>
+          <p class="text-xs text-slate-500">Sign in or register for Student, Lecturer, or Staff/Admin access</p>
+        </div>
+
+        <!-- Sign In / Register Account Tab Switcher -->
+        <div class="grid grid-cols-2 p-1.5 rounded-xl bg-[#F3F0E6] border border-[#E2E0D8]">
+          <button type="button" id="tabSignInBtn" onclick="switchAuthTab('signin')"
+            class="py-2 rounded-lg text-xs font-bold transition bg-white text-[#1F2933] shadow-2xs">
+            Sign In
+          </button>
+          <button type="button" id="tabRegisterBtn" onclick="switchAuthTab('register')"
+            class="py-2 rounded-lg text-xs font-bold transition text-slate-500 hover:text-[#1F2933]">
+            Register Account
+          </button>
+        </div>
+
+        <!-- SIGN IN PANEL -->
+        <div id="signInPanel" class="space-y-4">
+          <form onsubmit="handleSignIn(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-[#1F2933] mb-1.5">Role</label>
+              <select id="loginRole" onchange="updateLoginPlaceholder()" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#4A6B5D] focus:bg-white">
+                <option value="Student">Student (Matric No. e.g. S79437)</option>
+                <option value="Lecturer">Lecturer (Staff ID e.g. LEC-2041)</option>
+                <option value="Staff">Staff / Admin (Admin ID e.g. STF-001)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-[#1F2933] mb-1.5">ID / UMT Email *</label>
+              <input type="text" id="loginUser" required placeholder="e.g. S79437 or s79437@ocean.umt.edu.my"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#4A6B5D] focus:bg-white" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-[#1F2933] mb-1.5">Password *</label>
+              <input type="password" id="loginPass" required placeholder="Enter your password"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#4A6B5D] focus:bg-white" />
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#3B564B] hover:bg-[#2F4F4F] text-white text-sm font-bold transition shadow-2xs">
+              Sign In to Portal
+            </button>
+          </form>
+
+          <!-- Bottom Pop-Up Register Trigger -->
+          <div class="pt-4 border-t border-[#E2E0D8] text-center space-y-2.5">
+            <p class="text-xs text-slate-500">Prefer a quick pop-up registration form?</p>
+            <button type="button" onclick="openRegisterModal()"
+              class="w-full py-2.5 px-4 rounded-xl bg-[#F3F0E6] hover:bg-[#E8E3D5] border-2 border-[#4A6B5D] text-[#1F2933] text-xs font-bold transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-user-plus text-[#4A6B5D]"></i>
+              <span>Register Account</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- INLINE REGISTER PANEL -->
+        <div id="registerPanel" class="hidden space-y-4">
+          <form onsubmit="handleInlineRegister(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-[#1F2933] mb-1">Select Role (Actor) *</label>
+              <select id="inlineRegRole" onchange="updateRegisterPlaceholder()" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm">
+                <option value="Student">Student</option>
+                <option value="Lecturer">Lecturer</option>
+                <option value="Staff">Staff (Lab Administrator)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#1F2933] mb-1">Full Name *</label>
+              <input type="text" id="inlineRegName" required placeholder="e.g. Ahmad Daniel Bin Rosli"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-[#1F2933] mb-1">Role ID *</label>
+                <input type="text" id="inlineRegId" required placeholder="e.g. S79500"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm uppercase" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#1F2933] mb-1">UMT Email *</label>
+                <input type="email" id="inlineRegEmail" required placeholder="s79500@ocean.umt.edu.my"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-[#1F2933] mb-1">Password *</label>
+                <input type="password" id="inlineRegPass" required minlength="4" placeholder="Create password"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-[#1F2933] mb-1">Confirm Password *</label>
+                <input type="password" id="inlineRegConfirm" required minlength="4" placeholder="Repeat password"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm" />
+              </div>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-[#3B564B] hover:bg-[#2F4F4F] text-white text-sm font-bold transition shadow-2xs mt-1">
+              Complete Registration
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="sharedFooter"></div>
+
+  <!-- Standalone-Safe + Multi-Page Shared Logic -->
+  <script>
+    (function bootstrapLoginPage() {
+      const STORAGE_KEY = 'umt_clms_multipage_v1';
+      const USER_SESSION_KEY = 'umt_clms_current_user_v1';
+
+      const DEFAULT_USERS = [
+        { id: 'USR-001', name: 'Asna Syamimi Binti Zaina', email: 's79437@ocean.umt.edu.my', role: 'Student', matricOrStaffId: 'S79437' },
+        { id: 'USR-002', name: 'Nur Afrin Batrisyia', email: 's78628@ocean.umt.edu.my', role: 'Student', matricOrStaffId: 'S78628' },
+        { id: 'USR-003', name: 'Dr. Siti Rahman', email: 'siti.rahman@umt.edu.my', role: 'Lecturer', matricOrStaffId: 'LEC-2041' },
+        { id: 'USR-004', name: 'Assoc. Prof. Ts. Dr. Wan Nural Jawahir', email: 'wannural@umt.edu.my', role: 'Lecturer', matricOrStaffId: 'LEC-1088' },
+        { id: 'USR-005', name: 'En. Mohd Hafiz (Lab Staff)', email: 'staff.lab@umt.edu.my', role: 'Staff', matricOrStaffId: 'STF-001' }
+      ];
+
+      if (typeof window.getState !== 'function') {
+        window.getState = function () {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && Array.isArray(parsed.users)) return parsed;
+            }
+          } catch (e) {}
+          return { users: JSON.parse(JSON.stringify(DEFAULT_USERS)), activities: [] };
+        };
+      }
+
+      if (typeof window.saveState !== 'function') {
+        window.saveState = function (st) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+        };
+      }
+
+      if (typeof window.setCurrentUser !== 'function') {
+        window.setCurrentUser = function (user) {
+          try {
+            if (user) localStorage.setItem(USER_SESSION_KEY, JSON.stringify(user));
+            else localStorage.removeItem(USER_SESSION_KEY);
+          } catch (e) {}
+        };
+      }
+
+      if (typeof window.showToast !== 'function') {
+        window.showToast = function (message, type = 'success') {
+          let container = document.getElementById('toastContainer');
+          if (!container) {
+            container = document.createElement('div');
+            container.id = 'toastContainer';
+            container.className = 'fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0';
+            document.body.appendChild(container);
+          }
+          const colors = {
+            success: 'bg-[#2F4F4F] text-white border-[#3B564B]',
+            info: 'bg-slate-800 text-white border-slate-700',
+            warning: 'bg-amber-700 text-white border-amber-600',
+            error: 'bg-rose-700 text-white border-rose-600'
+          };
+          const toast = document.createElement('div');
+          toast.className = `pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm page-transition ${colors[type] || colors.info}`;
+          toast.innerHTML = `<i class="fa-solid fa-circle-info mt-0.5"></i><div class="flex-1 font-medium">${message}</div>`;
+          container.appendChild(toast);
+          setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 250);
+          }, 3400);
+        };
+      }
+
+      if (typeof window.openModal !== 'function') {
+        window.openModal = function (title, htmlContent) {
+          let modal = document.getElementById('appModal');
+          if (!modal) {
+            document.body.insertAdjacentHTML('beforeend', `
+              <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4" onclick="if(event.target === this) closeModal()">
+                <div class="bg-white border border-[#E2E0D8] rounded-2xl shadow-xl max-w-lg w-full overflow-hidden page-transition">
+                  <div class="flex items-center justify-between px-6 py-4 bg-[#F3F0E6] border-b border-[#E2E0D8]">
+                    <h3 id="modalTitle" class="text-lg font-bold text-[#1F2933]"></h3>
+                    <button onclick="closeModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:bg-white hover:text-[#1F2933] transition">
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+                  </div>
+                  <div id="modalBody" class="p-6 max-h-[82vh] overflow-y-auto"></div>
+                </div>
+              </div>
+            `);
+            modal = document.getElementById('appModal');
+          }
+          document.getElementById('modalTitle').textContent = title;
+          document.getElementById('modalBody').innerHTML = htmlContent;
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        };
+      }
+
+      if (typeof window.closeModal !== 'function') {
+        window.closeModal = function () {
+          const modal = document.getElementById('appModal');
+          if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }
+        };
+      }
+
+      // Render Shared Header & Footer
+      const headerEl = document.getElementById('sharedHeader');
+      if (headerEl && !headerEl.innerHTML.trim()) {
+        headerEl.innerHTML = `
+          <div class="bg-[#2F4F4F] text-[#FAF9F6] text-xs py-2 px-4 sm:px-6 lg:px-8 border-b border-[#3B564B]">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span class="font-medium tracking-wide">UNIVERSITI MALAYSIA TERENGGANU (UMT)</span>
+                <span class="hidden sm:inline text-emerald-200">| Faculty of Computer Science and Mathematics (FSKM)</span>
+              </div>
+              <div>Viewing as: <strong class="text-white">Guest Visitor</strong></div>
+            </div>
+          </div>
+          <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E0D8] shadow-2xs">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+              <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#4A6B5D] text-white flex items-center justify-center font-display font-extrabold text-sm">UMT</div>
+                <div>
+                  <div class="font-display font-bold text-[#1F2933] text-sm sm:text-base leading-tight">Computer Lab Management</div>
+                  <div class="text-[11px] text-slate-500 font-medium">FSKM Laboratory Portal</div>
+                </div>
+              </a>
+              <nav class="hidden md:flex items-center gap-1 text-xs font-semibold">
+                <a href="index.html" class="px-3 py-2 rounded-xl text-slate-600 hover:bg-[#F3F0E6]">Home</a>
+                <a href="about.html" class="px-3 py-2 rounded-xl text-slate-600 hover:bg-[#F3F0E6]">About & Contact</a>
+                <a href="labs.html" class="px-3 py-2 rounded-xl text-slate-600 hover:bg-[#F3F0E6]">Labs & Availability</a>
+                <a href="booking.html" class="px-3 py-2 rounded-xl text-slate-600 hover:bg-[#F3F0E6]">Booking & My Bookings</a>
+                <a href="maintenance.html" class="px-3 py-2 rounded-xl text-slate-600 hover:bg-[#F3F0E6]">Maintenance & Guidelines</a>
+              </nav>
+            </div>
+          </header>
+        `;
+      }
+
+      const footerEl = document.getElementById('sharedFooter');
+      if (footerEl && !footerEl.innerHTML.trim()) {
+        footerEl.innerHTML = `
+          <footer class="bg-white border-t border-[#E2E0D8] mt-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+              <span><strong>UMT Computer Laboratory Management System</strong> • Faculty of Computer Science and Mathematics (FSKM)</span>
+              <span>lab.fskm@umt.edu.my • +609-668 3320</span>
+            </div>
+          </footer>
+        `;
+      }
+    })();
+
+    // Update Input Placeholders Dynamically Based on Selected Role
+    function updateLoginPlaceholder() {
+      const role = document.getElementById('loginRole').value;
+      const input = document.getElementById('loginUser');
+      if (role === 'Student') input.placeholder = 'e.g. S79437 or s79437@ocean.umt.edu.my';
+      else if (role === 'Lecturer') input.placeholder = 'e.g. LEC-2041 or siti.rahman@umt.edu.my';
+      else input.placeholder = 'e.g. STF-001 or staff.lab@umt.edu.my';
+    }
+
+    function updateRegisterPlaceholder() {
+      const role = document.getElementById('inlineRegRole').value;
+      const idInput = document.getElementById('inlineRegId');
+      const emailInput = document.getElementById('inlineRegEmail');
+      if (role === 'Student') {
+        idInput.placeholder = 'e.g. S79500';
+        emailInput.placeholder = 's79500@ocean.umt.edu.my';
+      } else if (role === 'Lecturer') {
+        idInput.placeholder = 'e.g. LEC-2050';
+        emailInput.placeholder = 'name@umt.edu.my';
+      } else {
+        idInput.placeholder = 'e.g. STF-009';
+        emailInput.placeholder = 'staff.lab@umt.edu.my';
+      }
+    }
+
+    // Strict Role-ID Prefix Validation Helper
+    function validateRoleAndIdentifier(role, identifier) {
+      const val = identifier.trim().toUpperCase();
+      if (role === 'Student') {
+        const validStudent = /^S\d{4,6}$/.test(val) || /^[A-Z0-9._%+-]+@OCEAN\.UMT\.EDU\.MY$/.test(val);
+        if (!validStudent) {
+          return 'Access Denied: Student accounts require a valid Matric No. (e.g. S79437) or @ocean.umt.edu.my email.';
+        }
+      } else if (role === 'Lecturer') {
+        const validLecturer = /^LEC-\d{3,5}$/.test(val) || (/^[A-Z0-9._%+-]+@UMT\.EDU\.MY$/.test(val) && !val.startsWith('STAFF.'));
+        if (!validLecturer) {
+          return 'Access Denied: Lecturer accounts require a valid Lecturer ID (e.g. LEC-2041) or lecturer @umt.edu.my email.';
+        }
+      } else if (role === 'Staff') {
+        const validStaff = /^STF-\d{3,5}$/.test(val) || val === 'STAFF.LAB@UMT.EDU.MY';
+        if (!validStaff) {
+          return 'Access Denied: Staff / Admin accounts require an authorized Staff ID (e.g. STF-001) or staff.lab@umt.edu.my.';
+        }
+      }
+      return null;
+    }
+
+    // Switch between Sign In & Register Account Tabs
+    function switchAuthTab(mode) {
+      const signInPanel = document.getElementById('signInPanel');
+      const registerPanel = document.getElementById('registerPanel');
+      const tabSignInBtn = document.getElementById('tabSignInBtn');
+      const tabRegisterBtn = document.getElementById('tabRegisterBtn');
+
+      if (mode === 'signin') {
+        signInPanel.classList.remove('hidden');
+        registerPanel.classList.add('hidden');
+        tabSignInBtn.className = 'py-2 rounded-lg text-xs font-bold transition bg-white text-[#1F2933] shadow-2xs';
+        tabRegisterBtn.className = 'py-2 rounded-lg text-xs font-bold transition text-slate-500 hover:text-[#1F2933]';
+      } else {
+        signInPanel.classList.add('hidden');
+        registerPanel.classList.remove('hidden');
+        tabRegisterBtn.className = 'py-2 rounded-lg text-xs font-bold transition bg-white text-[#1F2933] shadow-2xs';
+        tabSignInBtn.className = 'py-2 rounded-lg text-xs font-bold transition text-slate-500 hover:text-[#1F2933]';
+      }
+    }
+
+    // Standard Credential Sign In with Strict Role Enforcement
+    function handleSignIn(e) {
+      e.preventDefault();
+      const role = document.getElementById('loginRole').value;
+      const input = document.getElementById('loginUser').value.trim();
+
+      const validationError = validateRoleAndIdentifier(role, input);
+      if (validationError) {
+        showToast(validationError, 'error');
+        return;
+      }
+
+      const state = getState();
+      const found = (state.users || []).find(u =>
+        u.email.toLowerCase() === input.toLowerCase() ||
+        u.matricOrStaffId.toLowerCase() === input.toLowerCase()
+      );
+
+      if (found && found.role !== role) {
+        showToast(`Security Alert: ID ${found.matricOrStaffId} is registered under "${found.role}", not "${role}".`, 'error');
+        return;
+      }
+
+      const userObj = found || {
+        id: 'USR-' + Math.floor(100 + Math.random() * 900),
+        name: input.toUpperCase(),
+        email: input.includes('@') ? input.toLowerCase() : `${input.toLowerCase()}@umt.edu.my`,
+        role,
+        matricOrStaffId: input.toUpperCase()
+      };
+      setCurrentUser(userObj);
+      showToast(`Welcome, ${userObj.name} (${userObj.role})!`, 'success');
+      setTimeout(() => {
+        window.location.href = userObj.role === 'Staff' ? 'admin-dashboard.html' : 'booking.html';
+      }, 500);
+    }
+
+    // Pop-up Register Modal
+    window.openRegisterModal = function () {
+      openModal('Register New Account', `
+        <form onsubmit="handlePopupRegister(event)" class="space-y-4 text-sm">
+          <div class="p-3.5 rounded-xl bg-[#F3F0E6] border border-[#E2E0D8] text-xs text-slate-600 flex items-center gap-3">
+            <i class="fa-solid fa-id-card text-[#4A6B5D] text-lg"></i>
+            <span>Register using your role-specific ID format: <strong>S79500</strong> (Student), <strong>LEC-2050</strong> (Lecturer), or <strong>STF-009</strong> (Staff).</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#1F2933] mb-1">Select Role (Actor) *</label>
+            <select id="popupRegRole" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm">
+              <option value="Student">Student (Matric No. S...)</option>
+              <option value="Lecturer">Lecturer (Lecturer ID LEC-...)</option>
+              <option value="Staff">Staff / Admin (Staff ID STF-...)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#1F2933] mb-1">Full Name *</label>
+            <input type="text" id="popupRegName" required placeholder="e.g. Ahmad Daniel Bin Rosli"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-[#1F2933] mb-1">Role ID *</label>
+              <input type="text" id="popupRegId" required placeholder="e.g. S79500 / LEC-2050"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm uppercase" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#1F2933] mb-1">UMT Email *</label>
+              <input type="email" id="popupRegEmail" required placeholder="name@umt.edu.my"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-[#1F2933] mb-1">Password *</label>
+              <input type="password" id="popupRegPass" required minlength="4" placeholder="Create password"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#1F2933] mb-1">Confirm Password *</label>
+              <input type="password" id="popupRegConfirm" required minlength="4" placeholder="Repeat password"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm" />
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-[#E2E0D8] flex items-center justify-end gap-2.5">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-[#E2E0D8] text-xs font-semibold text-slate-600 hover:bg-[#FAF9F6]">
+              Cancel
+            </button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#3B564B] hover:bg-[#2F4F4F] text-white text-xs font-bold transition shadow-2xs">
+              Complete Registration
+            </button>
+          </div>
+        </form>
+      `);
+    };
+
+    // Pop-up Modal Registration Submit
+    function handlePopupRegister(e) {
+      e.preventDefault();
+      const role = document.getElementById('popupRegRole').value;
+      const name = document.getElementById('popupRegName').value.trim();
+      const matricOrStaffId = document.getElementById('popupRegId').value.trim().toUpperCase();
+      const email = document.getElementById('popupRegEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('popupRegPass').value;
+      const confirmPass = document.getElementById('popupRegConfirm').value;
+
+      const idError = validateRoleAndIdentifier(role, matricOrStaffId);
+      if (idError) {
+        showToast(idError, 'error');
+        return;
+      }
+
+      if (pass !== confirmPass) {
+        showToast('Password and Confirm Password do not match!', 'error');
+        return;
+      }
+
+      const state = getState();
+      if (!Array.isArray(state.users)) state.users = [];
+      if (state.users.some(u => u.matricOrStaffId.toUpperCase() === matricOrStaffId)) {
+        showToast(`ID ${matricOrStaffId} is already registered. Please sign in instead.`, 'warning');
+        return;
+      }
+
+      const newUser = {
+        id: 'USR-' + String(state.users.length + 1).padStart(3, '0'),
+        name,
+        email,
+        role,
+        matricOrStaffId
+      };
+      state.users.push(newUser);
+      saveState(state);
+      setCurrentUser(newUser);
+      closeModal();
+      showToast(`Registration successful! Signed in as ${name} (${role}).`, 'success');
+      setTimeout(() => {
+        window.location.href = role === 'Staff' ? 'admin-dashboard.html' : 'booking.html';
+      }, 550);
+    }
+
+    // Inline Tab Registration Submit
+    function handleInlineRegister(e) {
+      e.preventDefault();
+      const role = document.getElementById('inlineRegRole').value;
+      const name = document.getElementById('inlineRegName').value.trim();
+      const matricOrStaffId = document.getElementById('inlineRegId').value.trim().toUpperCase();
+      const email = document.getElementById('inlineRegEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('inlineRegPass').value;
+      const confirmPass = document.getElementById('inlineRegConfirm').value;
+
+      const idError = validateRoleAndIdentifier(role, matricOrStaffId);
+      if (idError) {
+        showToast(idError, 'error');
+        return;
+      }
+
+      if (pass !== confirmPass) {
+        showToast('Password and Confirm Password do not match!', 'error');
+        return;
+      }
+
+      const state = getState();
+      if (!Array.isArray(state.users)) state.users = [];
+      if (state.users.some(u => u.matricOrStaffId.toUpperCase() === matricOrStaffId)) {
+        showToast(`ID ${matricOrStaffId} is already registered. Please sign in instead.`, 'warning');
+        return;
+      }
+
+      const newUser = {
+        id: 'USR-' + String(state.users.length + 1).padStart(3, '0'),
+        name,
+        email,
+        role,
+        matricOrStaffId
+      };
+      state.users.push(newUser);
+      saveState(state);
+      setCurrentUser(newUser);
+      showToast(`Registration successful! Signed in as ${name} (${role}).`, 'success');
+      setTimeout(() => {
+        window.location.href = role === 'Staff' ? 'admin-dashboard.html' : 'booking.html';
+      }, 550);
+    }
+  </script>
+</body>
+</html>
