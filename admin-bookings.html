@@ -1,340 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Manage Bookings | UMT CLMS</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <style>
-    :root {
-      --color-sage-600: #4A6B5D;
-      --color-sage-700: #3B564B;
-      --color-sage-800: #2F4F4F;
-      --color-cream-50: #FAF9F6;
-      --color-cream-100: #F3F0E6;
-      --color-slateink: #1F2933;
-      --color-border: #E2E0D8;
-    }
-    body {
-      background-color: var(--color-cream-50);
-      color: var(--color-slateink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    h1, h2, h3, h4, .font-display {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    .page-transition {
-      animation: fadeIn 0.25s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Bookings | UMT CLMS</title>
+
+    <!-- Link bootstrap css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Link External CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Link bootsrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
+
+    <!-- Link JS -->
+    <script src="js/script.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.cs
 </head>
-<body class="min-h-screen flex flex-col">
-  <div id="sharedHeader"></div>
-
-  <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-    <div class="flex flex-col lg:flex-row gap-6 items-start">
-      <!-- Administration Sidebar -->
-      <aside id="adminSidebar" class="w-full lg:w-64 shrink-0"></aside>
-
-      <!-- Main Manage Bookings Workspace -->
-      <main class="flex-1 w-full min-w-0 page-transition space-y-6">
-        <!-- Header -->
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-[#4A6B5D]">Reservation Control</span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1F2933] mt-0.5">Manage Bookings</h1>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">Review laboratory reservation requests submitted by students and lecturers and approve or reject them.</p>
-        </div>
-
-        <!-- Search & Status Filter Controls -->
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <div class="relative flex-1 max-w-md">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-xs"></i>
-            <input type="text" id="bookingSearchInput" oninput="renderBookingsTable()"
-              placeholder="Search booking ID, user, or laboratory..."
-              class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-white text-xs focus:outline-none focus:border-[#4A6B5D]" />
-          </div>
-          <select id="bookingStatusFilter" onchange="renderBookingsTable()"
-            class="px-4 py-2.5 rounded-xl border border-[#E2E0D8] bg-white text-xs font-semibold text-[#1F2933] focus:outline-none focus:border-[#4A6B5D]">
-            <option value="ALL">All Statuses</option>
-            <option value="Pending">Pending</option>
-            <option value="Approved">Approved</option>
-            <option value="Rejected">Rejected</option>
-          </select>
-        </div>
-
-        <!-- Bookings Table Card -->
-        <div class="bg-white border border-[#E2E0D8] rounded-2xl overflow-hidden shadow-2xs">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-[#F3F0E6] border-b border-[#E2E0D8] text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                  <th class="py-4 px-5">Booking ID</th>
-                  <th class="py-4 px-5">User</th>
-                  <th class="py-4 px-5">Laboratory</th>
-                  <th class="py-4 px-5">Date &amp; Time</th>
-                  <th class="py-4 px-5">Status</th>
-                  <th class="py-4 px-5 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="adminBookingsBody" class="divide-y divide-[#E2E0D8] text-sm"></tbody>
-            </table>
-          </div>
-        </div>
-      </main>
-    </div>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark"><i class="fa-solid fa-desktop"></i></div><div>UMT CLMS<small>COMPUTER LABORATORY MANAGEMENT</small></div></div>
+  <nav class="nav"><a href="admin_dashboard.html">Dashboard</a><a class="active" href="admin_bookings.html">Manage Bookings</a><a href="admin_maintenance.html">Maintenance</a><a href="admin_records.html">System Records</a></nav>
+  <div class="user-chip"><i class="fa-solid fa-user-shield"></i>&nbsp; Staff</div>
+</header>
+<main class="page">
+  <div class="eyebrow">Staff management</div>
+  <div class="page-heading">
+    <div><h1>Manage Booking Requests</h1><p>Review, approve or reject booking requests submitted by students and lecturers.</p></div>
+    <div class="date-chip"><i class="fa-regular fa-calendar"></i><span id="todayLabel"></span></div>
   </div>
 
-  <div id="sharedFooter"></div>
+  <section class="stats-grid">
+    <article class="stat-card"><div class="stat-icon total"><i class="fa-solid fa-clipboard-list"></i></div><div><span>Total Requests</span><strong id="totalCount">0</strong></div></article>
+    <article class="stat-card"><div class="stat-icon pending"><i class="fa-regular fa-clock"></i></div><div><span>Pending</span><strong id="pendingCount">0</strong></div></article>
+    <article class="stat-card"><div class="stat-icon approved"><i class="fa-solid fa-check"></i></div><div><span>Approved</span><strong id="approvedCount">0</strong></div></article>
+    <article class="stat-card"><div class="stat-icon rejected"><i class="fa-solid fa-xmark"></i></div><div><span>Rejected</span><strong id="rejectedCount">0</strong></div></article>
+  </section>
 
-  <!-- Standalone-Safe + Multi-Page Shared Logic -->
-  <script>
-    (function bootstrapAdminBookings() {
-      const STORAGE_KEY = 'umt_clms_multipage_v1';
-      const USER_SESSION_KEY = 'umt_clms_current_user_v1';
+  <section class="panel">
+    <div class="panel-head">
+      <div><h2>Booking Requests</h2><p>All booking requests from registered system users.</p></div>
+      <button class="refresh-btn" id="refreshBtn"><i class="fa-solid fa-rotate"></i> Refresh</button>
+    </div>
+    <div class="toolbar">
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="All">All Requests</button>
+        <button class="filter-btn" data-filter="Pending">Pending</button>
+        <button class="filter-btn" data-filter="Approved">Approved</button>
+        <button class="filter-btn" data-filter="Rejected">Rejected</button>
+      </div>
+      <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="searchInput" type="search" placeholder="Search booking, user or laboratory..."></div>
+    </div>
+    <div class="table-wrap">
+      <table class="booking-table">
+        <thead><tr><th>Booking ID</th><th>Requester</th><th>Booking Details</th><th>Date & Time</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="requestRows"></tbody>
+      </table>
+    </div>
+    <div class="table-footer"><span id="resultCount">Showing 0 requests</span><span>UMT CLMS · Staff Panel</span></div>
+  </section>
 
-      const DEFAULT_DATA = {
-        bookings: [
-          { id: 'BKG-001', userId: 'USR-001', userName: 'Asna Syamimi (S79437)', userRole: 'Student', labId: 'LAB-01', labName: 'Computer Laboratory 1', date: '2026-12-14', time: '09:00 - 11:00', purpose: 'CSF3133 Web UI Group Project Discussion', participants: 28, status: 'Pending' },
-          { id: 'BKG-002', userId: 'USR-003', userName: 'Dr. Siti Rahman', userRole: 'Lecturer', labId: 'LAB-02', labName: 'Computer Laboratory 2', date: '2026-12-15', time: '14:00 - 16:00', purpose: 'Database Systems Practical Lab Session', participants: 38, status: 'Approved' },
-          { id: 'BKG-003', userId: 'USR-002', userName: 'Amir Hakim (S78910)', userRole: 'Student', labId: 'LAB-03', labName: 'Computer Laboratory 3', date: '2026-12-16', time: '10:00 - 12:00', purpose: 'FYP Software Testing & Benchmarking', participants: 15, status: 'Rejected' },
-          { id: 'BKG-004', userId: 'USR-003', userName: 'Dr. Siti Rahman', userRole: 'Lecturer', labId: 'LAB-04', labName: 'Multimedia Laboratory', date: '2026-12-18', time: '09:00 - 11:00', purpose: 'Interactive Media & UI Prototyping Workshop', participants: 25, status: 'Pending' },
-          { id: 'BKG-005', userId: 'USR-001', userName: 'Asna Syamimi (S79437)', userRole: 'Student', labId: 'LAB-05', labName: 'Programming Laboratory 1', date: '2026-12-20', time: '11:00 - 13:00', purpose: 'Algorithm & Data Structure Revision Clinic', participants: 30, status: 'Approved' }
-        ],
-        activities: []
-      };
-
-      if (typeof window.getState !== 'function') {
-        window.getState = function () {
-          try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (raw) {
-              const parsed = JSON.parse(raw);
-              if (parsed && Array.isArray(parsed.bookings)) return parsed;
-            }
-          } catch (e) {}
-          return JSON.parse(JSON.stringify(DEFAULT_DATA));
-        };
-      }
-
-      if (typeof window.saveState !== 'function') {
-        window.saveState = function (st) {
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
-        };
-      }
-
-      if (typeof window.getCurrentUser !== 'function') {
-        window.getCurrentUser = function () {
-          try {
-            const raw = localStorage.getItem(USER_SESSION_KEY);
-            if (raw) return JSON.parse(raw);
-          } catch (e) {}
-          return { id: 'USR-005', name: 'En. Mohd Hafiz (Lab Staff)', role: 'Staff', matricOrStaffId: 'STF-001' };
-        };
-      }
-
-      if (typeof window.getStatusBadge !== 'function') {
-        window.getStatusBadge = function (status) {
-          const map = {
-            'Pending': 'bg-amber-50 text-amber-700 border-amber-200',
-            'Approved': 'bg-emerald-50 text-emerald-700 border-emerald-200',
-            'Rejected': 'bg-rose-50 text-rose-700 border-rose-200'
-          };
-          const cls = map[status] || 'bg-slate-100 text-slate-700 border-slate-200';
-          return `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${cls}">${status}</span>`;
-        };
-      }
-
-      if (typeof window.showToast !== 'function') {
-        window.showToast = function (message, type = 'success') {
-          let container = document.getElementById('toastContainer');
-          if (!container) {
-            container = document.createElement('div');
-            container.id = 'toastContainer';
-            container.className = 'fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0';
-            document.body.appendChild(container);
-          }
-          const colors = {
-            success: 'bg-[#2F4F4F] text-white border-[#3B564B]',
-            info: 'bg-slate-800 text-white border-slate-700',
-            warning: 'bg-amber-700 text-white border-amber-600',
-            error: 'bg-rose-700 text-white border-rose-600'
-          };
-          const toast = document.createElement('div');
-          toast.className = `pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm page-transition ${colors[type] || colors.info}`;
-          toast.innerHTML = `<i class="fa-solid fa-circle-info mt-0.5"></i><div class="flex-1 font-medium">${message}</div>`;
-          container.appendChild(toast);
-          setTimeout(() => {
-            toast.style.opacity = '0';
-            setTimeout(() => toast.remove(), 250);
-          }, 3000);
-        };
-      }
-
-      const currentUser = getCurrentUser();
-      const headerEl = document.getElementById('sharedHeader');
-      if (headerEl && !headerEl.innerHTML.trim()) {
-        headerEl.innerHTML = `
-          <div class="bg-[#2F4F4F] text-[#FAF9F6] text-xs py-2 px-4 sm:px-6 lg:px-8 border-b border-[#3B564B]">
-            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span class="font-medium tracking-wide">UNIVERSITI MALAYSIA TERENGGANU (UMT)</span>
-                <span class="hidden sm:inline text-emerald-200">| Faculty of Computer Science and Mathematics (FSKM)</span>
-              </div>
-              <div>Signed in as: <strong class="text-white">${currentUser.name} (${currentUser.role})</strong></div>
-            </div>
-          </div>
-          <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E2E0D8] shadow-2xs">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-              <a href="index.html" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-[#4A6B5D] text-white flex items-center justify-center font-display font-extrabold text-sm">UMT</div>
-                <div>
-                  <div class="font-display font-bold text-[#1F2933] text-sm sm:text-base leading-tight">Computer Lab Management</div>
-                  <div class="text-[11px] text-slate-500 font-medium">FSKM Laboratory Portal</div>
-                </div>
-              </a>
-              <span class="px-3 py-1.5 rounded-xl bg-[#F3F0E6] border border-[#E2E0D8] text-xs font-semibold text-[#3B564B]">
-                <i class="fa-solid fa-user-shield mr-1"></i>${currentUser.role}
-              </span>
-            </div>
-          </header>
-        `;
-      }
-
-      const sidebarEl = document.getElementById('adminSidebar');
-      if (sidebarEl && !sidebarEl.innerHTML.trim()) {
-        const adminLinks = [
-          { id: 'admin-dashboard', label: 'Admin Dashboard', href: 'admin-dashboard.html', icon: 'fa-chart-pie' },
-          { id: 'admin-labs', label: 'Manage Labs & Computers', href: 'admin-labs.html', icon: 'fa-server' },
-          { id: 'admin-bookings', label: 'Manage Bookings', href: 'admin-bookings.html', icon: 'fa-calendar-days' },
-          { id: 'admin-reports', label: 'Manage Maintenance Reports', href: 'admin-reports.html', icon: 'fa-screwdriver-wrench' },
-          { id: 'admin-users', label: 'Manage Users', href: 'admin-users.html', icon: 'fa-users-gear' }
-        ];
-        sidebarEl.innerHTML = `
-          <div class="bg-white border border-[#E2E0D8] rounded-2xl p-4 shadow-2xs">
-            <div class="px-3 py-2 mb-2 border-b border-[#E2E0D8]">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-[#4A6B5D]">Administration</p>
-              <p class="text-xs text-slate-500 mt-0.5">FSKM Lab Control Panel</p>
-            </div>
-            <nav class="space-y-1">
-              ${adminLinks.map(link => `
-                <a href="${link.href}" class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-3 transition ${
-                  link.id === 'admin-bookings' ? 'bg-[#4A6B5D] text-white shadow-2xs' : 'text-slate-600 hover:bg-[#F3F0E6]'
-                }">
-                  <i class="fa-solid ${link.icon} w-4 text-center"></i>
-                  <span>${link.label}</span>
-                </a>
-              `).join('')}
-            </nav>
-            <div class="mt-5 pt-4 border-t border-[#E2E0D8] px-3">
-              <a href="index.html" class="w-full py-2.5 px-3 rounded-xl bg-[#F3F0E6] hover:bg-[#E8E3D5] text-[#1F2933] text-xs font-semibold flex items-center justify-center gap-2 transition">
-                <i class="fa-solid fa-arrow-left"></i> Back to Public Portal
-              </a>
-            </div>
-          </div>
-        `;
-      }
-
-      const footerEl = document.getElementById('sharedFooter');
-      if (footerEl && !footerEl.innerHTML.trim()) {
-        footerEl.innerHTML = `
-          <footer class="bg-white border-t border-[#E2E0D8] mt-12">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-              <span><strong>UMT Computer Laboratory Management System</strong> • Faculty of Computer Science and Mathematics (FSKM)</span>
-              <span>lab.fskm@umt.edu.my • +609-668 3320</span>
-            </div>
-          </footer>
-        `;
-      }
-    })();
-
-    function renderBookingsTable() {
-      const state = getState();
-      const tbody = document.getElementById('adminBookingsBody');
-      if (!tbody) return;
-
-      const query = (document.getElementById('bookingSearchInput')?.value || '').toLowerCase();
-      const statusFilter = document.getElementById('bookingStatusFilter')?.value || 'ALL';
-
-      const filtered = (state.bookings || []).filter(b => {
-        const matchStatus = statusFilter === 'ALL' || b.status === statusFilter;
-        const matchQuery = !query ||
-          b.id.toLowerCase().includes(query) ||
-          b.userName.toLowerCase().includes(query) ||
-          b.labName.toLowerCase().includes(query) ||
-          b.purpose.toLowerCase().includes(query);
-        return matchStatus && matchQuery;
-      });
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-500 text-xs">No booking records match your search or filter.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map(b => {
-        const isApproved = b.status === 'Approved';
-        const isRejected = b.status === 'Rejected';
-
-        return `
-          <tr class="hover:bg-[#FAF9F6] transition">
-            <td class="py-4 px-5 font-bold text-[#1F2933] text-xs whitespace-nowrap">${b.id}</td>
-            <td class="py-4 px-5">
-              <div class="font-bold text-[#1F2933] text-xs">${b.userName}</div>
-              <div class="text-[11px] text-slate-500 mt-0.5 max-w-xs leading-snug">${b.purpose}</div>
-            </td>
-            <td class="py-4 px-5 text-xs text-slate-700">${b.labName}</td>
-            <td class="py-4 px-5 text-xs whitespace-nowrap">
-              <div class="font-bold text-[#1F2933]">${b.date}</div>
-              <div class="text-slate-500 mt-0.5">${b.time}</div>
-            </td>
-            <td class="py-4 px-5">${getStatusBadge(b.status)}</td>
-            <td class="py-4 px-5 text-right">
-              <div class="inline-flex flex-col gap-1.5 min-w-[76px]">
-                <button type="button" onclick="setBookingStatus('${b.id}','Approved')" ${isApproved ? 'disabled' : ''}
-                  class="px-3 py-1 rounded-lg text-xs font-semibold transition ${
-                    isApproved
-                      ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
-                      : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs'
-                  }">
-                  Approve
-                </button>
-                <button type="button" onclick="setBookingStatus('${b.id}','Rejected')" ${isRejected ? 'disabled' : ''}
-                  class="px-3 py-1 rounded-lg text-xs font-semibold border transition ${
-                    isRejected
-                      ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
-                      : 'bg-white border-rose-200 hover:bg-rose-50 text-rose-700'
-                  }">
-                  Reject
-                </button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    function setBookingStatus(id, status) {
-      const state = getState();
-      const b = state.bookings.find(item => item.id === id);
-      if (!b || b.status === status) return;
-      b.status = status;
-      if (!Array.isArray(state.activities)) state.activities = [];
-      state.activities.unshift({
-        text: `Booking ${id} marked as ${status}`,
-        meta: `Just now • ${b.labName}`
-      });
-      saveState(state);
-      showToast(`Booking ${id} marked as ${status}.`, status === 'Approved' ? 'success' : 'warning');
-      renderBookingsTable();
-    }
-
-    renderBookingsTable();
-  </script>
+  <section class="capacity-section">
+    <div class="section-heading"><div><h2>Laboratory Capacity Reference</h2><p>Sample computer capacity used in this website prototype.</p></div></div>
+    <div class="capacity-grid" id="capacityGrid"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<footer class="footer"><strong>UMT Computer Laboratory Management System</strong><span>Universiti Malaysia Terengganu · FSKM</span></footer>
 </body>
 </html>
