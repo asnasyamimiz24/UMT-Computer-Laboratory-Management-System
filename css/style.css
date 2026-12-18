@@ -1,29 +1,55 @@
-
-/* ========================================
-   UMT CLMS - SHARED STYLESHEET
+/* ============================================
+   UMT COMPUTER LABORATORY MANAGEMENT SYSTEM
+   SHARED STYLESHEET
+   Theme: Sage Green | Cream | White
    Pages:
    1. Booking & My Bookings
    2. Manage Bookings
    3. Laboratory Guidelines
-======================================== */
+============================================ */
+
+/* ============================================
+   1. ROOT VARIABLES
+============================================ */
 
 :root {
-    --sage: #829b83;
-    --sage-dark: #607b65;
-    --sage-light: #eaf0e8;
-    --cream: #f8f7f1;
-    --white: #ffffff;
-    --text: #303b32;
-    --muted: #788078;
-    --border: #e5e9e2;
-    --danger: #c96b6b;
-    --warning: #d5a34f;
-    --success: #6b9877;
-    --shadow: 0 5px 20px rgba(50, 70, 50, 0.06);
+    /* Main Green Theme */
+    --sage: #4A6B5D;
+    --sage-dark: #2F4F4F;
+    --sage-light: #DCE9E0;
+    --sage-pale: #E8F0EC;
+
+    /* Cream and White */
+    --cream: #F3F0E6;
+    --white: #FAF9F6;
+
+    /* Text and Borders */
+    --text: #1F2933;
+    --muted: #6B756E;
+    --border: #E2E0D8;
+
+    /* Status Colours */
+    --danger: #C96B6B;
+    --warning: #D5A34F;
+    --success: #5D896B;
+
+    /* Shadows */
+    --shadow: 0 5px 20px rgba(47, 79, 79, 0.07);
+    --shadow-hover: 0 10px 28px rgba(47, 79, 79, 0.13);
+
+    --radius: 14px;
 }
+
+/* ============================================
+   2. GLOBAL SETTINGS
+============================================ */
 
 * {
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -50,21 +76,34 @@ button {
     cursor: pointer;
 }
 
-/* ========================================
-   HEADER AND NAVIGATION
-======================================== */
+img {
+    max-width: 100%;
+}
+
+/* ============================================
+   3. HEADER AND NAVIGATION
+============================================ */
 
 .site-header,
 .topbar {
-    min-height: 76px;
-    background: var(--white);
+    min-height: 82px;
+    background: rgba(255, 255, 255, 0.98);
     border-bottom: 1px solid var(--border);
     padding: 14px 5%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
+    gap: 22px;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    box-shadow: 0 3px 15px rgba(50, 70, 50, 0.04);
 }
+
+/* Brand */
 
 .brand {
     display: flex;
@@ -72,82 +111,140 @@ button {
     gap: 12px;
     font-weight: 700;
     color: var(--text);
+    flex-shrink: 0;
 }
 
 .brand-mark {
-    width: 45px;
-    height: 45px;
-    background: var(--sage);
+    width: 46px;
+    height: 46px;
+
+    background: linear-gradient(
+        135deg,
+        var(--sage),
+        var(--sage-dark)
+    );
+
     color: white;
-    border-radius: 12px;
+    border-radius: 13px;
+
     display: grid;
     place-items: center;
+
     font-weight: bold;
-    font-size: 17px;
+    font-size: 18px;
+
+    box-shadow: 0 4px 10px rgba(96, 123, 101, 0.18);
 }
 
 .brand-name {
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.4;
 }
 
 .brand small {
     display: block;
     font-size: 9px;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
     color: var(--muted);
+    font-weight: 500;
 }
+
+/* Navigation */
 
 .main-nav,
 .nav {
     display: flex;
     align-items: center;
-    gap: 22px;
+    justify-content: flex-end;
+    gap: 7px;
+
+    margin-left: auto;
 }
 
 .main-nav a,
 .nav a {
-    color: var(--muted);
-    font-size: 13px;
+    color: #687469;
+    font-size: 12px;
     font-weight: 600;
-    transition: 0.2s;
+
+    padding: 10px 13px;
+    border-radius: 9px;
+
+    transition: all 0.25s ease;
+    white-space: nowrap;
 }
 
 .main-nav a:hover,
-.nav a:hover,
+.nav a:hover {
+    color: var(--sage-dark);
+    background: var(--sage-light);
+    transform: translateY(-1px);
+}
+
+.main-nav a.active,
 .nav a.active {
     color: var(--sage-dark);
+    background: var(--sage-light);
+    font-weight: 700;
 }
+
+/* Login */
 
 .login-link {
-    background: var(--sage);
+    background: var(--sage-dark);
     color: white !important;
-    padding: 9px 17px;
-    border-radius: 8px;
+    padding: 10px 18px !important;
+    border-radius: 9px;
+    transition: 0.25s ease;
 }
 
+.login-link:hover {
+    background: #4f6954 !important;
+    transform: translateY(-2px);
+}
+
+/* User Profile */
+
 .user-chip {
-    background: var(--sage-light);
+    background: #edf3ec;
     color: var(--sage-dark);
-    padding: 9px 14px;
-    border-radius: 20px;
+
+    padding: 10px 16px;
+    border: 1px solid #e0e9df;
+    border-radius: 30px;
+
     font-size: 12px;
     font-weight: 600;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    white-space: nowrap;
+    flex-shrink: 0;
 }
+
+.user-chip i {
+    font-size: 14px;
+}
+
+/* Mobile Menu */
 
 .menu-toggle {
     display: none;
-    border: 0;
-    background: transparent;
-    padding: 8px;
+    border: 1px solid var(--border);
+    background: white;
+    padding: 9px;
+    border-radius: 9px;
 }
 
 .menu-toggle span:not(.sr-only) {
     display: block;
-    width: 23px;
+    width: 22px;
     height: 2px;
     background: var(--text);
     margin: 5px;
+    border-radius: 3px;
 }
 
 .sr-only {
@@ -158,9 +255,9 @@ button {
     clip: rect(0, 0, 0, 0);
 }
 
-/* ========================================
-   GENERAL PAGE LAYOUT
-======================================== */
+/* ============================================
+   4. GENERAL PAGE LAYOUT
+============================================ */
 
 .page,
 .page-container {
@@ -188,6 +285,7 @@ button {
 .page-heading h1,
 .page-heading > div h1 {
     font-size: 29px;
+    line-height: 1.3;
     margin: 0 0 7px;
 }
 
@@ -207,25 +305,34 @@ button {
     font-weight: 600;
 }
 
-/* ========================================
-   PANELS AND CARDS
-======================================== */
+/* ============================================
+   5. PANELS AND CARDS
+============================================ */
 
 .panel,
 .guideline-card,
 .stat-card {
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: var(--radius);
     box-shadow: var(--shadow);
+    transition: box-shadow 0.25s ease;
+}
+
+.panel:hover,
+.guideline-card:hover,
+.stat-card:hover {
+    box-shadow: var(--shadow-hover);
 }
 
 .panel-head {
     padding: 20px 23px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 15px;
+
     border-bottom: 1px solid var(--border);
 }
 
@@ -245,15 +352,17 @@ button {
     padding: 22px;
 }
 
-/* ========================================
-   BOOKING PAGE
-======================================== */
+/* ============================================
+   6. BOOKING PAGE
+============================================ */
 
 .main-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 22px;
 }
+
+/* Calendar */
 
 .month-bar {
     display: flex;
@@ -262,18 +371,31 @@ button {
     margin-bottom: 20px;
 }
 
+.month-bar h3 {
+    font-size: 16px;
+    margin: 0;
+}
+
 .month-actions {
     display: flex;
     gap: 8px;
 }
 
 .icon-btn {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
+
     border: 1px solid var(--border);
     background: white;
-    border-radius: 8px;
+    border-radius: 9px;
+
     color: var(--sage-dark);
+    transition: 0.2s ease;
+}
+
+.icon-btn:hover {
+    background: var(--sage-light);
+    border-color: var(--sage);
 }
 
 .weekdays,
@@ -292,11 +414,14 @@ button {
 }
 
 .calendar-day {
-    min-height: 38px;
+    min-height: 40px;
     border: 0;
-    border-radius: 8px;
+    border-radius: 9px;
+
     background: #f7f8f5;
     color: var(--text);
+
+    transition: 0.2s ease;
 }
 
 .calendar-day:hover,
@@ -307,6 +432,11 @@ button {
 
 .calendar-day.has-booking {
     border: 1px solid var(--warning);
+}
+
+.calendar-day:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
 }
 
 .calendar-legend {
@@ -350,15 +480,17 @@ button {
     flex: 1;
 }
 
+/* Form Fields */
+
 .field {
     margin-bottom: 17px;
 }
 
 .field label {
     display: block;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: bold;
-    letter-spacing: 0.7px;
+    letter-spacing: 0.5px;
     margin-bottom: 7px;
 }
 
@@ -366,13 +498,17 @@ button {
 .field select,
 .field textarea {
     width: 100%;
-    padding: 11px 12px;
+    padding: 11px 13px;
+
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 9px;
+
     outline: none;
     background: white;
     color: var(--text);
+
     font-size: 13px;
+    transition: 0.2s ease;
 }
 
 .field input:focus,
@@ -394,6 +530,8 @@ button {
     margin-top: 5px;
 }
 
+/* Booking Role */
+
 .role-row {
     display: flex;
     gap: 10px;
@@ -402,16 +540,25 @@ button {
 .role-btn {
     flex: 1;
     padding: 11px;
+
     border: 1px solid var(--border);
     background: white;
-    border-radius: 8px;
+    border-radius: 9px;
+
     color: var(--muted);
+    transition: 0.2s ease;
+}
+
+.role-btn:hover {
+    border-color: var(--sage);
+    color: var(--sage-dark);
 }
 
 .role-btn.active {
     border-color: var(--sage);
     background: var(--sage-light);
     color: var(--sage-dark);
+    font-weight: 700;
 }
 
 .form-grid {
@@ -427,21 +574,26 @@ button {
 .type-display {
     background: var(--sage-light);
     padding: 10px 12px;
-    border-radius: 8px;
+    border-radius: 9px;
     color: var(--sage-dark);
     font-size: 13px;
     font-weight: 600;
 }
+
+/* Submit Button */
 
 .submit-btn,
 .refresh-btn {
     background: var(--sage);
     color: white;
     border: 0;
-    border-radius: 8px;
-    padding: 11px 18px;
+    border-radius: 9px;
+
+    padding: 12px 18px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
+
+    transition: 0.25s ease;
 }
 
 .submit-btn {
@@ -451,6 +603,7 @@ button {
 .submit-btn:hover,
 .refresh-btn:hover {
     background: var(--sage-dark);
+    transform: translateY(-1px);
 }
 
 .form-message {
@@ -458,8 +611,10 @@ button {
     font-size: 12px;
 }
 
+/* My Bookings */
+
 .bookings-panel {
-    margin-top: 25px;
+    margin-top: 27px;
 }
 
 .filters,
@@ -473,9 +628,17 @@ button {
     background: #f5f6f2;
     border: 1px solid var(--border);
     color: var(--muted);
-    padding: 7px 12px;
-    border-radius: 7px;
+
+    padding: 8px 13px;
+    border-radius: 8px;
+
     font-size: 11px;
+    transition: 0.2s ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--sage);
+    color: var(--sage-dark);
 }
 
 .filter-btn.active {
@@ -484,9 +647,9 @@ button {
     border-color: var(--sage);
 }
 
-/* ========================================
-   TABLES
-======================================== */
+/* ============================================
+   7. TABLES
+============================================ */
 
 .table-wrap {
     width: 100%;
@@ -500,17 +663,19 @@ button {
 }
 
 .booking-table th {
-    background: #f7f8f5;
+    background: #f4f6f2;
     color: var(--muted);
+
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    padding: 14px;
+
+    padding: 15px;
     text-align: left;
 }
 
 .booking-table td {
-    padding: 14px;
+    padding: 15px;
     border-bottom: 1px solid var(--border);
     font-size: 12px;
 }
@@ -519,9 +684,11 @@ button {
     background: #fafbf8;
 }
 
-/* ========================================
-   ADMIN BOOKING PAGE
-======================================== */
+/* ============================================
+   8. ADMIN BOOKING PAGE
+============================================ */
+
+/* Statistics */
 
 .stats-grid {
     display: grid;
@@ -531,7 +698,7 @@ button {
 }
 
 .stat-card {
-    padding: 18px;
+    padding: 19px;
     display: flex;
     align-items: center;
     gap: 13px;
@@ -545,14 +712,17 @@ button {
 
 .stat-card strong {
     font-size: 23px;
+    color: var(--text);
 }
 
 .stat-icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+
     display: grid;
     place-items: center;
+
     background: var(--sage-light);
     color: var(--sage-dark);
 }
@@ -572,6 +742,8 @@ button {
     color: var(--danger);
 }
 
+/* Toolbar */
+
 .toolbar {
     display: flex;
     justify-content: space-between;
@@ -585,9 +757,17 @@ button {
     display: flex;
     align-items: center;
     gap: 8px;
+
     border: 1px solid var(--border);
-    padding: 8px 12px;
-    border-radius: 8px;
+    background: white;
+
+    padding: 9px 12px;
+    border-radius: 9px;
+}
+
+.search-box:focus-within {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px var(--sage-light);
 }
 
 .search-box input {
@@ -597,6 +777,8 @@ button {
     width: 220px;
 }
 
+/* Table Footer */
+
 .table-footer {
     padding: 14px 22px;
     display: flex;
@@ -604,6 +786,8 @@ button {
     color: var(--muted);
     font-size: 11px;
 }
+
+/* Laboratory Capacity */
 
 .capacity-section {
     margin-top: 28px;
@@ -615,6 +799,7 @@ button {
 
 .section-heading h2 {
     font-size: 18px;
+    margin-bottom: 5px;
 }
 
 .section-heading p {
@@ -631,14 +816,20 @@ button {
 .capacity-card {
     background: white;
     border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 16px;
+    border-radius: 12px;
+    padding: 17px;
+    transition: 0.2s ease;
+}
+
+.capacity-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
 }
 
 .capacity-card strong {
     display: block;
     color: var(--sage-dark);
-    font-size: 18px;
+    font-size: 19px;
 }
 
 .capacity-card span {
@@ -646,12 +837,16 @@ button {
     font-size: 11px;
 }
 
+/* Approve and Reject */
+
 .action-btn {
     border: 0;
-    padding: 7px 10px;
-    border-radius: 6px;
+    padding: 8px 11px;
+    border-radius: 7px;
     font-size: 11px;
+    font-weight: 600;
     margin: 2px;
+    transition: 0.2s ease;
 }
 
 .approve-btn {
@@ -659,14 +854,24 @@ button {
     color: var(--success);
 }
 
+.approve-btn:hover {
+    background: #d5ead9;
+}
+
 .reject-btn {
     background: #faeaea;
     color: var(--danger);
 }
 
+.reject-btn:hover {
+    background: #f3d8d8;
+}
+
+/* Status Labels */
+
 .status {
     display: inline-block;
-    padding: 5px 9px;
+    padding: 5px 10px;
     border-radius: 20px;
     font-size: 10px;
     font-weight: bold;
@@ -687,27 +892,35 @@ button {
     color: var(--danger);
 }
 
+/* Toast Notification */
+
 .toast {
     position: fixed;
     bottom: 22px;
     right: 22px;
+
     background: var(--text);
     color: white;
+
     padding: 13px 20px;
     border-radius: 9px;
+
     display: none;
     z-index: 999;
+
     font-size: 12px;
+    box-shadow: var(--shadow-hover);
 }
 
-/* ========================================
-   LABORATORY GUIDELINES PAGE
-======================================== */
+/* ============================================
+   9. LABORATORY GUIDELINES PAGE
+============================================ */
 
 .notice {
     display: flex;
     align-items: flex-start;
     gap: 12px;
+
     margin: 0 0 25px;
     padding: 16px;
 }
@@ -718,12 +931,15 @@ button {
 
 .notice-icon,
 .help-symbol {
-    width: 27px;
-    height: 27px;
-    min-width: 27px;
+    width: 29px;
+    height: 29px;
+    min-width: 29px;
+
     border-radius: 50%;
+
     display: grid;
     place-items: center;
+
     background: var(--sage);
     color: white;
     font-weight: bold;
@@ -736,7 +952,7 @@ button {
 }
 
 .guideline-card {
-    padding: 23px;
+    padding: 24px;
 }
 
 .card-topline {
@@ -754,11 +970,14 @@ button {
 }
 
 .card-icon {
-    width: 37px;
-    height: 37px;
-    border-radius: 10px;
+    width: 39px;
+    height: 39px;
+
+    border-radius: 11px;
+
     display: grid;
     place-items: center;
+
     background: var(--sage-light);
     color: var(--sage-dark);
 }
@@ -777,17 +996,21 @@ button {
 .qr-note {
     background: var(--sage-light);
     color: var(--sage-dark);
-    padding: 11px;
-    border-radius: 8px;
+    padding: 12px;
+    border-radius: 9px;
     font-size: 11px;
 }
 
+/* Help Section */
+
 .help-strip {
     margin-top: 25px;
-    padding: 20px;
+    padding: 21px;
+
     background: white;
     border: 1px solid var(--border);
     border-radius: 13px;
+
     display: flex;
     align-items: center;
     gap: 15px;
@@ -812,20 +1035,27 @@ button {
     font-weight: bold;
 }
 
-/* ========================================
-   FOOTER
-======================================== */
+.help-link:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   10. FOOTER
+============================================ */
 
 .site-footer,
 .footer {
     background: white;
     border-top: 1px solid var(--border);
-    padding: 22px 5%;
+
+    padding: 23px 5%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
+
     color: var(--muted);
     font-size: 11px;
 }
@@ -840,18 +1070,36 @@ button {
     gap: 16px;
 }
 
-/* ========================================
-   RESPONSIVE DESIGN
-======================================== */
+.footer-links a:hover {
+    color: var(--sage-dark);
+}
+
+/* ============================================
+   11. RESPONSIVE DESIGN - TABLET
+============================================ */
 
 @media (max-width: 900px) {
+
+    .site-header,
+    .topbar {
+        gap: 12px;
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
     .main-nav,
     .nav {
-        gap: 12px;
+        gap: 2px;
     }
 
     .main-nav a,
     .nav a {
+        font-size: 11px;
+        padding: 9px 8px;
+    }
+
+    .user-chip {
+        padding: 9px 11px;
         font-size: 11px;
     }
 
@@ -864,24 +1112,44 @@ button {
     }
 }
 
+/* ============================================
+   12. RESPONSIVE DESIGN - MOBILE
+============================================ */
+
 @media (max-width: 700px) {
+
     .site-header,
     .topbar {
         flex-wrap: wrap;
+        min-height: 70px;
+        padding: 12px 5%;
+    }
+
+    .brand-mark {
+        width: 41px;
+        height: 41px;
+    }
+
+    .brand-name {
+        font-size: 13px;
     }
 
     .menu-toggle {
         display: block;
+        margin-left: auto;
     }
 
     .main-nav,
     .nav {
         display: none;
         width: 100%;
+
         flex-direction: column;
-        align-items: flex-start;
-        gap: 15px;
-        padding: 15px 0;
+        align-items: stretch;
+
+        gap: 5px;
+        padding: 12px 0;
+        margin-left: 0;
     }
 
     .main-nav.open,
@@ -889,8 +1157,20 @@ button {
         display: flex;
     }
 
+    .main-nav a,
+    .nav a {
+        width: 100%;
+        padding: 11px 13px;
+        font-size: 12px;
+    }
+
+    .user-chip {
+        width: fit-content;
+    }
+
     .page,
     .page-container {
+        width: 92%;
         margin: 28px auto;
     }
 
@@ -902,6 +1182,11 @@ button {
     .page-heading {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .page-heading h1,
+    .page-heading > div h1 {
+        font-size: 24px;
     }
 
     .form-grid {
@@ -939,9 +1224,23 @@ button {
     .search-box input {
         width: 100%;
     }
+
+    .toolbar {
+        padding: 15px;
+    }
+
+    .table-footer {
+        gap: 8px;
+        flex-direction: column;
+    }
 }
 
+/* ============================================
+   13. RESPONSIVE DESIGN - SMALL MOBILE
+============================================ */
+
 @media (max-width: 450px) {
+
     .stats-grid,
     .capacity-grid {
         grid-template-columns: 1fr 1fr;
@@ -949,14 +1248,47 @@ button {
 
     .stat-card {
         padding: 12px;
+        gap: 8px;
     }
 
     .stat-card strong {
         font-size: 19px;
     }
 
+    .stat-icon {
+        width: 36px;
+        height: 36px;
+    }
+
     .filters,
     .filter-tabs {
         gap: 5px;
+    }
+
+    .filter-btn {
+        padding: 7px 9px;
+        font-size: 10px;
+    }
+
+    .panel-body {
+        padding: 16px;
+    }
+
+    .guideline-card {
+        padding: 18px;
+    }
+
+    .weekdays,
+    .calendar-grid {
+        gap: 4px;
+    }
+
+    .calendar-day {
+        min-height: 35px;
+        font-size: 12px;
+    }
+
+    .role-row {
+        flex-direction: column;
     }
 }
