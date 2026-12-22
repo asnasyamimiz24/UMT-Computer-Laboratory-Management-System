@@ -1,131 +1,261 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+<head>
+    <!-- Basic page settings -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance & Guidelines | UMT CLMS</title>
 
-    <title>Laboratory Guidelines | UMT CLMS</title>
-
-    <!-- Link bootstrap css -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Link External CSS -->
+    <!-- External stylesheet -->
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- Link bootsrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
-
-    <!-- Link JS -->
-    <script src="js/script.js"></script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.cs
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
-<body>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="UMT Computer Laboratory Management System home">
-      <span class="brand-mark">UMT</span>
-      <span class="brand-name">UMT Computer Laboratory<br>Management System</span>
-    </a>
+<body data-page="maintenance">
 
-    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav">
-      <span></span><span></span><span></span>
-      <span class="sr-only">Toggle navigation</span>
-    </button>
+    <!-- HEADER AND NAVIGATION -->
+    <header class="topbar">
 
-    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-    <a href="index.html">Home</a>
+        <a href="index.html" class="brand">
+            <span class="brand-mark">
+                <img src="images/umt-logo.png" alt="UMT Logo">
+            </span>
 
-    <a href="about_contact.html">About Us & Contact Us</a>
+            <span class="brand-text">
+                <strong>UMT CLMS</strong>
+                <small>Computer Laboratory Management</small>
+            </span>
+        </a>
 
-    <a href="laboratories_computers.html">
-        Laboratories & Computer Availability
-    </a>
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
 
-    <a href="booking.html">Booking & My Bookings</a>
+        <nav class="nav" id="mainNav">
+            <a href="index.html">Home</a>
+            <a href="labs.html">Laboratories</a>
+            <a href="booking.html">Booking</a>
+            <a href="maintenance.html" class="active">
+                Maintenance & Guidelines
+            </a>
+            <a href="login.html">Logout</a>
+        </nav>
 
-    <a href="maintenance_guidelines.html">
-        Maintenance & Guidelines
-    </a>
+        <div class="user-chip">
+            <i class="fa-solid fa-circle-user"></i>
+            <span>UMT User</span>
+        </div>
 
-    <a class="login-link" href="login.html">Login</a>
-</nav>
-  </header>
+    </header>
 
-  <main class="page-container">
-    <section class="page-heading">
-      <p class="eyebrow">UMT COMPUTER LABORATORY MANAGEMENT SYSTEM</p>
-      <h1>Laboratory Guidelines</h1>
-      <p>Please review these guidelines before using UMT Computer Laboratory.</p>
-    </section>
+    <!-- MAIN CONTENT -->
+    <main class="page-container">
 
-    <div class="notice" role="note">
-      <span class="notice-icon" aria-hidden="true">i</span>
-      <p><strong>Important reminder:</strong> Please follow the laboratory rules to maintain a safe, clean and comfortable learning environment for everyone.</p>
-    </div>
+        <section class="page-heading">
+            <div>
+                <p class="eyebrow">LABORATORY INFORMATION</p>
+                <h1>Maintenance & Guidelines</h1>
+                <p>
+                    Review responsible laboratory use and report equipment faults to staff.
+                </p>
+            </div>
 
-    <section class="guideline-grid" aria-label="Laboratory rules and guidelines">
-      <article class="guideline-card">
-        <div class="card-topline"><span class="number">01</span><span class="card-icon" aria-hidden="true">▣</span></div>
-        <h2>Responsible Laboratory Use</h2>
-        <ul>
-          <li>Use computers and facilities for approved learning activities.</li>
-          <li>Do not change system settings or install unauthorized software.</li>
-          <li>Report equipment faults through the Maintenance Report page.</li>
-        </ul>
-      </article>
+            <div class="heading-icon">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+            </div>
+        </section>
 
-      <article class="guideline-card">
-        <div class="card-topline"><span class="number">02</span><span class="card-icon" aria-hidden="true">◇</span></div>
-        <h2>Food and Drink Restrictions</h2>
-        <ul>
-          <li>Keep food and drinks outside the laboratory.</li>
-          <li>Keep desks and workstations clean after use.</li>
-          <li>Notify staff immediately if a spill occurs.</li>
-        </ul>
-      </article>
+        <!-- TWO COLUMN LAYOUT -->
+        <section class="maintenance-layout">
 
-      <article class="guideline-card">
-        <div class="card-topline"><span class="number">03</span><span class="card-icon" aria-hidden="true">▤</span></div>
-        <h2>Personal Belongings</h2>
-        <ul>
-          <li>Keep valuables with you and bags clear of walkways.</li>
-          <li>Do not leave personal items unattended.</li>
-          <li>Sign out of accounts and take your belongings when leaving.</li>
-        </ul>
-      </article>
+            <!-- LEFT: LABORATORY GUIDELINES -->
+            <div class="panel guidelines-panel">
 
-      <article class="guideline-card qr-card">
-        <div class="card-topline"><span class="number">04</span><span class="card-icon" aria-hidden="true">▦</span></div>
-        <h2>QR Code Scanning Instructions</h2>
-        <ol>
-          <li>Locate the QR code displayed at the workstation.</li>
-          <li>Scan it using your phone camera or a QR scanner.</li>
-          <li>Open the link and confirm the laboratory and computer ID.</li>
-          <li>Follow the on-screen instructions to continue.</li>
-        </ol>
-        <p class="qr-note">QR codes are provided physically at the laboratory/workstation. This website does not generate or scan QR codes.</p>
-      </article>
-    </section>
+                <div class="panel-heading">
+                    <div>
+                        <h2>Laboratory Rules & Guidelines</h2>
+                        <p>Follow these rules when using the computer laboratory.</p>
+                    </div>
+                </div>
 
-    <section class="help-strip">
-      <div class="help-symbol" aria-hidden="true">?</div>
-      <div>
-        <h2>Need assistance?</h2>
-        <p>Contact the laboratory office or submit a maintenance report if you encounter any equipment problems.</p>
-      </div>
-      <a href="maintenance_report.html" class="help-link">Submit a Report <span aria-hidden="true">→</span></a>
-    </section>
-  </main>
+                <!-- QR CODE GUIDELINE -->
+                <article class="maintenance-guideline qr-guideline">
 
-  <footer class="site-footer">
-    <span>© <span id="currentYear"></span> Universiti Malaysia Terengganu</span>
-    <span>UMT Computer Laboratory Management System</span>
-    <div class="footer-links">
-      <a href="laboratories.html">Laboratory Guidelines</a>
-      <a href="contact.html">Contact Us</a>
-      <a href="login.html">Login</a>
-    </div>
-  </footer>
+                    <div class="qr-placeholder">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </div>
+
+                    <div>
+                        <h3>Scan the Laboratory QR Code</h3>
+                        <ol>
+                            <li>Scan the code near your workstation.</li>
+                            <li>Confirm the laboratory and computer ID.</li>
+                            <li>Use these details when booking or reporting a fault.</li>
+                        </ol>
+                    </div>
+
+                </article>
+
+                <article class="maintenance-guideline">
+                    <h3>Food & Drink</h3>
+                    <p>
+                        Food and drinks are not permitted near computer equipment.
+                        Keep liquids outside the workstation area.
+                    </p>
+                </article>
+
+                <article class="maintenance-guideline">
+                    <h3>Personal Belongings</h3>
+                    <p>
+                        Keep bags and personal items clear of walkways and equipment.
+                        Take your belongings with you when leaving.
+                    </p>
+                </article>
+
+                <article class="maintenance-guideline">
+                    <h3>Responsible Computer Use</h3>
+                    <p>
+                        Use computers for academic work, handle equipment carefully,
+                        and log out when your session ends.
+                    </p>
+                </article>
+
+            </div>
+
+            <!-- RIGHT: MAINTENANCE REPORT -->
+            <div class="maintenance-right">
+
+                <!-- REPORT FORM -->
+                <section class="panel report-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Report a Maintenance Issue</h2>
+                            <p>Submit a report if you discover faulty equipment.</p>
+                        </div>
+                    </div>
+
+                    <form id="maintenanceForm">
+
+                        <div class="maintenance-form-grid">
+
+                            <div class="maintenance-field">
+                                <label for="maintenanceLab">Laboratory</label>
+
+                                <select id="maintenanceLab" required>
+                                    <option value="">Select a laboratory</option>
+                                    <option value="Lab 1">Lab 1</option>
+                                    <option value="Lab 2">Lab 2</option>
+                                    <option value="Lab 3">Lab 3</option>
+                                    <option value="Lab 4">Lab 4</option>
+                                    <option value="Lab 5">Lab 5</option>
+                                    <option value="Lab 6">Lab 6</option>
+                                    <option value="Lab 7">Lab 7</option>
+                                </select>
+                            </div>
+
+                            <div class="maintenance-field">
+                                <label for="computerId">Computer ID</label>
+
+                                <input type="text"
+                                       id="computerId"
+                                       placeholder="e.g. PC-04"
+                                       maxlength="20"
+                                       required>
+                            </div>
+
+                        </div>
+
+                        <div class="maintenance-field">
+                            <label for="faultType">Fault Type</label>
+
+                            <select id="faultType" required>
+                                <option value="">Select fault type</option>
+                                <option value="Hardware Problem">Hardware Problem</option>
+                                <option value="Software Problem">Software Problem</option>
+                                <option value="Network Issue">Network Issue</option>
+                                <option value="Power Issue">Power Issue</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="maintenance-field">
+                            <label for="faultDescription">Description</label>
+
+                            <textarea id="faultDescription"
+                                      rows="3"
+                                      maxlength="500"
+                                      placeholder="Describe the problem and any error message"
+                                      required></textarea>
+                        </div>
+
+                        <div id="maintenanceMessage"
+                             class="form-message"
+                             role="status">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Submit Report
+                        </button>
+
+                    </form>
+
+                </section>
+
+                <!-- REPORT TRACKING -->
+                <section class="panel tracking-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Report Tracking</h2>
+                            <p>Follow the progress of reports submitted to staff.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="data-table maintenance-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Report ID</th>
+                                    <th>Laboratory / Computer</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="maintenanceRows">
+                                <tr>
+                                    <td colspan="3" class="empty-state">
+                                        No maintenance reports found.
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>
+            &copy; <span id="currentYear"></span>
+            Universiti Malaysia Terengganu. All rights reserved.
+        </p>
+    </footer>
+
 </body>
 </html>

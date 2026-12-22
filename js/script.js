@@ -1,762 +1,1223 @@
 
-/* ==========================================
-   UMT COMPUTER LABORATORY MANAGEMENT SYSTEM
-   SHARED JAVASCRIPT
-========================================== */
+/* =========================================
+   1. GLOBAL SETTINGS
+   Defines the storage keys and laboratory
+   information used by the booking system.
+========================================= */
 
 const STORAGE_KEY = "umt_clms_multipage_v1";
 const USER_KEY = "umt_clms_current_user_v1";
 
-/* ==========================================
-   SHARED FUNCTIONS
-========================================== */
+// Defines the capacity of each computer laboratory.
+const LAB_CAPACITIES = {
+    "Lab 1": 35,
+    "Lab 2": 35,
+    "Lab 3": 35,
+    "Lab 4": 50,
+    "Lab 5": 50,
+    "Lab 6": 50,
+    "Lab 7": 50
+};
 
+// Stores the current calendar month and year.
+let calendarMonth = new Date().getMonth();
+let calendarYear = new Date().getFullYear();
+let selectedCalendarDate = getTodayString();
+// Stores the selected booking filters.
+let bookingFilter = "All";
+let adminFilter = "All";
+
+
+/* =========================================
+   2. LOCAL STORAGE FUNCTIONS
+   These functions save and retrieve booking
+   records from the browser's local storage.
+========================================= */
+
+// Retrieves all saved bookings.
 function getBookings() {
     try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    } catch {
+        const savedBookings = localStorage.getItem(STORAGE_KEY);
+        return savedBookings ? JSON.parse(savedBookings) : [];
+    } catch (error) {
+        console.error("Unable to retrieve bookings:", error);
         return [];
     }
 }
 
+// Saves the updated booking list.
 function saveBookings(bookings) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+        return true;
+    } catch (error) {
+        console.error("Unable to save bookings:", error);
+        return false;
+    }
 }
 
+// Retrieves the current user information.
 function getCurrentUser() {
-    return localStorage.getItem(USER_KEY) || "UMT User";
-}
+    try {
+        const savedUser = localStorage.getItem(USER_KEY);
 
-function formatDate(date) {
-    if (!date) return "-";
-
-    return new Date(date + "T00:00:00").toLocaleDateString(
-        "en-MY",
-        {
-            day: "2-digit",
-            month: "short",
-            year: "numeric"
+        if (savedUser) {
+            return JSON.parse(savedUser);
         }
-    );
+    } catch (error) {
+        console.error("Unable to retrieve user:", error);
+    }
+
+    // Default user information for demonstration.
+    return {
+        name: "UMT User",
+        role: "Student"
+    };
 }
 
+
+/* =========================================
+   3. GENERAL HELPER FUNCTIONS
+   Provides reusable functions for formatting
+   data and displaying notifications.
+========================================= */
+
+// Escapes special HTML characters before inserting user data.
 function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[char]);
+    return String(value ?? "").replace(/[&<>"']/g, function (character) {
+        const characters = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+
+        return characters[character];
+    });
 }
 
+// Formats a date string into a readable date.
+function formatDate(dateString) {
+    if (!dateString) return "-";
+
+    const date = new Date(dateString + "T00:00:00");
+
+    if (Number.isNaN(date.getTime())) return "-";
+
+    return date.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+// Returns today's date in YYYY-MM-DD format.
+function getTodayString() {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+// Generates a CSS class based on the booking status.
+function getStatusClass(status) {
+    const normalisedStatus = String(status || "").toLowerCase();
+
+    if (normalisedStatus === "approved") return "status-approved";
+    if (normalisedStatus === "rejected") return "status-rejected";
+
+    return "status-pending";
+}
+
+// Displays a temporary notification message.
 function showToast(message) {
     const toast = document.getElementById("toast");
 
     if (!toast) return;
 
     toast.textContent = message;
-    toast.style.display = "block";
+    toast.classList.add("show");
 
-    setTimeout(() => {
-        toast.style.display = "none";
+    window.setTimeout(function () {
+        toast.classList.remove("show");
     }, 3000);
 }
 
-/* ==========================================
-   NAVIGATION AND FOOTER
-========================================== */
+// Displays a message inside the booking form.
+function showFormMessage(message, type) {
+    const messageBox = document.getElementById("formMessage");
 
-document.addEventListener("DOMContentLoaded", () => {
+    if (!messageBox) return;
 
+    messageBox.textContent = message;
+    messageBox.className = "form-message " + type;
+    messageBox.style.display = "block";
+}
+
+// Updates the year displayed in the footer.
+function updateFooterYear() {
+    const yearElement = document.getElementById("currentYear");
+
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+}
+
+
+/* =========================================
+   4. MOBILE NAVIGATION
+   Opens and closes the navigation menu
+   when the mobile toggle button is clicked.
+========================================= */
+
+function initMobileNavigation() {
     const menuToggle = document.getElementById("menuToggle");
     const mainNav = document.getElementById("mainNav");
 
-    if (menuToggle && mainNav) {
-        menuToggle.addEventListener("click", () => {
-            const isOpen = mainNav.classList.toggle("open");
+    if (!menuToggle || !mainNav) return;
 
-            menuToggle.setAttribute(
-                "aria-expanded",
-                String(isOpen)
-            );
-        });
+    menuToggle.addEventListener("click", function () {
+        mainNav.classList.toggle("open");
+
+        const icon = menuToggle.querySelector("i");
+
+        if (icon) {
+            icon.classList.toggle("fa-bars");
+            icon.classList.toggle("fa-xmark");
+        }
+    });
+}
+
+
+/* =========================================
+   5. BOOKING TYPE SELECTION
+   Allows students to select individual
+   computers and lecturers to reserve a lab.
+========================================= */
+
+function initBookingTypeSelection() {
+    const studentBtn = document.getElementById("studentBtn");
+    const lecturerBtn = document.getElementById("lecturerBtn");
+
+    const bookingType = document.getElementById("bookingType");
+    const computerField = document.getElementById("computerField");
+    const computerSelect = document.getElementById("computerSelect");
+    const participantsField = document.getElementById("participantsField");
+    const participantsInput = document.getElementById("participants");
+
+    if (!studentBtn || !lecturerBtn) return;
+
+    // Changes the booking form based on the selected role.
+    function setBookingType(type) {
+        bookingType.value = type;
+
+        studentBtn.classList.toggle("active", type === "Student");
+        lecturerBtn.classList.toggle("active", type === "Lecturer");
+
+        if (type === "Student") {
+            computerField.classList.remove("hidden");
+            participantsField.classList.add("hidden");
+
+            computerSelect.required = true;
+            participantsInput.required = false;
+        } else {
+            computerField.classList.add("hidden");
+            participantsField.classList.remove("hidden");
+
+            computerSelect.required = false;
+            participantsInput.required = true;
+        }
     }
 
-    const currentYear = document.getElementById("currentYear");
+    studentBtn.addEventListener("click", function () {
+        setBookingType("Student");
+    });
 
-    if (currentYear) {
-        currentYear.textContent = new Date().getFullYear();
-    }
+    lecturerBtn.addEventListener("click", function () {
+        setBookingType("Lecturer");
+    });
 
-    initBookingPage();
-    initAdminBookingPage();
+    setBookingType("Student");
+}
 
-});
 
-/* ==========================================
-   BOOKING PAGE
-========================================== */
+/* =========================================
+   6. LABORATORY AND COMPUTER SELECTION
+   Updates the available computer options
+   based on the selected laboratory.
+========================================= */
 
-function initBookingPage() {
+function initLaboratorySelection() {
+    const labSelect = document.getElementById("labSelect");
+    const computerSelect = document.getElementById("computerSelect");
+    const capacityNote = document.getElementById("capacityNote");
+    const participantsInput = document.getElementById("participants");
 
+    if (!labSelect) return;
+
+    labSelect.addEventListener("change", function () {
+        const selectedLab = labSelect.value;
+        const capacity = LAB_CAPACITIES[selectedLab];
+
+        // Updates the laboratory capacity information.
+        if (capacityNote) {
+            capacityNote.textContent = capacity
+                ? `Laboratory capacity: ${capacity} computers.`
+                : "Select a laboratory to view its capacity.";
+        }
+
+        // Creates computer options for student bookings.
+        if (computerSelect) {
+            computerSelect.innerHTML =
+                '<option value="">Select a computer</option>';
+
+            if (capacity) {
+                for (let number = 1; number <= capacity; number++) {
+                    const option = document.createElement("option");
+
+                    option.value = `Computer ${number}`;
+                    option.textContent = `Computer ${number}`;
+
+                    computerSelect.appendChild(option);
+                }
+            }
+        }
+
+        // Updates the maximum number of participants.
+        if (participantsInput && capacity) {
+            participantsInput.max = capacity;
+        }
+    });
+}
+
+
+/* =========================================
+   7. BOOKING CONFLICT CHECK
+   Checks whether an existing booking has
+   the same laboratory, date and time.
+========================================= */
+
+function hasBookingConflict(newBooking, bookings) {
+    return bookings.some(function (booking) {
+        // Rejected bookings do not block new requests.
+        if (booking.status === "Rejected") return false;
+
+        const sameLab = booking.lab === newBooking.lab;
+        const sameDate = booking.date === newBooking.date;
+        const sameTime = booking.time === newBooking.time;
+
+        if (!sameLab || !sameDate || !sameTime) {
+            return false;
+        }
+
+        // A lecturer reserves the entire laboratory.
+        if (
+            booking.bookingType === "Lecturer" ||
+            newBooking.bookingType === "Lecturer"
+        ) {
+            return true;
+        }
+
+        // Students cannot request the same computer twice.
+        return booking.computer === newBooking.computer;
+    });
+}
+
+
+/* =========================================
+   8. BOOKING FORM SUBMISSION
+   Validates the submitted information and
+   saves a new booking request.
+========================================= */
+
+function initBookingForm() {
     const bookingForm = document.getElementById("bookingForm");
 
     if (!bookingForm) return;
 
-    const labs = [
-        { id: "LAB1", capacity: 35 },
-        { id: "LAB2", capacity: 35 },
-        { id: "LAB3", capacity: 35 },
-        { id: "LAB4", capacity: 50 },
-        { id: "LAB5", capacity: 50 },
-        { id: "LAB6", capacity: 50 },
-        { id: "LAB7", capacity: 50 }
-    ];
-
-    const labSelect = document.getElementById("labSelect");
-    const computerSelect = document.getElementById("computerSelect");
-    const computerField = document.getElementById("computerField");
-    const participantsField = document.getElementById("participantsField");
-    const participants = document.getElementById("participants");
-    const capacityNote = document.getElementById("capacityNote");
-    const bookingType = document.getElementById("bookingType");
+    // Prevents users from selecting past booking dates.
     const bookingDate = document.getElementById("bookingDate");
-    const timeSlot = document.getElementById("timeSlot");
-    const purpose = document.getElementById("purpose");
-    const formMessage = document.getElementById("formMessage");
 
-    const studentBtn = document.getElementById("studentBtn");
-    const lecturerBtn = document.getElementById("lecturerBtn");
+    if (bookingDate) {
+        bookingDate.min = getTodayString();
+    }
 
-    let currentRole = "Student";
-    let selectedDate = new Date();
-    let calendarDate = new Date();
+    bookingForm.addEventListener("submit", function (event) {
+        event.preventDefault();
 
-    /* Populate laboratories */
+        const bookingType = document.getElementById("bookingType").value;
+        const lab = document.getElementById("labSelect").value;
+        const computer = document.getElementById("computerSelect").value;
+        const date = document.getElementById("bookingDate").value;
+        const time = document.getElementById("timeSlot").value;
+        const purpose = document.getElementById("purpose").value.trim();
 
-    labSelect.innerHTML = '<option value="">Select laboratory</option>';
+        const participantsInput = document.getElementById("participants");
+        const participants = Number(participantsInput.value);
 
-    labs.forEach(lab => {
-        labSelect.innerHTML += `
-            <option value="${lab.id}">
-                ${lab.id}
-            </option>
-        `;
-    });
+        const currentUser = getCurrentUser();
+        const capacity = LAB_CAPACITIES[lab];
 
-    function updateComputerList() {
-
-        const selectedLab = labs.find(
-            lab => lab.id === labSelect.value
-        );
-
-        computerSelect.innerHTML =
-            '<option value="">Select computer</option>';
-
-        if (!selectedLab) {
-            capacityNote.textContent = "";
+        // Validates the selected laboratory.
+        if (!capacity) {
+            showFormMessage("Please select a valid laboratory.", "error");
             return;
         }
 
-        capacityNote.textContent =
-            `Laboratory capacity: ${selectedLab.capacity} computers.`;
-
-        for (let i = 1; i <= selectedLab.capacity; i++) {
-            const computerID =
-                `${selectedLab.id}-PC${String(i).padStart(2, "0")}`;
-
-            computerSelect.innerHTML += `
-                <option value="${computerID}">
-                    ${computerID}
-                </option>
-            `;
+        // Prevents past dates from being submitted.
+        if (!date || date < getTodayString()) {
+            showFormMessage("Please select a valid future date.", "error");
+            return;
         }
-    }
 
-    labSelect.addEventListener("change", updateComputerList);
-
-    /* Role selection */
-
-    function setRole(role) {
-
-        currentRole = role;
-
-        studentBtn.classList.toggle(
-            "active",
-            role === "Student"
-        );
-
-        lecturerBtn.classList.toggle(
-            "active",
-            role === "Lecturer"
-        );
-
-        if (role === "Student") {
-
-            bookingType.textContent = "Individual Computer";
-
-            computerField.style.display = "block";
-            participantsField.style.display = "none";
-
-            computerSelect.required = true;
-            participants.required = false;
-
-        } else {
-
-            bookingType.textContent = "Laboratory Booking";
-
-            computerField.style.display = "none";
-            participantsField.style.display = "block";
-
-            computerSelect.required = false;
-            participants.required = true;
+        // Validates the booking purpose.
+        if (!purpose) {
+            showFormMessage("Please enter the purpose of booking.", "error");
+            return;
         }
-    }
 
-    studentBtn.addEventListener("click", () => {
-        setRole("Student");
-    });
+        // Validates student computer selection.
+        if (bookingType === "Student" && !computer) {
+            showFormMessage("Please select a computer.", "error");
+            return;
+        }
 
-    lecturerBtn.addEventListener("click", () => {
-        setRole("Lecturer");
-    });
-
-    /* Calendar */
-
-    const monthLabel = document.getElementById("monthLabel");
-    const calendarGrid = document.getElementById("calendarGrid");
-
-    function renderCalendar() {
-
-        if (!monthLabel || !calendarGrid) return;
-
-        const year = calendarDate.getFullYear();
-        const month = calendarDate.getMonth();
-
-        const firstDay = new Date(year, month, 1).getDay();
-        const totalDays = new Date(year, month + 1, 0).getDate();
-
-        monthLabel.textContent = calendarDate.toLocaleDateString(
-            "en-MY",
-            {
-                month: "long",
-                year: "numeric"
+        // Validates lecturer participant information.
+        if (bookingType === "Lecturer") {
+            if (
+                !Number.isInteger(participants) ||
+                participants < 1 ||
+                participants > capacity
+            ) {
+                showFormMessage(
+                    `Participants must be between 1 and ${capacity}.`,
+                    "error"
+                );
+                return;
             }
-        );
-
-        calendarGrid.innerHTML = "";
-
-        for (let i = 0; i < firstDay; i++) {
-            calendarGrid.innerHTML += "<div></div>";
         }
 
+        // Creates a new booking object.
+        const newBooking = {
+            id: "BK" + Date.now(),
+            user: currentUser.name || "UMT User",
+            role: bookingType,
+            bookingType: bookingType,
+            lab: lab,
+            computer: bookingType === "Student" ? computer : "Full Laboratory",
+            participants: bookingType === "Lecturer" ? participants : 1,
+            date: date,
+            time: time,
+            purpose: purpose,
+            status: "Pending",
+            createdAt: new Date().toISOString()
+        };
+
+        // Retrieves existing records before saving.
         const bookings = getBookings();
 
-        for (let day = 1; day <= totalDays; day++) {
-
-            const date =
-                `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-
-            const hasBooking = bookings.some(
-                booking => booking.date === date
+        // Checks for a conflicting booking request.
+        if (hasBookingConflict(newBooking, bookings)) {
+            showFormMessage(
+                "This laboratory, computer or time slot already has a booking request.",
+                "error"
             );
-
-            const isSelected =
-                selectedDate.getFullYear() === year &&
-                selectedDate.getMonth() === month &&
-                selectedDate.getDate() === day;
-
-            calendarGrid.innerHTML += `
-                <button
-                    type="button"
-                    class="calendar-day
-                    ${hasBooking ? "has-booking" : ""}
-                    ${isSelected ? "selected" : ""}"
-                    data-date="${date}">
-                    ${day}
-                </button>
-            `;
+            return;
         }
 
-        calendarGrid.querySelectorAll("[data-date]").forEach(button => {
+        // Adds the new booking to the saved records.
+        bookings.push(newBooking);
 
-            button.addEventListener("click", () => {
+        if (!saveBookings(bookings)) {
+            showFormMessage("Unable to save the booking. Please try again.", "error");
+            return;
+        }
 
-                const parts = button.dataset.date.split("-");
+        // Updates the page after a successful submission.
+        bookingForm.reset();
+        initBookingTypeReset();
 
-                selectedDate = new Date(
-                    Number(parts[0]),
-                    Number(parts[1]) - 1,
-                    Number(parts[2])
-                );
+        showFormMessage(
+            "Your booking request has been submitted successfully. Status: Pending.",
+            "success"
+        );
 
-                bookingDate.value = button.dataset.date;
+        renderMyBookings();
+        renderCalendar();
 
-                renderCalendar();
-            });
+        showToast("Booking request submitted successfully.");
+    });
+}
+
+// Resets the form to the default student booking type.
+function initBookingTypeReset() {
+    const studentBtn = document.getElementById("studentBtn");
+    const lecturerBtn = document.getElementById("lecturerBtn");
+    const bookingType = document.getElementById("bookingType");
+
+    const computerField = document.getElementById("computerField");
+    const participantsField = document.getElementById("participantsField");
+    const computerSelect = document.getElementById("computerSelect");
+    const participantsInput = document.getElementById("participants");
+
+    if (!studentBtn || !lecturerBtn) return;
+
+    bookingType.value = "Student";
+    studentBtn.classList.add("active");
+    lecturerBtn.classList.remove("active");
+
+    computerField.classList.remove("hidden");
+    participantsField.classList.add("hidden");
+
+    computerSelect.required = true;
+    participantsInput.required = false;
+}
+
+
+/* =========================================
+   9. MY BOOKINGS TABLE
+   Displays booking records belonging to
+   the current user and applies status filters.
+========================================= */
+
+function renderMyBookings() {
+    const bookingRows = document.getElementById("bookingRows");
+
+    if (!bookingRows) return;
+
+    const currentUser = getCurrentUser();
+
+    // Retrieves bookings belonging to the current user.
+    let bookings = getBookings().filter(function (booking) {
+        return booking.user === currentUser.name;
+    });
+
+    // Applies the selected status filter.
+    if (bookingFilter !== "All") {
+        bookings = bookings.filter(function (booking) {
+            return booking.status === bookingFilter;
         });
     }
 
-    document.getElementById("prevMonth")?.addEventListener("click", () => {
-        calendarDate.setMonth(calendarDate.getMonth() - 1);
-        renderCalendar();
-    });
+    // Displays a message if there are no records.
+    if (bookings.length === 0) {
+        bookingRows.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-state">
+                    No booking records found.
+                </td>
+            </tr>
+        `;
+        return;
+    }
 
-    document.getElementById("nextMonth")?.addEventListener("click", () => {
-        calendarDate.setMonth(calendarDate.getMonth() + 1);
-        renderCalendar();
-    });
-
-    bookingDate.value =
-        selectedDate.toLocaleDateString("en-CA");
-
-    bookingDate.addEventListener("change", () => {
-
-        if (!bookingDate.value) return;
-
-        const parts = bookingDate.value.split("-");
-
-        selectedDate = new Date(
-            Number(parts[0]),
-            Number(parts[1]) - 1,
-            Number(parts[2])
-        );
-
-        calendarDate = new Date(selectedDate);
-
-        renderCalendar();
-    });
-
-    /* My Bookings */
-
-    let bookingFilter = "All";
-
-    function renderMyBookings() {
-
-        const rows = document.getElementById("bookingRows");
-
-        if (!rows) return;
-
-        const user = getCurrentUser();
-
-        const bookings = getBookings().filter(
-            booking => booking.requester === user
-        );
-
-        const filtered = bookingFilter === "All"
-            ? bookings
-            : bookings.filter(
-                booking => booking.status === bookingFilter
-            );
-
-        if (filtered.length === 0) {
-
-            rows.innerHTML = `
-                <tr>
-                    <td colspan="4" style="text-align:center;padding:25px;color:#788078">
-                        No booking requests found.
-                    </td>
-                </tr>
-            `;
-
-            return;
-        }
-
-        rows.innerHTML = filtered.map(booking => `
+    // Generates table rows from the booking records.
+    bookingRows.innerHTML = bookings.map(function (booking) {
+        return `
             <tr>
                 <td>${escapeHTML(booking.id)}</td>
+                <td>${escapeHTML(booking.lab)}</td>
+                <td>${escapeHTML(booking.computer)}</td>
+                <td>${formatDate(booking.date)}</td>
+                <td>${escapeHTML(booking.time)}</td>
                 <td>
-                    ${escapeHTML(booking.type)}
-                    <br>
-                    <small>${escapeHTML(booking.lab)}</small>
-                    <br>
-                    <small>${escapeHTML(booking.computer || "Full Laboratory")}</small>
-                </td>
-                <td>
-                    ${formatDate(booking.date)}
-                    <br>
-                    ${escapeHTML(booking.time)}
-                </td>
-                <td>
-                    <span class="status ${booking.status.toLowerCase()}">
+                    <span class="status ${getStatusClass(booking.status)}">
                         ${escapeHTML(booking.status)}
                     </span>
                 </td>
             </tr>
-        `).join("");
-    }
+        `;
+    }).join("");
+}
 
-    document.querySelectorAll(".filter-btn[data-filter]").forEach(button => {
+// Initialises the status filter buttons for the user's bookings.
+function initMyBookingFilters() {
+    const filterButtons = document.querySelectorAll(
+        ".table-heading [data-filter]"
+    );
 
-        button.addEventListener("click", () => {
+    filterButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            bookingFilter = button.dataset.filter || "All";
 
-            bookingFilter = button.dataset.filter;
-
-            document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
-                btn.classList.remove("active");
-            });
-
-            button.classList.add("active");
+            document.querySelectorAll(".table-heading [data-filter]")
+                .forEach(function (item) {
+                    item.classList.toggle("active", item === button);
+                });
 
             renderMyBookings();
         });
     });
-
-    /* Submit Booking */
-
-    bookingForm.addEventListener("submit", event => {
-
-        event.preventDefault();
-
-        const selectedLab = labs.find(
-            lab => lab.id === labSelect.value
-        );
-
-        if (!selectedLab) {
-            formMessage.textContent = "Please select a laboratory.";
-            return;
-        }
-
-        if (!bookingDate.value || !timeSlot.value || !purpose.value.trim()) {
-            formMessage.textContent = "Please complete all required fields.";
-            return;
-        }
-
-        if (bookingDate.value < new Date().toLocaleDateString("en-CA")) {
-            formMessage.textContent = "Please select a future date.";
-            return;
-        }
-
-        if (currentRole === "Student" && !computerSelect.value) {
-            formMessage.textContent = "Please select a computer.";
-            return;
-        }
-
-        if (currentRole === "Lecturer") {
-
-            const number = Number(participants.value);
-
-            if (!Number.isInteger(number) || number < 1) {
-                formMessage.textContent = "Enter a valid number of participants.";
-                return;
-            }
-
-            if (number > selectedLab.capacity) {
-                formMessage.textContent =
-                    "The number of participants exceeds laboratory capacity.";
-                return;
-            }
-        }
-
-        const bookings = getBookings();
-
-        const newBooking = {
-            id: "BK" + Date.now(),
-            requester: getCurrentUser(),
-            role: currentRole,
-            type: currentRole === "Student"
-                ? "Individual Computer"
-                : "Laboratory Booking",
-            lab: labSelect.value,
-            computer: currentRole === "Student"
-                ? computerSelect.value
-                : "Full Laboratory",
-            participants: currentRole === "Lecturer"
-                ? Number(participants.value)
-                : 1,
-            date: bookingDate.value,
-            time: timeSlot.value,
-            purpose: purpose.value.trim(),
-            status: "Pending"
-        };
-
-        bookings.push(newBooking);
-        saveBookings(bookings);
-
-        formMessage.textContent =
-            "Booking request submitted successfully. Waiting for Staff approval.";
-
-        bookingForm.reset();
-
-        setRole("Student");
-
-        renderCalendar();
-        renderMyBookings();
-    });
-
-    setRole("Student");
-    renderCalendar();
-    renderMyBookings();
 }
 
-/* ==========================================
-   ADMIN - MANAGE BOOKINGS PAGE
-========================================== */
 
-function initAdminBookingPage() {
+/* =========================================
+   10. BOOKING CALENDAR
+   Generates a monthly calendar and marks
+   dates that contain booking requests.
+========================================= */
 
+function renderCalendar() {
+    const calendarGrid = document.getElementById("calendarGrid");
+    const monthLabel = document.getElementById("monthLabel");
+
+    if (!calendarGrid || !monthLabel) return;
+
+    const firstDay = new Date(
+        calendarYear,
+        calendarMonth,
+        1
+    ).getDay();
+
+    const daysInMonth = new Date(
+        calendarYear,
+        calendarMonth + 1,
+        0
+    ).getDate();
+
+    const monthName = new Date(
+        calendarYear,
+        calendarMonth
+    ).toLocaleDateString("en-US", {
+        month: "long",
+        year: "numeric"
+    });
+
+    monthLabel.textContent = monthName;
+
+    const bookings = getBookings().filter(function (booking) {
+        return booking.status === "Pending" ||
+               booking.status === "Approved";
+    });
+
+    const today = getTodayString();
+
+    let calendarHTML = "";
+
+    // Adds empty spaces before the first day.
+    for (let i = 0; i < firstDay; i++) {
+        calendarHTML += `
+            <span class="calendar-day empty"></span>
+        `;
+    }
+
+    // Generates calendar days.
+    for (let day = 1; day <= daysInMonth; day++) {
+
+        const dateString =
+            `${calendarYear}-${String(calendarMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
+        const dateBookings = bookings.filter(function (booking) {
+            return booking.date === dateString;
+        });
+
+        const hasPending = dateBookings.some(function (booking) {
+            return booking.status === "Pending";
+        });
+
+        const hasApproved = dateBookings.some(function (booking) {
+            return booking.status === "Approved";
+        });
+
+        const isToday = dateString === today;
+        const isSelected = dateString === selectedCalendarDate;
+
+        let classes = "calendar-day";
+
+        if (isToday) classes += " today";
+        if (isSelected) classes += " selected";
+        if (hasPending) classes += " has-pending";
+        if (hasApproved) classes += " has-approved";
+
+        calendarHTML += `
+            <button
+                type="button"
+                class="${classes}"
+                data-date="${dateString}"
+                aria-pressed="${isSelected}"
+                aria-label="${dateString}${dateBookings.length ? ", has bookings" : ""}"
+            >
+                <span class="day-number">${day}</span>
+
+                <span class="day-indicators">
+                    ${hasPending ? '<i class="pending-indicator"></i>' : ""}
+                    ${hasApproved ? '<i class="approved-indicator"></i>' : ""}
+                </span>
+            </button>
+        `;
+    }
+
+    calendarGrid.innerHTML = calendarHTML;
+
+    // Handles date selection.
+    calendarGrid.querySelectorAll("[data-date]").forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            selectedCalendarDate = button.dataset.date;
+
+            renderCalendar();
+            renderSelectedDateBookings();
+        });
+    });
+
+    renderSelectedDateBookings();
+}
+
+
+// Displays bookings for the selected date.
+function renderSelectedDateBookings() {
+
+    const selectedDateLabel = document.getElementById(
+        "selectedDateLabel"
+    );
+
+    const selectedDateBookings = document.getElementById(
+        "selectedDateBookings"
+    );
+
+    if (!selectedDateLabel || !selectedDateBookings) return;
+
+    selectedDateLabel.textContent =
+        "Bookings on " + formatDate(selectedCalendarDate);
+
+    const bookings = getBookings().filter(function (booking) {
+
+        return (
+            booking.date === selectedCalendarDate &&
+            (booking.status === "Pending" ||
+             booking.status === "Approved")
+        );
+
+    });
+
+    if (bookings.length === 0) {
+
+        selectedDateBookings.innerHTML = `
+            <p class="empty-state">
+                No active bookings for this date.
+            </p>
+        `;
+
+        return;
+    }
+
+    selectedDateBookings.innerHTML = bookings.map(function (booking) {
+
+        return `
+            <div class="calendar-booking-item">
+
+                <div>
+                    <strong>${escapeHTML(booking.lab)}</strong>
+
+                    <p>
+                        ${escapeHTML(booking.computer)}
+                    </p>
+
+                    <small>
+                        ${escapeHTML(booking.time)}
+                    </small>
+                </div>
+
+                <span class="status ${getStatusClass(booking.status)}">
+                    ${escapeHTML(booking.status)}
+                </span>
+
+            </div>
+        `;
+
+    }).join("");
+}
+
+
+// Handles previous and next month navigation.
+function initCalendarNavigation() {
+
+    const previousButton = document.getElementById("prevMonth");
+    const nextButton = document.getElementById("nextMonth");
+
+    if (previousButton) {
+
+        previousButton.addEventListener("click", function () {
+
+            calendarMonth--;
+
+            if (calendarMonth < 0) {
+                calendarMonth = 11;
+                calendarYear--;
+            }
+
+            renderCalendar();
+        });
+    }
+
+    if (nextButton) {
+
+        nextButton.addEventListener("click", function () {
+
+            calendarMonth++;
+
+            if (calendarMonth > 11) {
+                calendarMonth = 0;
+                calendarYear++;
+            }
+
+            renderCalendar();
+        });
+    }
+}
+
+/* =========================================
+   11. ADMIN BOOKING SUMMARY
+   Calculates the number of booking requests
+   based on their current status.
+========================================= */
+
+function renderAdminSummary() {
+    const bookings = getBookings();
+
+    const totalCount = document.getElementById("totalCount");
+    const pendingCount = document.getElementById("pendingCount");
+    const approvedCount = document.getElementById("approvedCount");
+    const rejectedCount = document.getElementById("rejectedCount");
+
+    if (totalCount) totalCount.textContent = bookings.length;
+
+    if (pendingCount) {
+        pendingCount.textContent = bookings.filter(
+            booking => booking.status === "Pending"
+        ).length;
+    }
+
+    if (approvedCount) {
+        approvedCount.textContent = bookings.filter(
+            booking => booking.status === "Approved"
+        ).length;
+    }
+
+    if (rejectedCount) {
+        rejectedCount.textContent = bookings.filter(
+            booking => booking.status === "Rejected"
+        ).length;
+    }
+}
+
+
+/* =========================================
+   12. ADMIN BOOKING TABLE
+   Displays all booking requests and allows
+   staff to search and filter the records.
+========================================= */
+
+function renderAdminBookings() {
     const requestRows = document.getElementById("requestRows");
 
     if (!requestRows) return;
 
-    const capacities = [
-        { lab: "LAB1", computers: 35 },
-        { lab: "LAB2", computers: 35 },
-        { lab: "LAB3", computers: 35 },
-        { lab: "LAB4", computers: 50 },
-        { lab: "LAB5", computers: 50 },
-        { lab: "LAB6", computers: 50 },
-        { lab: "LAB7", computers: 50 }
-    ];
+    let bookings = getBookings();
 
-    let currentFilter = "All";
+    const searchInput = document.getElementById("searchInput");
+    const searchText = searchInput
+        ? searchInput.value.trim().toLowerCase()
+        : "";
 
-    const todayLabel = document.getElementById("todayLabel");
-
-    if (todayLabel) {
-        todayLabel.textContent = new Date().toLocaleDateString(
-            "en-MY",
-            {
-                day: "2-digit",
-                month: "long",
-                year: "numeric"
-            }
-        );
+    // Applies the selected status filter.
+    if (adminFilter !== "All") {
+        bookings = bookings.filter(function (booking) {
+            return booking.status === adminFilter;
+        });
     }
 
-    /* Capacity reference */
+    // Searches booking records using selected text.
+    if (searchText) {
+        bookings = bookings.filter(function (booking) {
+            const searchableText = [
+                booking.id,
+                booking.user,
+                booking.role,
+                booking.lab,
+                booking.computer,
+                booking.purpose
+            ].join(" ").toLowerCase();
 
-    const capacityGrid = document.getElementById("capacityGrid");
-
-    if (capacityGrid) {
-
-        capacityGrid.innerHTML = capacities.map(item => `
-            <div class="capacity-card">
-                <strong>${item.lab}</strong>
-                <span>${item.computers} computers</span>
-            </div>
-        `).join("");
+            return searchableText.includes(searchText);
+        });
     }
 
-    /* Update statistics */
+    // Displays a message if no records are found.
+    if (bookings.length === 0) {
+        requestRows.innerHTML = `
+            <tr>
+                <td colspan="10" class="empty-state">
+                    No booking requests found.
+                </td>
+            </tr>
+        `;
+    } else {
+        // Creates a table row for each booking request.
+        requestRows.innerHTML = bookings.map(function (booking) {
+            const isPending = booking.status === "Pending";
 
-    function updateStatistics(bookings) {
-
-        const total = bookings.length;
-
-        const pending = bookings.filter(
-            booking => booking.status === "Pending"
-        ).length;
-
-        const approved = bookings.filter(
-            booking => booking.status === "Approved"
-        ).length;
-
-        const rejected = bookings.filter(
-            booking => booking.status === "Rejected"
-        ).length;
-
-        document.getElementById("totalCount").textContent = total;
-        document.getElementById("pendingCount").textContent = pending;
-        document.getElementById("approvedCount").textContent = approved;
-        document.getElementById("rejectedCount").textContent = rejected;
-    }
-
-    /* Render requests */
-
-    function renderRequests() {
-
-        const bookings = getBookings();
-
-        const searchInput = document.getElementById("searchInput");
-
-        const searchTerm = searchInput
-            ? searchInput.value.toLowerCase().trim()
-            : "";
-
-        let filtered = bookings;
-
-        if (currentFilter !== "All") {
-            filtered = filtered.filter(
-                booking => booking.status === currentFilter
-            );
-        }
-
-        if (searchTerm) {
-
-            filtered = filtered.filter(booking => {
-
-                const searchable = [
-                    booking.id,
-                    booking.requester,
-                    booking.lab,
-                    booking.computer,
-                    booking.type,
-                    booking.role
-                ].join(" ").toLowerCase();
-
-                return searchable.includes(searchTerm);
-            });
-        }
-
-        updateStatistics(bookings);
-
-        if (filtered.length === 0) {
-
-            requestRows.innerHTML = `
+            return `
                 <tr>
-                    <td colspan="6" style="text-align:center;padding:25px;color:#788078">
-                        No booking requests found.
+                    <td>${escapeHTML(booking.id)}</td>
+                    <td>${escapeHTML(booking.user)}</td>
+                    <td>${escapeHTML(booking.role)}</td>
+                    <td>${escapeHTML(booking.lab)}</td>
+                    <td>${escapeHTML(booking.computer)}</td>
+                    <td>${formatDate(booking.date)}</td>
+                    <td>${escapeHTML(booking.time)}</td>
+                    <td>${escapeHTML(booking.purpose)}</td>
+                    <td>
+                        <span class="status ${getStatusClass(booking.status)}">
+                            ${escapeHTML(booking.status)}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            <button
+                                type="button"
+                                class="action-btn approve-btn"
+                                data-action="approve"
+                                data-id="${escapeHTML(booking.id)}"
+                                ${!isPending ? "disabled" : ""}
+                                aria-label="Approve booking">
+                                <i class="fa-solid fa-check"></i>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="action-btn reject-btn"
+                                data-action="reject"
+                                data-id="${escapeHTML(booking.id)}"
+                                ${!isPending ? "disabled" : ""}
+                                aria-label="Reject booking">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
                     </td>
                 </tr>
             `;
-
-        } else {
-
-            requestRows.innerHTML = filtered.map(booking => {
-
-                const isPending = booking.status === "Pending";
-
-                return `
-                    <tr>
-                        <td>${escapeHTML(booking.id)}</td>
-
-                        <td>
-                            ${escapeHTML(booking.requester)}
-                            <br>
-                            <small>${escapeHTML(booking.role)}</small>
-                        </td>
-
-                        <td>
-                            ${escapeHTML(booking.type)}
-                            <br>
-                            ${escapeHTML(booking.lab)}
-                            <br>
-                            <small>${escapeHTML(booking.computer || "Full Laboratory")}</small>
-                            <br>
-                            <small>${escapeHTML(booking.purpose)}</small>
-                        </td>
-
-                        <td>
-                            ${formatDate(booking.date)}
-                            <br>
-                            ${escapeHTML(booking.time)}
-                        </td>
-
-                        <td>
-                            <span class="status ${booking.status.toLowerCase()}">
-                                ${escapeHTML(booking.status)}
-                            </span>
-                        </td>
-
-                        <td>
-                            ${isPending ? `
-                                <button
-                                    class="action-btn approve-btn"
-                                    data-action="approve"
-                                    data-id="${escapeHTML(booking.id)}">
-                                    Approve
-                                </button>
-
-                                <button
-                                    class="action-btn reject-btn"
-                                    data-action="reject"
-                                    data-id="${escapeHTML(booking.id)}">
-                                    Reject
-                                </button>
-                            ` : `
-                                <span style="color:#788078;font-size:11px">
-                                    No action
-                                </span>
-                            `}
-                        </td>
-                    </tr>
-                `;
-            }).join("");
-        }
-
-        const resultCount = document.getElementById("resultCount");
-
-        if (resultCount) {
-            resultCount.textContent =
-                `Showing ${filtered.length} of ${bookings.length} requests`;
-        }
+        }).join("");
     }
 
-    /* Filter buttons */
+    // Updates the number of displayed records.
+    const resultCount = document.getElementById("resultCount");
 
-    document.querySelectorAll(".filter-tabs .filter-btn").forEach(button => {
+    if (resultCount) {
+        resultCount.textContent =
+            `${bookings.length} booking request(s)`;
+    }
 
-        button.addEventListener("click", () => {
+    renderAdminSummary();
+}
 
-            currentFilter = button.dataset.filter;
 
-            document.querySelectorAll(".filter-tabs .filter-btn").forEach(btn => {
-                btn.classList.remove("active");
-            });
+/* =========================================
+   13. ADMIN BOOKING ACTIONS
+   Allows staff to approve or reject pending
+   booking requests.
+========================================= */
 
-            button.classList.add("active");
+function initAdminBookingActions() {
+    const requestRows = document.getElementById("requestRows");
 
-            renderRequests();
-        });
-    });
+    if (!requestRows) return;
 
-    /* Search */
+    // Uses event delegation for dynamically generated buttons.
+    requestRows.addEventListener("click", function (event) {
+        const actionButton = event.target.closest("[data-action]");
 
-    document.getElementById("searchInput")?.addEventListener(
-        "input",
-        renderRequests
-    );
+        if (!actionButton || actionButton.disabled) return;
 
-    /* Approve and Reject */
-
-    requestRows.addEventListener("click", event => {
-
-        const button = event.target.closest("[data-action]");
-
-        if (!button) return;
-
-        const bookingID = button.dataset.id;
-        const action = button.dataset.action;
+        const bookingId = actionButton.dataset.id;
+        const action = actionButton.dataset.action;
 
         const bookings = getBookings();
 
-        const booking = bookings.find(
-            item => item.id === bookingID
+        const selectedBooking = bookings.find(function (booking) {
+            return booking.id === bookingId;
+        });
+
+        if (!selectedBooking) {
+            showToast("Booking record not found.");
+            return;
+        }
+
+        // Only pending requests can be updated.
+        if (selectedBooking.status !== "Pending") {
+            showToast("This booking has already been processed.");
+            return;
+        }
+
+        // Updates the booking status after confirmation.
+        const newStatus = action === "approve" ? "Approved" : "Rejected";
+
+        const confirmed = window.confirm(
+            `Are you sure you want to ${action} this booking request?`
         );
 
-        if (!booking || booking.status !== "Pending") return;
+        if (!confirmed) return;
 
-        if (action === "approve") {
+        selectedBooking.status = newStatus;
+        selectedBooking.updatedAt = new Date().toISOString();
 
-            booking.status = "Approved";
-
-            saveBookings(bookings);
-
-            showToast("Booking request approved.");
-
-        } else if (action === "reject") {
-
-            booking.status = "Rejected";
-
-            saveBookings(bookings);
-
-            showToast("Booking request rejected.");
+        if (!saveBookings(bookings)) {
+            showToast("Unable to update the booking.");
+            return;
         }
 
-        renderRequests();
+        // Refreshes the admin table and summary cards.
+        renderAdminBookings();
+
+        // Refreshes the calendar if it exists on the page.
+        renderCalendar();
+
+        showToast(`Booking ${newStatus.toLowerCase()} successfully.`);
     });
+}
 
-    /* Refresh */
 
-    document.getElementById("refreshBtn")?.addEventListener(
-        "click",
-        () => {
-            renderRequests();
-            showToast("Booking requests refreshed.");
-        }
+/* =========================================
+   14. ADMIN SEARCH AND FILTERS
+   Handles the search field and status
+   filter buttons on the admin page.
+========================================= */
+
+function initAdminControls() {
+    const searchInput = document.getElementById("searchInput");
+    const refreshButton = document.getElementById("refreshBtn");
+
+    const filterButtons = document.querySelectorAll(
+        ".admin-table-heading ~ .table-controls [data-filter], .table-controls [data-filter]"
     );
 
-    renderRequests();
+    // Updates the table whenever the search text changes.
+    if (searchInput) {
+        searchInput.addEventListener("input", function () {
+            renderAdminBookings();
+        });
+    }
+
+    // Changes the current status filter.
+    filterButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            adminFilter = button.dataset.filter || "All";
+
+            filterButtons.forEach(function (item) {
+                item.classList.toggle("active", item === button);
+            });
+
+            renderAdminBookings();
+        });
+    });
+
+    // Refreshes the booking information.
+    if (refreshButton) {
+        refreshButton.addEventListener("click", function () {
+            renderAdminBookings();
+            renderCapacityCards();
+            showToast("Booking information refreshed.");
+        });
+    }
 }
+
+
+/* =========================================
+   15. LABORATORY CAPACITY CARDS
+   Displays the computer capacity for each
+   of the seven laboratories.
+========================================= */
+
+function renderCapacityCards() {
+    const capacityGrid = document.getElementById("capacityGrid");
+
+    if (!capacityGrid) return;
+
+    // Generates one card for each laboratory.
+    capacityGrid.innerHTML = Object.entries(LAB_CAPACITIES)
+        .map(function ([lab, capacity]) {
+            return `
+                <div class="capacity-card">
+                    <h3>${escapeHTML(lab)}</h3>
+                    <p>${capacity} Computers</p>
+                </div>
+            `;
+        }).join("");
+}
+
+
+/* =========================================
+   MAINTENANCE REPORT MANAGEMENT
+========================================= */
+
+const MAINTENANCE_STORAGE_KEY = "umt_clms_maintenance_reports_v1";
+
+function getMaintenanceReports() {
+    try {
+        const reports = JSON.parse(
+            localStorage.getItem(MAINTENANCE_STORAGE_KEY)
+        );
+
+        return Array.isArray(reports) ? reports : [];
+    } catch (error) {
+        console.error("Unable to read maintenance reports:", error);
+        return [];
+    }
+}
+
+function saveMaintenanceReports(reports) {
+    localStorage.setItem(
+        MAINTENANCE_STORAGE_KEY,
+        JSON.stringify(reports)
+    );
+}
+
+function generateMaintenanceReportId() {
+    const reports = getMaintenanceReports();
+
+    const nextNumber = reports.length + 1;
+
+    return "MR-" + String(Date.now()).slice(-6) +
+           "-" + String(nextNumber).padStart(2, "0");
+}
+
+function renderMaintenanceReports() {
+    const tableBody = document.getElementById("maintenanceRows");
+
+    if (!tableBody) return;
+
+    const reports = getMaintenanceReports();
+
+    if (reports.length === 0) {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="3" class="empty-state">
+                    No maintenance reports found.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tableBody.innerHTML = reports.map(function (report) {
+
+        let statusClass = "submitted";
+
+        if (report.status === "In Progress") {
+            statusClass = "in-progress";
+        } else if (report.status === "Resolved") {
+            statusClass = "resolved";
+        }
+
+        return `
+            <tr>
+                <td>
+                    <strong>${escapeHTML(report.id)}</strong>
+                </td>
+
+                <td>
+                    ${escapeHTML(report.lab)}
+                    / ${escapeHTML(report.computer)}
+                </td>
+
+                <td>
+                    <span class="maintenance-status ${statusClass}">
+                        ${escapeHTML(report.status)}
+                    </span>
+                </td>
+            </tr>
+        `;
+
+    }).join("");
+}
+
+function initMaintenanceReportForm() {
+    const form = document.getElementById("maintenanceForm");
+
+    if (!form) return;
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const lab = document.getElementById("maintenanceLab").value;
+        const computer = document.getElementById("computerId").value.trim();
+        const faultType = document.getElementById("faultType").value;
+        const description = document.getElementById("faultDescription").value.trim();
+
+        const message = document.getElementById("maintenanceMessage");
+
+        if (!lab || !computer || !faultType || !description) {
+            message.className = "form-message error";
+            message.textContent = "Please complete all required fields.";
+            return;
+        }
+
+        const reports = getMaintenanceReports();
+
+        const newReport = {
+            id: generateMaintenanceReportId(),
+            lab: lab,
+            computer: computer,
+            faultType: faultType,
+            description: description,
+            status: "Submitted",
+            createdAt: new Date().toISOString()
+        };
+
+        reports.unshift(newReport);
+
+        saveMaintenanceReports(reports);
+
+        renderMaintenanceReports();
+
+        message.className = "form-message success";
+        message.textContent =
+            "Maintenance report submitted successfully. Report ID: " +
+            newReport.id;
+
+        form.reset();
+    });
+}
+
+if (document.body.dataset.page === "maintenance") {
+    initMaintenanceReportForm();
+    renderMaintenanceReports();
+}
+
+/* =========================================
+   16. PAGE INITIALISATION
+   Detects the current page and starts only
+   the functions required for that page.
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Runs common functions on all pages.
+    initMobileNavigation();
+    updateFooterYear();
+
+    // Starts functions used on the booking page.
+    if (document.body.dataset.page === "booking") {
+        initBookingTypeSelection();
+        initLaboratorySelection();
+        initBookingForm();
+        initCalendarNavigation();
+        initMyBookingFilters();
+
+        renderMyBookings();
+        renderCalendar();
+    }
+
+    // Starts functions used on the admin booking page.
+    if (document.body.dataset.page === "admin-bookings") {
+        initAdminControls();
+        initAdminBookingActions();
+
+        renderAdminBookings();
+        renderCapacityCards();
+    }
+});
