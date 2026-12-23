@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Laboratories | UMT CLMS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="admin-labs">
+
+    <header>
+        <div class="header-content">
+            <h1>UMT Computer Laboratory Management System</h1>
+            <p>Admin Panel</p>
+        </div>
+
+        <nav>
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-labs.html" class="active">Laboratories & Computers</a>
+            <a href="admin-bookings.html">Manage Bookings</a>
+            <a href="admin-reports.html">Maintenance Reports</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </header>
+
+    <main class="admin-container">
+
+        <section class="page-heading">
+            <h2>Manage Laboratories & Computers</h2>
+            <p>View and manage computer information and availability in each laboratory.</p>
+        </section>
+
+        <!-- Laboratory Summary -->
+        <section class="dashboard-summary">
+
+            <div class="summary-card">
+                <h3>Total Laboratories</h3>
+                <p class="summary-number">7</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Computers</h3>
+                <p class="summary-number" id="labTotalComputers">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Available Computers</h3>
+                <p class="summary-number" id="labAvailableComputers">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Under Maintenance</h3>
+                <p class="summary-number" id="labMaintenanceComputers">0</p>
+            </div>
+
+        </section>
+
+        <!-- Add Computer Form -->
+        <section class="admin-section">
+
+            <h2>Add New Computer</h2>
+
+            <form id="addComputerForm">
+
+                <div class="form-group">
+                    <label for="computerLab">Select Laboratory</label>
+                    <select id="computerLab" name="computerLab" required>
+                        <option value="">-- Select Laboratory --</option>
+                        <option value="Lab 1">Computer Laboratory 1</option>
+                        <option value="Lab 2">Computer Laboratory 2</option>
+                        <option value="Lab 3">Computer Laboratory 3</option>
+                        <option value="Lab 4">Computer Laboratory 4</option>
+                        <option value="Lab 5">Computer Laboratory 5</option>
+                        <option value="Lab 6">Computer Laboratory 6</option>
+                        <option value="Lab 7">Computer Laboratory 7</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="computerId">Computer ID</label>
+                    <input type="text" id="computerId"
+                           placeholder="Example: PC001" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="computerStatus">Computer Status</label>
+                    <select id="computerStatus" required>
+                        <option value="Available">Available</option>
+                        <option value="Occupied">Occupied</option>
+                        <option value="Under Maintenance">Under Maintenance</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Add Computer</button>
+
+            </form>
+
+        </section>
+
+        <!-- Computer List -->
+        <section class="admin-section">
+
+            <h2>Computer Records</h2>
+
+            <div class="filter-container">
+
+                <div class="form-group">
+                    <label for="filterLab">Filter by Laboratory</label>
+                    <select id="filterLab">
+                        <option value="All">All Laboratories</option>
+                        <option value="Lab 1">Computer Laboratory 1</option>
+                        <option value="Lab 2">Computer Laboratory 2</option>
+                        <option value="Lab 3">Computer Laboratory 3</option>
+                        <option value="Lab 4">Computer Laboratory 4</option>
+                        <option value="Lab 5">Computer Laboratory 5</option>
+                        <option value="Lab 6">Computer Laboratory 6</option>
+                        <option value="Lab 7">Computer Laboratory 7</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="filterStatus">Filter by Status</label>
+                    <select id="filterStatus">
+                        <option value="All">All Status</option>
+                        <option value="Available">Available</option>
+                        <option value="Occupied">Occupied</option>
+                        <option value="Under Maintenance">Under Maintenance</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="searchComputer">Search Computer</label>
+                    <input type="text" id="searchComputer"
+                           placeholder="Enter computer ID">
+                </div>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Laboratory</th>
+                            <th>Computer ID</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="computerTableBody">
+                        <tr>
+                            <td colspan="5">No computer records available.</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 UMT Computer Laboratory Management System</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
