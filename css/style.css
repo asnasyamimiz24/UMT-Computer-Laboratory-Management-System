@@ -1570,3 +1570,143 @@ a {
 .calendar-day.selected .approved-indicator {
     background-color: #8ed8b6;
 }
+
+/* =========================================
+   19. ADMIN PAGES
+========================================= */
+
+.admin-container {
+    width: min(1200px, 90%);
+    margin: 35px auto 60px;
+}
+
+.dashboard-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.summary-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.summary-card h3 {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.summary-number {
+    color: var(--navy);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.summary-card span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.admin-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+}
+
+.admin-section h2 {
+    color: var(--navy);
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+.dashboard-status,
+.admin-menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.status-card,
+.admin-menu-card {
+    background: var(--blue-pale);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.status-card h3,
+.admin-menu-card h3 {
+    color: var(--navy);
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.status-card p {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--blue);
+}
+
+.admin-menu-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.filter-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+    font-size: 12px;
+}
+
+.table-container th {
+    background: var(--blue-pale);
+    color: var(--navy);
+    text-align: left;
+    padding: 12px;
+    font-size: 11px;
+}
+
+.table-container td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    color: #526176;
+}
+
+.status-select {
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    font-size: 11px;
+    color: var(--navy);
+}
+
+@media (max-width: 850px) {
+    .dashboard-summary { grid-template-columns: repeat(2, 1fr); }
+    .dashboard-status,
+    .admin-menu,
+    .filter-container { grid-template-columns: 1fr; }
+}
