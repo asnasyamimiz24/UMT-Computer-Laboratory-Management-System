@@ -333,12 +333,12 @@
     function validateRoleAndIdentifier(role, identifier) {
       const val = identifier.trim().toUpperCase();
       if (role === 'Student') {
-        const validStudent = /^S\d{4,6}$/.test(val) \vert{}\vert{} /^[A-Z0-9._\%+-]+@OCEAN\.UMT\.EDU\.MY$/.test(val);
+        const validStudent = /^S\d{4,6}$/.test(val) || /^[A-Z0-9._%+-]+@OCEAN\.UMT\.EDU\.MY$/.test(val);
         if (!validStudent) {
           return 'Access Denied: Student accounts require a valid Matric No. (e.g. S77777) or @ocean.umt.edu.my email.';
         }
       } else if (role === 'Lecturer') {
-        const validLecturer = /^LEC-\d{3,5}$/.test(val) \vert{}\vert{} (/^[A-Z0-9._\%+-]+@UMT\.EDU\.MY$/.test(val) && !val.startsWith('STAFF.'));
+        const validLecturer = /^LEC-\d{3,5}$/.test(val) || (/^[A-Z0-9._%+-]+@UMT\.EDU\.MY$/.test(val) && !val.startsWith('STAFF.'));
         if (!validLecturer) {
           return 'Access Denied: Lecturer accounts require a valid Lecturer ID (e.g. LEC-0001) or lecturer @umt.edu.my email.';
         }
@@ -538,4 +538,26 @@
 
       const state = getState();
       if (!Array.isArray(state.users)) state.users = [];
-      if (state.users.some(u => u.matricOrStaffId.toUpperCase
+      if (state.users.some(u => u.matricOrStaffId.toUpperCase() === matricOrStaffId)) {
+        showToast(`ID ${matricOrStaffId} is already registered. Please sign in instead.`, 'warning');
+        return;
+      }
+
+      const newUser = {
+        id: 'USR-' + String(state.users.length + 1).padStart(3, '0'),
+        name,
+        email,
+        role,
+        matricOrStaffId
+      };
+      state.users.push(newUser);
+      saveState(state);
+      setCurrentUser(newUser);
+      showToast(`Registration successful! Signed in as ${name} (${role}).`, 'success');
+      setTimeout(() => {
+        window.location.href = role === 'Staff' ? 'admin-dashboard.html' : 'booking.html';
+      }, 550);
+    }
+  </script>
+</body>
+</html>
