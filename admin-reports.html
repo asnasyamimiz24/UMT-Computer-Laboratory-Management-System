@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Maintenance Reports | UMT CLMS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="admin-reports">
+
+    <header>
+        <div class="header-content">
+            <h1>UMT Computer Laboratory Management System</h1>
+            <p>Admin Panel</p>
+        </div>
+
+        <nav>
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-labs.html">Laboratories & Computers</a>
+            <a href="admin-bookings.html">Manage Bookings</a>
+            <a href="admin-reports.html" class="active">Maintenance Reports</a>
+            <a href="login.html">Logout</a>
+        </nav>
+    </header>
+
+    <main class="admin-container">
+
+        <section class="page-heading">
+            <h2>Manage Maintenance Reports</h2>
+            <p>Review computer problems reported by students and update maintenance progress.</p>
+        </section>
+
+        <!-- Report Summary -->
+        <section class="dashboard-summary">
+
+            <div class="summary-card">
+                <h3>Total Reports</h3>
+                <p class="summary-number" id="reportTotal">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Submitted</h3>
+                <p class="summary-number" id="reportSubmitted">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>In Progress</h3>
+                <p class="summary-number" id="reportInProgress">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Resolved</h3>
+                <p class="summary-number" id="reportResolved">0</p>
+            </div>
+
+        </section>
+
+        <!-- Filter Reports -->
+        <section class="admin-section">
+
+            <h2>Maintenance Report Records</h2>
+
+            <div class="filter-container">
+
+                <div class="form-group">
+                    <label for="reportSearch">Search Computer ID</label>
+                    <input type="text" id="reportSearch"
+                           placeholder="Enter computer ID">
+                </div>
+
+                <div class="form-group">
+                    <label for="reportLabFilter">Filter by Laboratory</label>
+                    <select id="reportLabFilter">
+                        <option value="All">All Laboratories</option>
+                        <option value="Lab 1">Computer Laboratory 1</option>
+                        <option value="Lab 2">Computer Laboratory 2</option>
+                        <option value="Lab 3">Computer Laboratory 3</option>
+                        <option value="Lab 4">Computer Laboratory 4</option>
+                        <option value="Lab 5">Computer Laboratory 5</option>
+                        <option value="Lab 6">Computer Laboratory 6</option>
+                        <option value="Lab 7">Computer Laboratory 7</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="reportStatusFilter">Filter by Status</label>
+                    <select id="reportStatusFilter">
+                        <option value="All">All Status</option>
+                        <option value="Submitted">Submitted</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Reports Table -->
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Report ID</th>
+                            <th>Laboratory</th>
+                            <th>Computer ID</th>
+                            <th>Problem Category</th>
+                            <th>Description</th>
+                            <th>Date Reported</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="maintenanceReportTable">
+
+                        <tr>
+                            <td colspan="8">No maintenance reports available.</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 UMT Computer Laboratory Management System</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
