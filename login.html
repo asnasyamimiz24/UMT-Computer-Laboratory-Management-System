@@ -75,7 +75,7 @@
 
             <div>
               <label class="block text-xs font-bold text-[#1F2933] mb-1.5">ID / UMT Email *</label>
-              <input type="text" id="loginUser" required placeholder="e.g. S79437 or s79437@ocean.umt.edu.my"
+              <input type="text" id="loginUser" required placeholder="e.g. S77777 or s77777@ocean.umt.edu.my"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm focus:outline-none focus:border-[#4A6B5D] focus:bg-white" />
             </div>
 
@@ -120,12 +120,12 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-bold text-[#1F2933] mb-1">Role ID *</label>
-                <input type="text" id="inlineRegId" required placeholder="e.g. S79500"
+                <input type="text" id="inlineRegId" required placeholder="e.g. S77777"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm uppercase" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-[#1F2933] mb-1">UMT Email *</label>
-                <input type="email" id="inlineRegEmail" required placeholder="s79500@ocean.umt.edu.my"
+                <input type="email" id="inlineRegEmail" required placeholder="s77777@ocean.umt.edu.my"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm" />
               </div>
             </div>
@@ -159,8 +159,8 @@
       const USER_SESSION_KEY = 'umt_clms_current_user_v1';
 
       const DEFAULT_USERS = [
-        { id: 'USR-001', name: 'Asna Syamimi Binti Zaina', email: 's79437@ocean.umt.edu.my', role: 'Student', matricOrStaffId: 'S79437' },
-        { id: 'USR-002', name: 'Nur Afrin Batrisyia', email: 's78628@ocean.umt.edu.my', role: 'Student', matricOrStaffId: 'S78628' },
+        { id: 'USR-001', name: 'Asna Syamimi Binti Zaina', email: 's77777@ocean.umt.edu.my', role: 'Student', matricOrStaffId: 'S77777' },
+        { id: 'USR-002', name: 'Nur Afrin Batrisyia', email: 's77778@ocean.umt.edu.my', role: 'Student', matricOrStaffId: 'S77778' },
         { id: 'USR-003', name: 'Dr. Siti Rahman', email: 'siti.rahman@umt.edu.my', role: 'Lecturer', matricOrStaffId: 'LEC-2041' },
         { id: 'USR-004', name: 'Assoc. Prof. Ts. Dr. Wan Nural Jawahir', email: 'wannural@umt.edu.my', role: 'Lecturer', matricOrStaffId: 'LEC-1088' },
         { id: 'USR-005', name: 'En. Mohd Hafiz (Lab Staff)', email: 'staff.lab@umt.edu.my', role: 'Staff', matricOrStaffId: 'STF-001' }
@@ -308,8 +308,8 @@
     function updateLoginPlaceholder() {
       const role = document.getElementById('loginRole').value;
       const input = document.getElementById('loginUser');
-      if (role === 'Student') input.placeholder = 'e.g. S79437 or s79437@ocean.umt.edu.my';
-      else if (role === 'Lecturer') input.placeholder = 'e.g. LEC-2041 or siti.rahman@umt.edu.my';
+      if (role === 'Student') input.placeholder = 'e.g. S77777 or s77777@ocean.umt.edu.my';
+      else if (role === 'Lecturer') input.placeholder = 'e.g. LEC-0001 or lecturer@umt.edu.my';
       else input.placeholder = 'e.g. STF-001 or staff.lab@umt.edu.my';
     }
 
@@ -318,13 +318,13 @@
       const idInput = document.getElementById('inlineRegId');
       const emailInput = document.getElementById('inlineRegEmail');
       if (role === 'Student') {
-        idInput.placeholder = 'e.g. S79500';
-        emailInput.placeholder = 's79500@ocean.umt.edu.my';
+        idInput.placeholder = 'e.g. S77777';
+        emailInput.placeholder = 's77777@ocean.umt.edu.my';
       } else if (role === 'Lecturer') {
-        idInput.placeholder = 'e.g. LEC-2050';
+        idInput.placeholder = 'e.g. LEC-0001';
         emailInput.placeholder = 'name@umt.edu.my';
       } else {
-        idInput.placeholder = 'e.g. STF-009';
+        idInput.placeholder = 'e.g. STF-001';
         emailInput.placeholder = 'staff.lab@umt.edu.my';
       }
     }
@@ -333,14 +333,14 @@
     function validateRoleAndIdentifier(role, identifier) {
       const val = identifier.trim().toUpperCase();
       if (role === 'Student') {
-        const validStudent = /^S\d{4,6}$/.test(val) || /^[A-Z0-9._%+-]+@OCEAN\.UMT\.EDU\.MY$/.test(val);
+        const validStudent = /^S\d{4,6}$/.test(val) \vert{}\vert{} /^[A-Z0-9._\%+-]+@OCEAN\.UMT\.EDU\.MY$/.test(val);
         if (!validStudent) {
-          return 'Access Denied: Student accounts require a valid Matric No. (e.g. S79437) or @ocean.umt.edu.my email.';
+          return 'Access Denied: Student accounts require a valid Matric No. (e.g. S77777) or @ocean.umt.edu.my email.';
         }
       } else if (role === 'Lecturer') {
-        const validLecturer = /^LEC-\d{3,5}$/.test(val) || (/^[A-Z0-9._%+-]+@UMT\.EDU\.MY$/.test(val) && !val.startsWith('STAFF.'));
+        const validLecturer = /^LEC-\d{3,5}$/.test(val) \vert{}\vert{} (/^[A-Z0-9._\%+-]+@UMT\.EDU\.MY$/.test(val) && !val.startsWith('STAFF.'));
         if (!validLecturer) {
-          return 'Access Denied: Lecturer accounts require a valid Lecturer ID (e.g. LEC-2041) or lecturer @umt.edu.my email.';
+          return 'Access Denied: Lecturer accounts require a valid Lecturer ID (e.g. LEC-0001) or lecturer @umt.edu.my email.';
         }
       } else if (role === 'Staff') {
         const validStaff = /^STF-\d{3,5}$/.test(val) || val === 'STAFF.LAB@UMT.EDU.MY';
@@ -414,7 +414,7 @@
         <form onsubmit="handlePopupRegister(event)" class="space-y-4 text-sm">
           <div class="p-3.5 rounded-xl bg-[#F3F0E6] border border-[#E2E0D8] text-xs text-slate-600 flex items-center gap-3">
             <i class="fa-solid fa-id-card text-[#4A6B5D] text-lg"></i>
-            <span>Register using your role-specific ID format: <strong>S79500</strong> (Student), <strong>LEC-2050</strong> (Lecturer), or <strong>STF-009</strong> (Staff).</span>
+            <span>Register using your role-specific ID format: <strong>S77777</strong> (Student), <strong>LEC-0001</strong> (Lecturer), or <strong>STF-001</strong> (Staff).</span>
           </div>
 
           <div>
@@ -435,7 +435,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-bold text-[#1F2933] mb-1">Role ID *</label>
-              <input type="text" id="popupRegId" required placeholder="e.g. S79500 / LEC-2050"
+              <input type="text" id="popupRegId" required placeholder="e.g. S77777 / LEC-0001"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E0D8] bg-[#FAF9F6] text-sm uppercase" />
             </div>
             <div>
@@ -538,26 +538,4 @@
 
       const state = getState();
       if (!Array.isArray(state.users)) state.users = [];
-      if (state.users.some(u => u.matricOrStaffId.toUpperCase() === matricOrStaffId)) {
-        showToast(`ID ${matricOrStaffId} is already registered. Please sign in instead.`, 'warning');
-        return;
-      }
-
-      const newUser = {
-        id: 'USR-' + String(state.users.length + 1).padStart(3, '0'),
-        name,
-        email,
-        role,
-        matricOrStaffId
-      };
-      state.users.push(newUser);
-      saveState(state);
-      setCurrentUser(newUser);
-      showToast(`Registration successful! Signed in as ${name} (${role}).`, 'success');
-      setTimeout(() => {
-        window.location.href = role === 'Staff' ? 'admin-dashboard.html' : 'booking.html';
-      }, 550);
-    }
-  </script>
-</body>
-</html>
+      if (state.users.some(u => u.matricOrStaffId.toUpperCase
