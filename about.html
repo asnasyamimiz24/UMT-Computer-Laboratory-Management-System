@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us & Contact Us | UMT CLMS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">UMT</span><span>Computer
+                Laboratory<br><strong>Management System</strong></span></a><button class="menu-toggle"
+            aria-label="Toggle navigation">☰</button>
+        <nav class="main-nav"><a href="index.html">Home</a><a class="active" href="about.html">About Us & Contact
+                Us</a><a href="laboratories.html">Laboratories</a><a href="manage-users.html">Manage Users</a></nav><a
+            class="profile-link" href="manage-users.html">♙</a>
+    </header>
+    <main class="container page-main">
+        <div class="page-intro">
+            <p class="eyebrow">GET TO KNOW THE SYSTEM</p>
+            <h1>About Us & Contact Us</h1>
+            <p>Learn how the system supports day-to-day FSKM computer laboratory activities.</p>
+        </div>
+        <section class="content-card">
+            <h2>About the system</h2>
+            <p>The UMT Computer Laboratory Management System is a proposed web-based platform designed to centralise
+                laboratory information and make it easier for students, lecturers and staff to access laboratory-related
+                services.</p>
+            <p>It brings together laboratory information, computer availability, booking services and
+                maintenance-related information in one organised place.</p>
+            <div class="feature-grid">
+                <article class="feature-box"><span>◎</span>
+                    <h3>Centralised information</h3>
+                    <p>Find laboratory locations, capacities and facilities in one place.</p>
+                </article>
+                <article class="feature-box"><span>▣</span>
+                    <h3>Supported services</h3>
+                    <p>Make it easier to access computer availability and laboratory services.</p>
+                </article>
+                <article class="feature-box"><span>↗</span>
+                    <h3>Improved coordination</h3>
+                    <p>Support organised records for the FSKM laboratory community.</p>
+                </article>
+            </div>
+        </section>
+        <section class="two-column section-gap" id="contact">
+            <article class="content-card contact-card">
+                <p class="eyebrow">LABORATORY OFFICE</p>
+                <h2>Contact information</h2>
+                <p>For enquiries about FSKM computer laboratory facilities and services, contact the relevant laboratory
+                    office.</p>
+                <div class="contact-row"><span>⌖</span>
+                    <div><small>Office</small><strong>FSKM Computer Laboratory Office, UMT</strong></div>
+                </div>
+                <div class="contact-row"><span>✉</span>
+                    <div><small>Email</small><strong>[Insert official laboratory email]</strong></div>
+                </div>
+                <div class="contact-row"><span>☎</span>
+                    <div><small>Telephone</small><strong>[Insert official telephone number]</strong></div>
+                </div>
+                <p class="helper-text">Replace the bracketed details with verified contact information before
+                    publishing.</p>
+            </article>
+            <article class="content-card">
+                <p class="eyebrow">WE ARE HERE TO HELP</p>
+                <h2>Send an inquiry</h2>
+                <form id="inquiryForm" class="form-grid"><label>Your name<input name="name" required
+                            placeholder="Enter your name"></label><label>Email address<input name="email" type="email"
+                            required placeholder="name@example.com"></label><label class="full">Subject<input
+                            name="subject" required placeholder="How can we help?"></label><label
+                        class="full">Message<textarea name="message" rows="4" required
+                            placeholder="Write your message here"></textarea></label>
+                    <div class="full"><button class="btn btn-primary" type="submit">Submit inquiry</button>
+                        <p class="form-message" id="inquiryMessage" aria-live="polite"></p>
+                    </div>
+                </form>
+            </article>
+        </section>
+    </main>
+    <footer class="site-footer"><span>© 2026 Universiti Malaysia Terengganu</span><span>Computer Laboratory Management
+            System</span></footer>
+  </body>
+</html>
