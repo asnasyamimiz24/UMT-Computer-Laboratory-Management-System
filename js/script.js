@@ -1199,13 +1199,6 @@ if (document.body.dataset.page === "maintenance") {
 
 const LABS_STORAGE_KEY = "umt_clms_labs_v1";
 
-// Only staff can open the pages in this section.
-if (["admin-dashboard", "admin-labs", "admin-reports"].includes(document.body.dataset.page)) {
-    if (getCurrentUser().role !== "Staff") {
-        window.location.replace("login.html");
-    }
-}
-
 // --- Storage ---
 function getComputers() {
     const saved = localStorage.getItem(COMPUTERS_STORAGE_KEY);
