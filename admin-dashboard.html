@@ -5,144 +5,153 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | UMT CLMS</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
 <body data-page="admin-dashboard">
 
-    <header>
-        <div class="header-content">
-            <h1>UMT Computer Laboratory Management System</h1>
-            <p>Admin Dashboard</p>
-        </div>
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <span class="brand-mark"><img src="images/umt-logo.png" alt="UMT Logo"></span>
+            <span>
+                <strong>UMT CLMS</strong>
+                <small>Computer Laboratory Management</small>
+            </span>
+        </a>
 
-        <nav>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="nav" id="mainNav">
             <a href="admin-dashboard.html" class="active">Dashboard</a>
-            <a href="admin-labs.html">Laboratories & Computers</a>
+            <a href="admin-labs.html">Labs &amp; Computers</a>
             <a href="admin-bookings.html">Manage Bookings</a>
             <a href="admin-reports.html">Maintenance Reports</a>
+            <a href="admin-users.html">Manage Users</a>
             <a href="login.html">Logout</a>
         </nav>
+
+        <div class="user-chip">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Staff</span>
+        </div>
     </header>
 
-    <main class="admin-container">
+    <main class="page-container">
 
         <section class="page-heading">
-            <h2>Admin Dashboard</h2>
-            <p>Welcome, Admin. Manage the computer laboratories and monitor system activities here.</p>
+            <div>
+                <p class="eyebrow">STAFF MANAGEMENT</p>
+                <h1>Admin Dashboard</h1>
+                <p>Overview of laboratories, bookings and maintenance activity.</p>
+            </div>
+            <div class="heading-icon"><i class="fa-solid fa-gauge"></i></div>
         </section>
 
-        <!-- Dashboard Summary -->
-        <section class="dashboard-summary">
-
-            <div class="summary-card">
-                <h3>Total Laboratories</h3>
-                <p class="summary-number" id="totalLabs">7</p>
-                <span>Computer laboratories</span>
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-icon blue-icon"><i class="fa-solid fa-building"></i></span>
+                <div>
+                    <p>Total Laboratories</p>
+                    <h2 id="totalLabs">0</h2>
+                </div>
             </div>
-
-            <div class="summary-card">
-                <h3>Total Computers</h3>
-                <p class="summary-number" id="totalComputers">0</p>
-                <span>Registered computers</span>
+            <div class="stat-card">
+                <span class="stat-icon green-icon"><i class="fa-solid fa-desktop"></i></span>
+                <div>
+                    <p>Total Computer Capacity</p>
+                    <h2 id="totalCapacity">0</h2>
+                </div>
             </div>
-
-            <div class="summary-card">
-                <h3>Pending Bookings</h3>
-                <p class="summary-number" id="pendingBookings">0</p>
-                <span>Waiting for approval</span>
+            <div class="stat-card">
+                <span class="stat-icon orange-icon"><i class="fa-solid fa-clock"></i></span>
+                <div>
+                    <p>Pending Bookings</p>
+                    <h2 id="pendingBookings">0</h2>
+                </div>
             </div>
-
-            <div class="summary-card">
-                <h3>Maintenance Reports</h3>
-                <p class="summary-number" id="totalReports">0</p>
-                <span>Submitted reports</span>
+            <div class="stat-card">
+                <span class="stat-icon red-icon"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                <div>
+                    <p>Open Fault Reports</p>
+                    <h2 id="openReports">0</h2>
+                </div>
             </div>
-
         </section>
 
-        <!-- Computer Status -->
-        <section class="admin-section">
-            <h2>Computer Availability</h2>
-
+        <section class="panel section-gap">
+            <div class="panel-heading">
+                <div>
+                    <h2>Computer Availability</h2>
+                    <p>Status of the registered computer records.</p>
+                </div>
+            </div>
             <div class="dashboard-status">
-
-                <div class="status-card">
-                    <h3>Available</h3>
-                    <p id="availableComputers">0</p>
-                </div>
-
-                <div class="status-card">
-                    <h3>Occupied</h3>
-                    <p id="occupiedComputers">0</p>
-                </div>
-
-                <div class="status-card">
-                    <h3>Under Maintenance</h3>
-                    <p id="maintenanceComputers">0</p>
-                </div>
-
+                <div class="status-card"><h3>Available</h3><p id="availableComputers">0</p></div>
+                <div class="status-card"><h3>Occupied</h3><p id="occupiedComputers">0</p></div>
+                <div class="status-card"><h3>Under Maintenance</h3><p id="maintenanceComputers">0</p></div>
             </div>
         </section>
 
-        <!-- Quick Access -->
-        <section class="admin-section">
-            <h2>Management</h2>
-
-            <div class="admin-menu">
-
-                <div class="admin-menu-card">
-                    <h3>Manage Laboratories & Computers</h3>
-                    <p>View laboratories, manage computer information and update computer availability.</p>
-                    <a href="admin-labs.html" class="btn">Manage Laboratories</a>
+        <div class="two-panels">
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Laboratory Capacity Overview</h2>
+                    <p>Computer capacity in each laboratory.</p>
                 </div>
+            </div>
+            <div id="capacityList"></div>
+        </section>
+        <section class="panel">
+            <div class="panel-heading">
+                <div>
+                    <h2>Recent Activities</h2>
+                    <p>Latest bookings and maintenance reports.</p>
+                </div>
+            </div>
+            <div id="activityList"></div>
+        </section>
+        </div>
 
+        <section class="panel section-gap">
+            <div class="panel-heading">
+                <div>
+                    <h2>Quick Access</h2>
+                    <p>Open a management page.</p>
+                </div>
+            </div>
+            <div class="admin-menu four">
+                <div class="admin-menu-card">
+                    <h3>Manage Users</h3>
+                    <p>Accounts, roles and access.</p>
+                    <a href="admin-users.html" class="btn btn-primary">Open</a>
+                </div>
                 <div class="admin-menu-card">
                     <h3>Manage Bookings</h3>
-                    <p>View booking requests and approve or reject student bookings.</p>
-                    <a href="admin-bookings.html" class="btn">Manage Bookings</a>
+                    <p>Review reservation requests.</p>
+                    <a href="admin-bookings.html" class="btn btn-primary">Open</a>
                 </div>
-
                 <div class="admin-menu-card">
-                    <h3>Manage Maintenance Reports</h3>
-                    <p>Review reported computer problems and update their maintenance progress.</p>
-                    <a href="admin-reports.html" class="btn">Manage Reports</a>
+                    <h3>Laboratories &amp; Computers</h3>
+                    <p>Maintain rooms and equipment.</p>
+                    <a href="admin-labs.html" class="btn btn-primary">Open</a>
                 </div>
-
+                <div class="admin-menu-card">
+                    <h3>Maintenance Reports</h3>
+                    <p>Track open faults and progress.</p>
+                    <a href="admin-reports.html" class="btn btn-primary">Open</a>
+                </div>
             </div>
         </section>
-
-        <!-- Recent Maintenance Reports -->
-        <section class="admin-section">
-            <h2>Recent Maintenance Reports</h2>
-
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Report ID</th>
-                            <th>Laboratory</th>
-                            <th>Computer ID</th>
-                            <th>Problem</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="recentReportsTable">
-                        <tr>
-                            <td colspan="5">No maintenance reports available.</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
     </main>
 
-    <footer>
-        <p>&copy; 2026 UMT Computer Laboratory Management System</p>
+    <footer class="footer">
+        <p>&copy; <span id="currentYear"></span> Universiti Malaysia Terengganu. All rights reserved.</p>
     </footer>
+    <div id="toast" class="toast" role="status"></div>
 
     <script src="js/script.js"></script>
-
 </body>
 </html>
