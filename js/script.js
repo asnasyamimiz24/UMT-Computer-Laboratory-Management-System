@@ -1192,20 +1192,25 @@ if (document.body.dataset.page === "maintenance") {
 
 /* ==============================================
    17. PERSON 3: ADMIN DASHBOARD, LABS & REPORTS
-   Manages the computer inventory, admin
-   dashboard summary, lab/computer CRUD, and
-   maintenance report status updates.
+   Staff pages: dashboard summary, add/edit/delete
+   laboratories and computers, and maintenance
+   report status updates.
 ================================================= */
 
-// --- Computer Inventory Storage ---
-function getComputers() {
-    try {
-        const saved = localStorage.getItem(COMPUTERS_STORAGE_KEY);
-        if (saved) return JSON.parse(saved);
-    } catch (e) {
-        console.error("Unable to load computers:", e);
+const LABS_STORAGE_KEY = "umt_clms_labs_v1";
+
+// Only staff can open the pages in this section.
+if (["admin-dashboard", "admin-labs", "admin-reports"].includes(document.body.dataset.page)) {
+    if (getCurrentUser().role !== "Staff") {
+        window.location.replace("login.html");
     }
-    // Sample starter data matching the proposal wireframes
+}
+
+// --- Storage ---
+function getComputers() {
+    const saved = localStorage.getItem(COMPUTERS_STORAGE_KEY);
+    if (saved) return JSON.parse(saved);
+
     const defaults = [
         { id: "LAB-01-PC-01", lab: "Lab 1", status: "Available" },
         { id: "LAB-01-PC-02", lab: "Lab 1", status: "Occupied" },
@@ -1213,7 +1218,7 @@ function getComputers() {
         { id: "LAB-04-PC-14", lab: "Lab 4", status: "Occupied" },
         { id: "LAB-07-PC-03", lab: "Lab 7", status: "Under Maintenance" }
     ];
-    localStorage.setItem(COMPUTERS_STORAGE_KEY, JSON.stringify(defaults));
+    saveComputers(defaults);
     return defaults;
 }
 
@@ -1221,240 +1226,417 @@ function saveComputers(computers) {
     localStorage.setItem(COMPUTERS_STORAGE_KEY, JSON.stringify(computers));
 }
 
+function getLabs() {
+    const saved = localStorage.getItem(LABS_STORAGE_KEY);
+    if (saved) return JSON.parse(saved);
+
+    const details = [
+        ["Block A, Level 1", "Desktop PCs, Projector"],
+        ["Block A, Level 2", "Desktop PCs, Projector"],
+        ["Block B, Level 1", "Desktop PCs, Smart display"],
+        ["Block B, Level 2", "Desktop PCs, Air conditioning"],
+        ["Block C, Level 1", "Desktop PCs, Projector"],
+        ["Block C, Level 2", "Desktop PCs, Printer"],
+        ["Block D, Level 1", "Desktop PCs, Smart display"]
+    ];
+
+    return details.map(function (item, index) {
+        const id = "Lab " + (index + 1);
+        return {
+            id: id,
+            name: "Computer Laboratory " + (index + 1),
+            location: item[0],
+            capacity: LAB_CAPACITIES[id],
+            facilities: item[1]
+        };
+    });
+}
+
+function saveLabs(labs) {
+    localStorage.setItem(LABS_STORAGE_KEY, JSON.stringify(labs));
+}
+
+// --- Small helpers ---
+function setText(id, value) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+}
+
+function countStatus(list, status) {
+    return list.filter(item => item.status === status).length;
+}
+
+function getReportStatusClass(status) {
+    if (status === "In Progress") return "in-progress";
+    if (status === "Resolved") return "resolved";
+    return "submitted";
+}
+
+function emptyRow(columns, text) {
+    return `<tr><td colspan="${columns}" class="empty-state">${text}</td></tr>`;
+}
+
+// Fills a <select> with the laboratory records.
+function fillLabOptions(selectId, firstValue, firstText) {
+    const select = document.getElementById(selectId);
+    const current = select.value;
+
+    select.innerHTML = `<option value="${firstValue}">${firstText}</option>` +
+        getLabs().map(lab =>
+            `<option value="${escapeHTML(lab.id)}">${escapeHTML(lab.name)}</option>`
+        ).join("");
+
+    select.value = current || firstValue;
+}
+
 // --- 1. Admin Dashboard ---
 function initAdminDashboard() {
+    const labs = getLabs();
     const computers = getComputers();
     const bookings = getBookings();
     const reports = getMaintenanceReports();
 
-    const setEl = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = val;
-    };
+    setText("totalLabs", labs.length);
+    setText("totalCapacity", labs.reduce((total, lab) => total + lab.capacity, 0));
+    setText("pendingBookings", countStatus(bookings, "Pending"));
+    setText("openReports", reports.length - countStatus(reports, "Resolved"));
+    setText("availableComputers", countStatus(computers, "Available"));
+    setText("occupiedComputers", countStatus(computers, "Occupied"));
+    setText("maintenanceComputers", countStatus(computers, "Under Maintenance"));
 
-    setEl("totalLabs", Object.keys(LAB_CAPACITIES).length);
-    setEl("totalComputers", computers.length);
-    setEl("pendingBookings", bookings.filter(b => b.status === "Pending").length);
-    setEl("totalReports", reports.length);
+    document.getElementById("capacityList").innerHTML = labs.map(lab => `
+        <div class="list-row">
+            <strong>${escapeHTML(lab.name)}</strong>
+            <span>${lab.capacity} computers</span>
+        </div>
+    `).join("");
 
-    setEl("availableComputers", computers.filter(c => c.status === "Available").length);
-    setEl("occupiedComputers", computers.filter(c => c.status === "Occupied").length);
-    setEl("maintenanceComputers", computers.filter(c => c.status === "Under Maintenance").length);
+    const activities = bookings.map(b => ({
+        title: "Booking request (" + b.status + ")",
+        detail: b.id + " - " + b.lab,
+        date: b.createdAt || ""
+    })).concat(reports.map(r => ({
+        title: "Maintenance report (" + r.status + ")",
+        detail: r.id + " - " + r.lab,
+        date: r.createdAt || ""
+    })));
 
-    const tbody = document.getElementById("recentReportsTable");
-    if (!tbody) return;
+    // Newest first.
+    activities.sort((a, b) => b.date.localeCompare(a.date));
 
-    if (reports.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">No maintenance reports available.</td></tr>`;
-        return;
-    }
-
-    tbody.innerHTML = reports.slice(0, 5).map(r => {
-        let statusClass = "submitted";
-        if (r.status === "In Progress") statusClass = "in-progress";
-        if (r.status === "Resolved") statusClass = "resolved";
-        return `
-            <tr>
-                <td><strong>${escapeHTML(r.id)}</strong></td>
-                <td>${escapeHTML(r.lab)}</td>
-                <td>${escapeHTML(r.computer)}</td>
-                <td>${escapeHTML(r.faultType)}</td>
-                <td><span class="maintenance-status ${statusClass}">${escapeHTML(r.status)}</span></td>
-            </tr>
-        `;
-    }).join("");
+    document.getElementById("activityList").innerHTML = activities.slice(0, 6).map(a => `
+        <div class="list-row">
+            <strong>${escapeHTML(a.title)}</strong>
+            <span>${escapeHTML(a.detail)}</span>
+        </div>
+    `).join("") || '<p class="empty-state">No activities yet.</p>';
 }
 
 // --- 2. Manage Laboratories & Computers ---
-function renderComputersTable() {
-    const tbody = document.getElementById("computerTableBody");
-    if (!tbody) return;
+let editingLabId = null;
+let editingComputer = null;
 
-    let computers = getComputers();
+function renderLabsTable() {
+    const labs = getLabs();
+    setText("labTotalLabs", labs.length);
 
-    // Update summary cards
-    const setEl = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = val;
-    };
-    setEl("labTotalComputers", computers.length);
-    setEl("labAvailableComputers", computers.filter(c => c.status === "Available").length);
-    setEl("labMaintenanceComputers", computers.filter(c => c.status === "Under Maintenance").length);
-
-    // Apply filters
-    const filterLab = document.getElementById("filterLab")?.value || "All";
-    const filterStatus = document.getElementById("filterStatus")?.value || "All";
-    const search = (document.getElementById("searchComputer")?.value || "").trim().toLowerCase();
-
-    if (filterLab !== "All") computers = computers.filter(c => c.lab === filterLab);
-    if (filterStatus !== "All") computers = computers.filter(c => c.status === filterStatus);
-    if (search) computers = computers.filter(c => c.id.toLowerCase().includes(search));
-
-    if (computers.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">No computer records available.</td></tr>`;
-        return;
-    }
-
-    tbody.innerHTML = computers.map((c, idx) => `
+    document.getElementById("labTableBody").innerHTML = labs.map(lab => `
         <tr>
-            <td>${idx + 1}</td>
-            <td>${escapeHTML(c.lab)}</td>
-            <td><strong>${escapeHTML(c.id)}</strong></td>
+            <td>${escapeHTML(lab.id)}</td>
+            <td><strong>${escapeHTML(lab.name)}</strong></td>
+            <td>${escapeHTML(lab.location)}</td>
+            <td>${lab.capacity}</td>
+            <td>${escapeHTML(lab.facilities)}</td>
             <td>
-                <select class="status-select" data-comp-id="${escapeHTML(c.id)}" data-comp-lab="${escapeHTML(c.lab)}">
-                    <option value="Available" ${c.status === "Available" ? "selected" : ""}>Available</option>
-                    <option value="Occupied" ${c.status === "Occupied" ? "selected" : ""}>Occupied</option>
-                    <option value="Under Maintenance" ${c.status === "Under Maintenance" ? "selected" : ""}>Under Maintenance</option>
-                </select>
-            </td>
-            <td>
-                <button type="button" class="action-btn reject-btn" data-delete-comp="${escapeHTML(c.id)}" data-delete-lab="${escapeHTML(c.lab)}">
-                    Delete
-                </button>
+                <div class="action-buttons">
+                    <button type="button" class="action-btn edit-btn" data-edit-lab="${escapeHTML(lab.id)}">Edit</button>
+                    <button type="button" class="action-btn reject-btn" data-delete-lab="${escapeHTML(lab.id)}">Delete</button>
+                </div>
             </td>
         </tr>
-    `).join("");
+    `).join("") || emptyRow(6, "No laboratory records.");
+
+    fillLabOptions("computerLab", "", "Select a laboratory");
+    fillLabOptions("filterLab", "All", "All Laboratories");
+}
+
+function renderComputersTable() {
+    const all = getComputers();
+    setText("labTotalComputers", all.length);
+    setText("labAvailableComputers", countStatus(all, "Available"));
+    setText("labMaintenanceComputers", countStatus(all, "Under Maintenance"));
+
+    const lab = document.getElementById("filterLab").value;
+    const status = document.getElementById("filterStatus").value;
+    const search = document.getElementById("searchComputer").value.trim().toLowerCase();
+
+    const computers = all.filter(c =>
+        (lab === "All" || c.lab === lab) &&
+        (status === "All" || c.status === status) &&
+        c.id.toLowerCase().includes(search)
+    );
+
+    document.getElementById("computerTableBody").innerHTML = computers.map((c, index) => `
+        <tr>
+            <td>${index + 1}</td>
+            <td>${escapeHTML(c.lab)}</td>
+            <td><strong>${escapeHTML(c.id)}</strong></td>
+            <td>${escapeHTML(c.status)}</td>
+            <td>
+                <div class="action-buttons">
+                    <button type="button" class="action-btn edit-btn" data-edit="${all.indexOf(c)}">Edit</button>
+                    <button type="button" class="action-btn reject-btn" data-delete="${all.indexOf(c)}">Delete</button>
+                </div>
+            </td>
+        </tr>
+    `).join("") || emptyRow(5, "No computer records available.");
+}
+
+// Returns a form to "Add" mode.
+function resetLabForm() {
+    editingLabId = null;
+    document.getElementById("labForm").reset();
+    setText("labSubmit", "Add Laboratory");
+    document.getElementById("labCancel").classList.add("hidden");
+}
+
+function resetComputerForm() {
+    editingComputer = null;
+    document.getElementById("addComputerForm").reset();
+    setText("computerSubmit", "Add Computer");
+    document.getElementById("computerCancel").classList.add("hidden");
 }
 
 function initAdminLabs() {
-    const form = document.getElementById("addComputerForm");
-    if (form) {
-        form.addEventListener("submit", function (e) {
-            e.preventDefault();
-            const lab = document.getElementById("computerLab").value;
-            const id = document.getElementById("computerId").value.trim().toUpperCase();
-            const status = document.getElementById("computerStatus").value;
+    const labForm = document.getElementById("labForm");
+    const computerForm = document.getElementById("addComputerForm");
 
-            const computers = getComputers();
-            if (computers.some(c => c.lab === lab && c.id.toUpperCase() === id)) {
-                showToast("Computer ID already exists in " + lab);
-                return;
-            }
-            computers.push({ id, lab, status });
-            saveComputers(computers);
-            form.reset();
-            renderComputersTable();
-            showToast("Computer added successfully.");
+    // Tabs
+    const tabs = document.querySelectorAll("[data-tab]");
+    tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+            tabs.forEach(function (item) {
+                item.classList.toggle("active", item === tab);
+                document.getElementById(item.dataset.tab).classList.toggle("hidden", item !== tab);
+            });
         });
-    }
-
-    ["filterLab", "filterStatus", "searchComputer"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener(id === "searchComputer" ? "input" : "change", renderComputersTable);
     });
 
-    const tbody = document.getElementById("computerTableBody");
-    if (tbody) {
-        tbody.addEventListener("change", function (e) {
-            if (e.target.matches("[data-comp-id]")) {
-                const id = e.target.dataset.compId;
-                const lab = e.target.dataset.compLab;
-                const computers = getComputers();
-                const comp = computers.find(c => c.id === id && c.lab === lab);
-                if (comp) {
-                    comp.status = e.target.value;
-                    saveComputers(computers);
-                    renderComputersTable();
-                    showToast(`${id} updated to ${comp.status}`);
-                }
+    // Add or update a laboratory
+    labForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const labs = getLabs();
+        const data = {
+            name: document.getElementById("labName").value.trim(),
+            location: document.getElementById("labLocation").value.trim(),
+            capacity: Number(document.getElementById("labCapacity").value),
+            facilities: document.getElementById("labFacilities").value.trim()
+        };
+
+        if (!data.name || !data.location || !data.facilities) {
+            showToast("Please complete all fields.");
+            return;
+        }
+
+        if (editingLabId) {
+            Object.assign(labs.find(lab => lab.id === editingLabId), data);
+        } else {
+            const numbers = labs.map(lab => Number(lab.id.replace("Lab ", "")));
+            data.id = "Lab " + (Math.max(0, ...numbers) + 1);
+            labs.push(data);
+        }
+
+        saveLabs(labs);
+        showToast(editingLabId ? "Laboratory updated." : "Laboratory added.");
+        resetLabForm();
+        renderLabsTable();
+    });
+
+    document.getElementById("labTableBody").addEventListener("click", function (event) {
+        const editId = event.target.dataset.editLab;
+        const deleteId = event.target.dataset.deleteLab;
+
+        if (editId) {
+            const lab = getLabs().find(item => item.id === editId);
+            editingLabId = editId;
+            document.getElementById("labName").value = lab.name;
+            document.getElementById("labLocation").value = lab.location;
+            document.getElementById("labCapacity").value = lab.capacity;
+            document.getElementById("labFacilities").value = lab.facilities;
+            setText("labSubmit", "Save Changes");
+            document.getElementById("labCancel").classList.remove("hidden");
+            labForm.scrollIntoView();
+        }
+
+        if (deleteId) {
+            if (getComputers().some(c => c.lab === deleteId)) {
+                showToast("Delete or move the computers in " + deleteId + " first.");
+            } else if (confirm("Delete " + deleteId + "?")) {
+                saveLabs(getLabs().filter(lab => lab.id !== deleteId));
+                resetLabForm();
+                renderLabsTable();
+                showToast("Laboratory deleted.");
             }
-        });
+        }
+    });
 
-        tbody.addEventListener("click", function (e) {
-            const btn = e.target.closest("[data-delete-comp]");
-            if (!btn) return;
-            const id = btn.dataset.deleteComp;
-            const lab = btn.dataset.deleteLab;
-            if (!confirm(`Delete ${id} from ${lab}?`)) return;
-            const updated = getComputers().filter(c => !(c.id === id && c.lab === lab));
-            saveComputers(updated);
+    // Add or update a computer
+    computerForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const computers = getComputers();
+        const data = {
+            id: document.getElementById("computerId").value.trim().toUpperCase(),
+            lab: document.getElementById("computerLab").value,
+            status: document.getElementById("computerStatus").value
+        };
+
+        const duplicate = computers.some((c, index) =>
+            index !== editingComputer && c.lab === data.lab && c.id === data.id
+        );
+
+        if (!data.id || duplicate) {
+            showToast(duplicate ? "Computer ID already exists in " + data.lab : "Please enter a computer ID.");
+            return;
+        }
+
+        if (editingComputer === null) {
+            computers.push(data);
+        } else {
+            computers[editingComputer] = data;
+        }
+
+        saveComputers(computers);
+        showToast(editingComputer === null ? "Computer added." : "Computer updated.");
+        resetComputerForm();
+        renderComputersTable();
+    });
+
+    document.getElementById("computerTableBody").addEventListener("click", function (event) {
+        const editIndex = event.target.dataset.edit;
+        const deleteIndex = event.target.dataset.delete;
+        const computers = getComputers();
+
+        if (editIndex !== undefined) {
+            const computer = computers[editIndex];
+            editingComputer = Number(editIndex);
+            document.getElementById("computerLab").value = computer.lab;
+            document.getElementById("computerId").value = computer.id;
+            document.getElementById("computerStatus").value = computer.status;
+            setText("computerSubmit", "Save Changes");
+            document.getElementById("computerCancel").classList.remove("hidden");
+            computerForm.scrollIntoView();
+        }
+
+        if (deleteIndex !== undefined && confirm("Delete " + computers[deleteIndex].id + "?")) {
+            computers.splice(Number(deleteIndex), 1);
+            saveComputers(computers);
+            resetComputerForm();
             renderComputersTable();
-            showToast(`${id} removed.`);
-        });
-    }
+            showToast("Computer deleted.");
+        }
+    });
 
+    document.getElementById("labCancel").addEventListener("click", resetLabForm);
+    document.getElementById("computerCancel").addEventListener("click", resetComputerForm);
+    document.getElementById("filterLab").addEventListener("change", renderComputersTable);
+    document.getElementById("filterStatus").addEventListener("change", renderComputersTable);
+    document.getElementById("searchComputer").addEventListener("input", renderComputersTable);
+
+    renderLabsTable();
     renderComputersTable();
 }
 
 // --- 3. Manage Maintenance Reports ---
+let selectedReportId = null;
+
 function renderAdminReports() {
-    const tbody = document.getElementById("maintenanceReportTable");
-    if (!tbody) return;
+    const all = getMaintenanceReports();
 
-    const allReports = getMaintenanceReports();
-    const setEl = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = val;
-    };
+    setText("reportTotal", all.length);
+    setText("reportSubmitted", countStatus(all, "Submitted"));
+    setText("reportInProgress", countStatus(all, "In Progress"));
+    setText("reportResolved", countStatus(all, "Resolved"));
 
-    setEl("reportTotal", allReports.length);
-    setEl("reportSubmitted", allReports.filter(r => r.status === "Submitted").length);
-    setEl("reportInProgress", allReports.filter(r => r.status === "In Progress").length);
-    setEl("reportResolved", allReports.filter(r => r.status === "Resolved").length);
+    const search = document.getElementById("reportSearch").value.trim().toLowerCase();
+    const lab = document.getElementById("reportLabFilter").value;
+    const status = document.getElementById("reportStatusFilter").value;
 
-    let reports = [...allReports];
-    const search = (document.getElementById("reportSearch")?.value || "").trim().toLowerCase();
-    const labFilter = document.getElementById("reportLabFilter")?.value || "All";
-    const statusFilter = document.getElementById("reportStatusFilter")?.value || "All";
+    const reports = all.filter(r =>
+        (lab === "All" || r.lab === lab) &&
+        (status === "All" || r.status === status) &&
+        (r.id.toLowerCase().includes(search) || r.computer.toLowerCase().includes(search))
+    );
 
-    if (search) reports = reports.filter(r => r.computer.toLowerCase().includes(search) || r.id.toLowerCase().includes(search));
-    if (labFilter !== "All") reports = reports.filter(r => r.lab === labFilter);
-    if (statusFilter !== "All") reports = reports.filter(r => r.status === statusFilter);
+    document.getElementById("maintenanceReportTable").innerHTML = reports.map(r => `
+        <tr>
+            <td><strong>${escapeHTML(r.id)}</strong></td>
+            <td>${escapeHTML(r.lab)}</td>
+            <td>${escapeHTML(r.computer)}</td>
+            <td>${escapeHTML(r.faultType)}</td>
+            <td>${formatDate((r.createdAt || "").split("T")[0])}</td>
+            <td><span class="maintenance-status ${getReportStatusClass(r.status)}">${escapeHTML(r.status)}</span></td>
+            <td><button type="button" class="action-btn edit-btn" data-view="${escapeHTML(r.id)}">View</button></td>
+        </tr>
+    `).join("") || emptyRow(7, "No maintenance reports available.");
+}
 
-    if (reports.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="empty-state">No maintenance reports available.</td></tr>`;
-        return;
-    }
+function showReportDetails() {
+    const report = getMaintenanceReports().find(r => r.id === selectedReportId);
+    if (!report) return;
 
-    tbody.innerHTML = reports.map(r => {
-        let statusClass = "submitted";
-        if (r.status === "In Progress") statusClass = "in-progress";
-        if (r.status === "Resolved") statusClass = "resolved";
-        const dateStr = r.createdAt ? formatDate(r.createdAt.split("T")[0]) : "-";
+    document.getElementById("noReport").classList.add("hidden");
+    document.getElementById("reportDetails").classList.remove("hidden");
 
-        return `
-            <tr>
-                <td><strong>${escapeHTML(r.id)}</strong></td>
-                <td>${escapeHTML(r.lab)}</td>
-                <td>${escapeHTML(r.computer)}</td>
-                <td>${escapeHTML(r.faultType)}</td>
-                <td>${escapeHTML(r.description)}</td>
-                <td>${dateStr}</td>
-                <td><span class="maintenance-status ${statusClass}">${escapeHTML(r.status)}</span></td>
-                <td>
-                    <select class="status-select" data-report-id="${escapeHTML(r.id)}">
-                        <option value="Submitted" ${r.status === "Submitted" ? "selected" : ""}>Submitted</option>
-                        <option value="In Progress" ${r.status === "In Progress" ? "selected" : ""}>In Progress</option>
-                        <option value="Resolved" ${r.status === "Resolved" ? "selected" : ""}>Resolved</option>
-                    </select>
-                </td>
-            </tr>
-        `;
-    }).join("");
+    document.getElementById("reportInfo").innerHTML = `
+        <p><strong>${escapeHTML(report.id)}</strong></p>
+        <p>Location: ${escapeHTML(report.lab)} / ${escapeHTML(report.computer)}</p>
+        <p>Fault type: ${escapeHTML(report.faultType)}</p>
+        <p>Description: ${escapeHTML(report.description)}</p>
+    `;
+    document.getElementById("newStatus").value = report.status;
 }
 
 function initAdminReports() {
-    ["reportSearch", "reportLabFilter", "reportStatusFilter"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener(id === "reportSearch" ? "input" : "change", renderAdminReports);
+    fillLabOptions("reportLabFilter", "All", "All Laboratories");
+
+    document.getElementById("reportSearch").addEventListener("input", renderAdminReports);
+    document.getElementById("reportLabFilter").addEventListener("change", renderAdminReports);
+    document.getElementById("reportStatusFilter").addEventListener("change", renderAdminReports);
+
+    document.getElementById("maintenanceReportTable").addEventListener("click", function (event) {
+        if (event.target.dataset.view) {
+            selectedReportId = event.target.dataset.view;
+            showReportDetails();
+        }
     });
 
-    const tbody = document.getElementById("maintenanceReportTable");
-    if (tbody) {
-        tbody.addEventListener("change", function (e) {
-            if (e.target.matches("[data-report-id]")) {
-                const reportId = e.target.dataset.reportId;
-                const reports = getMaintenanceReports();
-                const report = reports.find(r => r.id === reportId);
-                if (report) {
-                    report.status = e.target.value;
-                    saveMaintenanceReports(reports);
-                    renderAdminReports();
-                    showToast(`Report ${reportId} marked as ${report.status}`);
-                }
+    document.getElementById("updateStatusBtn").addEventListener("click", function () {
+        const reports = getMaintenanceReports();
+        const report = reports.find(r => r.id === selectedReportId);
+        if (!report) return;
+
+        report.status = document.getElementById("newStatus").value;
+        saveMaintenanceReports(reports);
+
+        // A resolved fault makes the matching computer available again.
+        if (report.status === "Resolved") {
+            const computers = getComputers();
+            const computer = computers.find(c =>
+                c.lab === report.lab &&
+                c.id === report.computer.toUpperCase() &&
+                c.status === "Under Maintenance"
+            );
+            if (computer) {
+                computer.status = "Available";
+                saveComputers(computers);
             }
-        });
-    }
+        }
+
+        renderAdminReports();
+        showToast(`Report ${report.id} marked as ${report.status}`);
+    });
 
     renderAdminReports();
 }
