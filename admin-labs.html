@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Laboratories &amp; Computers | UMT CLMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo-wrap"><img src="images/UMT-logo.png" alt="Universiti Malaysia Terengganu logo"></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong class="brand-title">UMT <span class="brand-accent">CLMS</span></strong>
+          <small class="brand-sub">Computer Laboratory Management System</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="labs.html">Laboratories</a>
+        <a href="booking.html">Booking</a>
+        <a href="maintenance.html">Maintenance</a>
+        <a href="login.html">Login / Register</a>
+      </nav>
+      <div class="header-actions">
+        <span class="user-pill">Staff</span>
+        <a class="profile-link" href="admin-dashboard.html" title="Staff Workspace"><img src="images/icon.jpg" alt="Profile"></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-container">
+    <div class="admin-shell">
+      <aside class="card admin-sidebar">
+        <div class="sidebar-heading">
+          <p class="eyebrow">ADMINISTRATION</p>
+          <h2>Staff workspace</h2>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Admin workspace menu">
+          <a href="admin-dashboard.html">Admin Dashboard</a>
+          <a href="admin-users.html">Manage Users</a>
+          <a href="admin-bookings.html">Manage Bookings</a>
+          <a href="admin-labs.html" class="active">Manage Laboratories &amp; Computers</a>
+          <a href="admin-reports.html">Manage Maintenance Reports</a>
+        </nav>
+      </aside>
+
+      <div class="admin-content">
+        <div class="page-header">
+          <h1>Manage Laboratories &amp; Computers</h1>
+          <p>Maintain laboratory and computer records, facilities, and equipment status.</p>
+        </div>
+
+        <div class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-lab-tab="labs">Manage Laboratories</button>
+          <button type="button" class="tab-btn" data-lab-tab="computers">Manage Computers</button>
+        </div>
+
+        <section class="records-block" id="labsSection">
+          <div class="section-bar">
+            <h2>Laboratory records</h2>
+            <button type="button" class="btn btn-primary" id="addLabBtn">+ Add Laboratory</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Laboratory ID</th>
+                  <th>Name</th>
+                  <th>Location</th>
+                  <th>Capacity</th>
+                  <th>Facilities</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="labTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="records-block" id="computersSection">
+          <div class="section-bar">
+            <h2>Computer records</h2>
+            <button type="button" class="btn btn-primary" id="addPcBtn">+ Add Computer</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Computer ID</th>
+                  <th>Laboratory</th>
+                  <th>Computer Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="computerTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add / Edit Laboratory Modal -->
+  <div class="modal-backdrop" id="labModal" role="dialog" aria-modal="true" aria-labelledby="labModalHeading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="labModalHeading">Add Laboratory</h2>
+        <button class="icon-close" type="button" data-close-modal="labModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="labForm" class="modal-form-grid">
+        <input type="hidden" name="originalId">
+        <div class="form-group">
+          <label for="labIdInput">Laboratory ID</label>
+          <input type="text" id="labIdInput" name="labId" placeholder="e.g. LAB-008" required>
+        </div>
+        <div class="form-group">
+          <label for="labCapInput">Capacity</label>
+          <input type="number" id="labCapInput" name="capacity" min="1" max="150" placeholder="e.g. 35" required>
+        </div>
+        <div class="form-group full">
+          <label for="labNameInput">Laboratory Name</label>
+          <input type="text" id="labNameInput" name="name" placeholder="e.g. Computer Laboratory 8" required>
+        </div>
+        <div class="form-group full">
+          <label for="labLocInput">Location</label>
+          <input type="text" id="labLocInput" name="location" placeholder="e.g. Block B · Level 2" required>
+        </div>
+        <div class="form-group full">
+          <label for="labFacInput">Facilities</label>
+          <input type="text" id="labFacInput" name="facilities" placeholder="e.g. Desktop PCs · Projector" required>
+        </div>
+        <div class="modal-footer full" style="margin-top:0.25rem;">
+          <button class="btn btn-secondary" type="button" data-close-modal="labModal">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Laboratory</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Computer Modal -->
+  <div class="modal-backdrop" id="pcModal" role="dialog" aria-modal="true" aria-labelledby="pcModalHeading">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="pcModalHeading">Add Computer</h2>
+        <button class="icon-close" type="button" data-close-modal="pcModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="computerForm" class="modal-form-grid">
+        <input type="hidden" name="originalId">
+        <div class="form-group full">
+          <label for="pcIdInput">Computer ID</label>
+          <input type="text" id="pcIdInput" name="computerId" placeholder="e.g. LAB-01-PC-15" required>
+        </div>
+        <div class="form-group">
+          <label for="pcLab">Laboratory</label>
+          <select id="pcLab" name="labId" required></select>
+        </div>
+        <div class="form-group">
+          <label for="pcStatus">Computer Status</label>
+          <select id="pcStatus" name="status" required>
+            <option value="Available">Available</option>
+            <option value="Occupied">Occupied</option>
+            <option value="Under Maintenance">Under Maintenance</option>
+          </select>
+        </div>
+        <div class="modal-footer full" style="margin-top:0.25rem;">
+          <button class="btn btn-secondary" type="button" data-close-modal="pcModal">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Computer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Universiti Malaysia Terengganu</span>
+      <span>Computer Laboratory Management System</span>
+    </div>
+  </footer>
+</body>
+</html>

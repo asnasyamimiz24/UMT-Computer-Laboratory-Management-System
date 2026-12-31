@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Users | UMT CLMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/directory.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/directory.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo-wrap"><img src="images/UMT-logo.png" alt="Universiti Malaysia Terengganu logo"></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong class="brand-title">UMT <span class="brand-accent">CLMS</span></strong>
+          <small class="brand-sub">Computer Laboratory Management System</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="labs.html">Laboratories</a>
+        <a href="booking.html">Booking</a>
+        <a href="maintenance.html">Maintenance</a>
+        <a href="login.html">Login / Register</a>
+      </nav>
+      <div class="header-actions">
+        <span class="user-pill">Staff</span>
+        <a class="profile-link" href="admin-dashboard.html" title="Staff Workspace"><img src="images/icon.jpg" alt="Profile"></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-container">
+    <div class="admin-shell">
+      <aside class="card admin-sidebar">
+        <div class="sidebar-heading">
+          <p class="eyebrow">ADMINISTRATION</p>
+          <h2>Staff workspace</h2>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Admin workspace menu">
+          <a href="admin-dashboard.html">Admin Dashboard</a>
+          <a href="admin-users.html" class="active">Manage Users</a>
+          <a href="admin-bookings.html">Manage Bookings</a>
+          <a href="admin-labs.html">Manage Laboratories &amp; Computers</a>
+          <a href="admin-reports.html">Manage Maintenance Reports</a>
+        </nav>
+      </aside>
+
+      <div class="admin-content">
+        <div class="page-header">
+          <h1>Manage Users</h1>
+          <p>Search UMT accounts, review roles, and maintain user access.</p>
+        </div>
+
+        <section class="card filter-card">
+          <div class="filter-field grow">
+            <label for="userSearch">Search users</label>
+            <input type="search" id="userSearch" placeholder="Name, ID, or email">
+          </div>
+          <div class="filter-field">
+            <label for="roleFilter">Role</label>
+            <select id="roleFilter">
+              <option value="">All roles</option>
+              <option value="Student">Student</option>
+              <option value="Lecturer">Lecturer</option>
+              <option value="Staff">Staff</option>
+            </select>
+          </div>
+          <button class="btn btn-secondary" id="applyUserFilters" type="button">Apply filters</button>
+          <button class="btn btn-primary" id="addUserBtn" type="button">+ Add User</button>
+        </section>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="roles-footer-bar">
+          <strong>Available roles</strong>
+          <span class="badge badge-blue">Student</span>
+          <span class="badge badge-slate">Lecturer</span>
+          <span class="badge badge-mint">Staff</span>
+          <span class="role-note">Role determines the pages and booking options available to each account.</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="userModal" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="userModalTitle">Add User Account</h2>
+        <button class="icon-close" type="button" data-close-modal="userModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="userForm" class="modal-form-grid">
+        <input type="hidden" name="originalId">
+        <div class="form-group">
+          <label for="uId">User ID</label>
+          <input type="text" id="uId" name="userId" placeholder="e.g. STU-24099" required>
+        </div>
+        <div class="form-group">
+          <label for="uName">Full Name</label>
+          <input type="text" id="uName" name="name" placeholder="Enter full name" required>
+        </div>
+        <div class="form-group full">
+          <label for="uEmail">Email Address</label>
+          <input type="email" id="uEmail" name="email" placeholder="name@umt.edu.my" required>
+        </div>
+        <div class="form-group full">
+          <label for="uRole">Role</label>
+          <select id="uRole" name="role" required>
+            <option value="">Select role</option>
+            <option value="Student">Student</option>
+            <option value="Lecturer">Lecturer</option>
+            <option value="Staff">Staff</option>
+          </select>
+        </div>
+        <p id="userFormMessage" class="form-message full" aria-live="polite"></p>
+        <div class="modal-footer full" style="margin-top:0.25rem;">
+          <button class="btn btn-secondary" type="button" data-close-modal="userModal">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Universiti Malaysia Terengganu</span>
+      <span>Computer Laboratory Management System</span>
+    </div>
+  </footer>
+</body>
+</html>

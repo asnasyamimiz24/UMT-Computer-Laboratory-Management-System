@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us &amp; Contact Us | UMT CLMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/directory.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/directory.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo-wrap"><img src="images/UMT-logo.png" alt="Universiti Malaysia Terengganu logo"></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong class="brand-title">UMT <span class="brand-accent">CLMS</span></strong>
+          <small class="brand-sub">Computer Laboratory Management System</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About Us</a>
+        <a href="labs.html">Laboratories</a>
+        <a href="booking.html">Booking</a>
+        <a href="maintenance.html">Maintenance</a>
+        <a href="login.html">Login / Register</a>
+      </nav>
+      <div class="header-actions">
+        <span class="user-pill">Guest</span>
+        <a class="profile-link" href="login.html" title="Account Login"><img src="images/icon.jpg" alt="Profile"></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+<main class="container">
+  <div class="page-header">
+    <h1>About Us &amp; Contact Us</h1>
+    <p>Learn how the system supports day-to-day use of FSKM computer laboratories.</p>
+  </div>
+
+  <!-- Top Card: About the System -->
+  <section class="card about-overview">
+    <div class="about-showcase">
+      <div class="about-showcase-text">
+        <h2>About the system</h2>
+        <p class="about-desc">
+          The UMT Computer Laboratory Management System provides a shared place to view
+          laboratory information, request access, and communicate computer maintenance needs.
+          It is intended to help students, lecturers, and laboratory staff coordinate resources clearly.
+        </p>
+      </div>
+
+      <figure class="about-media">
+        <img
+          src="images/about-lab.jpeg"
+          alt="Bright modern computer laboratory with rows of desks, monitors, and blue chairs"
+        >
+      </figure>
+    </div>
+
+    <h3 class="objectives-title">Background &amp; objectives</h3>
+    <div class="objectives-grid">
+      <div class="objective-box">
+        <strong>Centralize information</strong>
+        <p>Keep laboratory locations, facilities, and availability easy to find.</p>
+      </div>
+      <div class="objective-box">
+        <strong>Support fair booking</strong>
+        <p>Record requests and provide a clear review status.</p>
+      </div>
+      <div class="objective-box">
+        <strong>Improve maintenance follow-up</strong>
+        <p>Give staff a consistent way to track reported faults.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Grid: Laboratory Office + Send an Inquiry -->
+  <section class="contact-grid">
+    <!-- Left Card -->
+    <div class="card contact-info-card">
+      <div>
+        <h2>Laboratory office</h2>
+        <p class="contact-intro">
+          Contact the FSKM laboratory team for access, scheduling, and facility questions.
+        </p>
+
+        <dl class="contact-details">
+          <div class="contact-row">
+            <dt>Office</dt>
+            <dd>FSKM Computer Laboratory</dd>
+          </div>
+          <div class="contact-row">
+            <dt>Email</dt>
+            <dd><a href="mailto:fskm.lab@umt.edu.my">fskm.lab@umt.edu.my</a></dd>
+          </div>
+          <div class="contact-row">
+            <dt>Telephone</dt>
+            <dd>09-668 4XXX</dd>
+          </div>
+          <div class="contact-row">
+            <dt>Office hours</dt>
+            <dd>Sunday–Thursday, 8:00 AM–5:00 PM</dd>
+          </div>
+        </dl>
+      </div>
+
+      <p class="contact-note">
+        For urgent equipment faults, <a href="maintenance.html">submit a maintenance report</a>
+        with the laboratory and computer ID.
+      </p>
+    </div>
+
+    <!-- Right Card -->
+    <div class="card contact-form-card">
+      <h2>Send an inquiry</h2>
+      <form id="inquiryForm" class="inquiry-form">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="inqName">Name</label>
+            <input type="text" id="inqName" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="inqEmail">Email</label>
+            <input type="email" id="inqEmail" placeholder="name@umt.edu.my" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inqSubject">Subject</label>
+          <input type="text" id="inqSubject" placeholder="How can we help?" required>
+        </div>
+
+        <div class="form-group">
+          <label for="inqMessage">Message</label>
+          <textarea id="inqMessage" placeholder="Write your message here" rows="5" required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Universiti Malaysia Terengganu</span>
+      <span>Computer Laboratory Management System</span>
+    </div>
+  </footer>
+</body>
+</html>

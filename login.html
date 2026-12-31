@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Register | UMT CLMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo-wrap"><img src="images/UMT-logo.png" alt="Universiti Malaysia Terengganu logo"></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong class="brand-title">UMT <span class="brand-accent">CLMS</span></strong>
+          <small class="brand-sub">Computer Laboratory Management System</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="labs.html">Laboratories</a>
+        <a href="booking.html">Booking</a>
+        <a href="maintenance.html">Maintenance</a>
+        <a href="login.html" class="active">Login / Register</a>
+      </nav>
+      <div class="header-actions">
+        <span class="user-pill">Guest</span>
+       <a class="profile-link" href="login.html" title="Account Login"><img src="images/icon.jpg" alt="Profile"></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Login &amp; Register</h1>
+      <p>Access your UMT account or create a new account to use the system.</p>
+    </div>
+
+    <div class="auth-grid">
+      <section class="card">
+        <div class="auth-brand-row">
+          <div class="auth-logo-box"><img src="images/UMT-logo.png" alt="UMT logo"></div>
+          <div>
+            <h3>UMT Computer Laboratory<br>Management System</h3>
+          </div>
+        </div>
+
+        <h2 style="margin-bottom: 1rem;">Sign in</h2>
+        <form id="loginForm" class="auth-stack">
+          <div class="form-group">
+            <label for="loginEmail">Email or University ID</label>
+            <input type="text" id="loginEmail" placeholder="name@umt.edu.my" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Role</span>
+            <div class="pill-row" id="loginRoleGroup">
+              <button type="button" class="pill active" data-role-pick="Student">Student</button>
+              <button type="button" class="pill" data-role-pick="Lecturer">Lecturer</button>
+              <button type="button" class="pill" data-role-pick="Staff">Staff</button>
+            </div>
+          </div>
+
+          <p id="loginMessage" class="form-message" role="status"></p>
+          <button type="submit" class="btn btn-primary btn-block">Login</button>
+
+          <div class="auth-link-row">
+            <span>New to the system?</span>
+            <a href="#regName" id="jumpToRegister" style="font-weight:700;">Register for an account &rarr;</a>
+          </div>
+        </form>
+
+        <div class="auth-info-box">
+          <strong>Demo accounts (Password: 1234)</strong>
+          Student: alya.hassan@student.umt.edu.my (STU-24018)<br>
+          Lecturer: nuraini@umt.edu.my (LEC-00812)<br>
+          Staff: faridah.musa@umt.edu.my (STF-00126)
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Create an account</h2>
+        <p class="muted" style="margin-bottom: 1rem;">Register with your UMT details. Staff access may require verification.</p>
+        <form id="registerForm" class="auth-stack">
+          <div class="form-group">
+            <label for="regName">Name</label>
+            <input type="text" id="regName" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="regId">Student / Staff ID</label>
+            <input type="text" id="regId" placeholder="Enter your university ID" required>
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" placeholder="name@umt.edu.my" required>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Role</span>
+            <div class="pill-row" id="registerRoleGroup">
+              <button type="button" class="pill active" data-role-pick="Student">Student</button>
+              <button type="button" class="pill" data-role-pick="Lecturer">Lecturer</button>
+              <button type="button" class="pill" data-role-pick="Staff">Staff</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" placeholder="Create a password" minlength="4" required>
+          </div>
+          <div class="form-group">
+            <label for="regConfirm">Confirm Password</label>
+            <input type="password" id="regConfirm" placeholder="Re-enter your password" minlength="4" required>
+          </div>
+
+          <p id="registerMessage" class="form-message" role="status"></p>
+          <button type="submit" class="btn btn-primary btn-block">Register</button>
+          <p class="muted" style="font-size:0.78rem;">By registering, you agree to follow UMT laboratory guidelines.</p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Universiti Malaysia Terengganu</span>
+      <span>Computer Laboratory Management System</span>
+    </div>
+  </footer>
+</body>
+</html>

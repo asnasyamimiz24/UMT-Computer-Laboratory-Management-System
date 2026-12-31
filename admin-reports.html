@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Maintenance Reports | UMT CLMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo-wrap"><img src="images/UMT-logo.png" alt="Universiti Malaysia Terengganu logo"></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong class="brand-title">UMT <span class="brand-accent">CLMS</span></strong>
+          <small class="brand-sub">Computer Laboratory Management System</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="labs.html">Laboratories</a>
+        <a href="booking.html">Booking</a>
+        <a href="maintenance.html">Maintenance</a>
+        <a href="login.html">Login / Register</a>
+      </nav>
+      <div class="header-actions">
+        <span class="user-pill">Staff</span>
+        <a class="profile-link" href="admin-dashboard.html" title="Staff Workspace"><img src="images/icon.jpg" alt="Profile"></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-container">
+    <div class="admin-shell">
+      <aside class="card admin-sidebar">
+        <div class="sidebar-heading">
+          <p class="eyebrow">ADMINISTRATION</p>
+          <h2>Staff workspace</h2>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Admin workspace menu">
+          <a href="admin-dashboard.html">Admin Dashboard</a>
+          <a href="admin-users.html">Manage Users</a>
+          <a href="admin-bookings.html">Manage Bookings</a>
+          <a href="admin-labs.html">Manage Laboratories &amp; Computers</a>
+          <a href="admin-reports.html" class="active">Manage Maintenance Reports</a>
+        </nav>
+      </aside>
+
+      <div class="admin-content">
+        <div class="page-header">
+          <h1>Manage Maintenance Reports</h1>
+          <p>Review reported faults and update progress through to resolution.</p>
+        </div>
+
+        <section class="card filter-card">
+          <div class="filter-field">
+            <label for="reportStatusFilter">Report status</label>
+            <select id="reportStatusFilter">
+              <option value="">All statuses</option>
+              <option value="Submitted">Submitted</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+          <div class="filter-field grow">
+            <label for="reportSearch">Search reports</label>
+            <input type="search" id="reportSearch" placeholder="Report ID, user, laboratory, or computer">
+          </div>
+          <button class="btn btn-secondary" id="applyReportFilters" type="button">Apply filters</button>
+        </section>
+
+        <div class="reports-split">
+          <section>
+            <h2 style="font-size:1.15rem;margin-bottom:0.75rem;">Maintenance report queue</h2>
+            <div class="table-wrap reports-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Report ID</th>
+                    <th>User</th>
+                    <th>Laboratory</th>
+                    <th>Computer ID</th>
+                    <th>Fault Type</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="reportTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <aside class="card report-detail-card" id="reportDetailPanel">
+            <h2 style="margin-bottom:0.75rem;">Report details</h2>
+            <span class="badge badge-blue" id="detailReportId">MR-1048</span>
+
+            <div class="report-meta">
+              <div>Reported by <strong id="detailReporter">-</strong></div>
+              <div><strong id="detailLocation">-</strong></div>
+              <div>Fault type <strong id="detailFault">-</strong></div>
+              <div>Submitted <strong id="detailSubmitted">-</strong></div>
+            </div>
+
+            <span class="form-label">Description</span>
+            <div class="desc-box" id="detailDescription">Select a report from the queue to inspect details.</div>
+
+            <span class="form-label">Status workflow</span>
+            <div class="workflow-grid" id="workflowSteps"></div>
+
+            <div class="form-group" style="margin-bottom:0.9rem;">
+              <label for="updateStatusSelect">Update status</label>
+              <select id="updateStatusSelect">
+                <option value="Submitted">Submitted</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="updateProgressBtn">Update Progress</button>
+            <p class="helper-caption">Staff can update the report status as work progresses.</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Universiti Malaysia Terengganu</span>
+      <span>Computer Laboratory Management System</span>
+    </div>
+  </footer>
+</body>
+</html>

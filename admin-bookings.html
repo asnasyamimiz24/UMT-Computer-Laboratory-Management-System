@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Bookings | UMT CLMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/directory.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/booking.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo-wrap"><img src="images/UMT-logo.png" alt="Universiti Malaysia Terengganu logo"></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong class="brand-title">UMT <span class="brand-accent">CLMS</span></strong>
+          <small class="brand-sub">Computer Laboratory Management System</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="labs.html">Laboratories</a>
+        <a href="booking.html">Booking</a>
+        <a href="maintenance.html">Maintenance</a>
+        <a href="login.html">Login / Register</a>
+      </nav>
+      <div class="header-actions">
+        <span class="user-pill">Staff</span>
+        <a class="profile-link" href="admin-dashboard.html" title="Staff Workspace"><img src="images/icon.jpg" alt="Profile"></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-container">
+    <div class="admin-shell">
+      <aside class="card admin-sidebar">
+        <div class="sidebar-heading">
+          <p class="eyebrow">ADMINISTRATION</p>
+          <h2>Staff workspace</h2>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Admin workspace menu">
+          <a href="admin-dashboard.html">Admin Dashboard</a>
+          <a href="admin-users.html">Manage Users</a>
+          <a href="admin-bookings.html" class="active">Manage Bookings</a>
+          <a href="admin-labs.html">Manage Laboratories &amp; Computers</a>
+          <a href="admin-reports.html">Manage Maintenance Reports</a>
+        </nav>
+      </aside>
+
+      <div class="admin-content">
+        <div class="page-header">
+          <h1>Manage Bookings</h1>
+          <p>Review student and lecturer requests and record a clear decision for each booking.</p>
+        </div>
+
+        <div class="pending-banner" id="pendingBanner" role="status">
+          <div id="pendingBannerText" style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;"></div>
+        </div>
+
+        <section class="card filter-card">
+          <div class="filter-field">
+            <label for="bookingStatusFilter">Booking status</label>
+            <select id="bookingStatusFilter">
+              <option value="">All statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="filter-field grow">
+            <label for="bookingSearch">Search bookings</label>
+            <input type="search" id="bookingSearch" placeholder="Booking ID, name, or laboratory">
+          </div>
+          <button class="btn btn-secondary" id="applyBookingFilters" type="button">Apply filters</button>
+        </section>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>User Name</th>
+                <th>Role</th>
+                <th>Laboratory</th>
+                <th>Booking Type</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookingRows"></tbody>
+          </table>
+        </div>
+
+        <p class="helper-caption">Review the selected laboratory, date, and booking type before approving a request.</p>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="bookingDetailModal" role="dialog" aria-modal="true" aria-labelledby="bookingDetailTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="bookingDetailTitle">Booking Details</h2>
+        <button class="icon-close" type="button" data-close-modal="bookingDetailModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="bookingDetailBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" data-close-modal="bookingDetailModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Universiti Malaysia Terengganu</span>
+      <span>Computer Laboratory Management System</span>
+    </div>
+  </footer>
+</body>
+</html>

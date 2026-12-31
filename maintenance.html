@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maintenance &amp; Guidelines | UMT CLMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/booking.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/booking.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo-wrap"><img src="images/UMT-logo.png" alt="Universiti Malaysia Terengganu logo"></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong class="brand-title">UMT <span class="brand-accent">CLMS</span></strong>
+          <small class="brand-sub">Computer Laboratory Management System</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="labs.html">Laboratories</a>
+        <a href="booking.html">Booking</a>
+        <a href="maintenance.html" class="active">Maintenance</a>
+        <a href="login.html">Login / Register</a>
+      </nav>
+      <div class="header-actions">
+        <span class="user-pill">Guest</span>
+       <a class="profile-link" href="login.html" title="Account Login"><img src="images/icon.jpg" alt="Profile"></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Maintenance &amp; Guidelines</h1>
+      <p>Review responsible laboratory use and report equipment faults to staff.</p>
+    </div>
+
+    <div class="split-grid">
+      <section class="card stack">
+        <h2>Laboratory rules &amp; guidelines</h2>
+
+        <div class="rule-card qr-card">
+          <div class="qr-graphic" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="22" height="22" rx="3" stroke="#1d4ed8" stroke-width="5"/>
+              <rect x="11" y="11" width="8" height="8" fill="#1d4ed8"/>
+              <rect x="38" y="4" width="22" height="22" rx="3" stroke="#1d4ed8" stroke-width="5"/>
+              <rect x="45" y="11" width="8" height="8" fill="#1d4ed8"/>
+              <rect x="4" y="38" width="22" height="22" rx="3" stroke="#1d4ed8" stroke-width="5"/>
+              <rect x="11" y="45" width="8" height="8" fill="#1d4ed8"/>
+              <rect x="38" y="38" width="7" height="7" fill="#0f172a"/>
+              <rect x="50" y="38" width="10" height="7" fill="#2563eb"/>
+              <rect x="38" y="50" width="10" height="10" fill="#2563eb"/>
+              <rect x="53" y="50" width="7" height="10" fill="#0f172a"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Scan the laboratory QR code</h3>
+            <ol>
+              <li>Scan the code near your workstation.</li>
+              <li>Confirm the laboratory and computer ID.</li>
+              <li>Use these details when booking or reporting a fault.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="rule-card">
+          <h3>Food &amp; drink</h3>
+          <p>Food and drinks are not permitted near computer equipment. Keep liquids outside the workstation area.</p>
+        </div>
+
+        <div class="rule-card">
+          <h3>Personal belongings</h3>
+          <p>Keep bags and personal items clear of walkways and equipment. Take belongings with you when leaving.</p>
+        </div>
+
+        <div class="rule-card">
+          <h3>Responsible computer use</h3>
+          <p>Use computers for academic work, handle equipment carefully, and log out when your session ends.</p>
+        </div>
+      </section>
+
+      <div class="stack">
+        <section class="card">
+          <h2>Report a maintenance issue</h2>
+          <form id="maintenanceForm" class="stack" style="margin-top: 1rem;">
+            <div class="row-2">
+              <div class="form-group">
+                <label for="maintenanceLab">Laboratory</label>
+                <select id="maintenanceLab" required><option value="">Select a laboratory</option></select>
+              </div>
+              <div class="form-group">
+                <label for="computerId">Computer ID</label>
+                <input type="text" id="computerId" placeholder="e.g. PC-04" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="faultType">Fault Type</label>
+              <select id="faultType" required>
+                <option value="">Select fault type</option>
+                <option value="Network">Network</option>
+                <option value="Hardware">Hardware</option>
+                <option value="Software">Software</option>
+                <option value="Display">Display</option>
+                <option value="Keyboard">Keyboard</option>
+                <option value="Power">Power</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="faultDescription">Description</label>
+              <textarea id="faultDescription" rows="3" placeholder="Describe the problem and any error message" required></textarea>
+            </div>
+
+            <p id="maintenanceMessage" class="form-message" role="status"></p>
+            <div>
+              <button class="btn btn-primary" type="submit">Submit Report</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header" style="margin-bottom:0.85rem;">
+            <div>
+              <h2>Report tracking</h2>
+              <p>Follow the progress of reports submitted to staff.</p>
+            </div>
+          </div>
+          <div class="track-list" id="maintenanceList"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Universiti Malaysia Terengganu</span>
+      <span>Computer Laboratory Management System</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | UMT CLMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo-wrap"><img src="images/UMT-logo.png" alt="Universiti Malaysia Terengganu logo"></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong class="brand-title">UMT <span class="brand-accent">CLMS</span></strong>
+          <small class="brand-sub">Computer Laboratory Management System</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="labs.html">Laboratories</a>
+        <a href="booking.html">Booking</a>
+        <a href="maintenance.html">Maintenance</a>
+        <a href="login.html">Login / Register</a>
+      </nav>
+      <div class="header-actions">
+        <span class="user-pill">Staff</span>
+        <a class="profile-link" href="admin-dashboard.html" title="Staff Workspace"><img src="images/icon.jpg" alt="Profile"></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-container">
+    <div class="admin-shell">
+      <aside class="card admin-sidebar">
+        <div class="sidebar-heading">
+          <p class="eyebrow">ADMINISTRATION</p>
+          <h2>Staff workspace</h2>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Admin workspace menu">
+          <a href="admin-dashboard.html" class="active">Admin Dashboard</a>
+          <a href="admin-users.html">Manage Users</a>
+          <a href="admin-bookings.html">Manage Bookings</a>
+          <a href="admin-labs.html">Manage Laboratories &amp; Computers</a>
+          <a href="admin-reports.html">Manage Maintenance Reports</a>
+        </nav>
+      </aside>
+
+      <div class="admin-content">
+        <div class="page-header" style="margin-bottom:1.25rem;">
+          <h1>Admin Dashboard</h1>
+          <p>Overview of laboratories, bookings, and maintenance activity.</p>
+        </div>
+
+        <section class="kpi-grid">
+          <article class="card kpi-card">
+            <span class="kpi-label">Total Laboratories</span>
+            <p class="kpi-value" id="totalLabs">7</p>
+            <span class="kpi-sub">Registered FSKM spaces</span>
+          </article>
+          <article class="card kpi-card accent-blue">
+            <span class="kpi-label">Total Computer Capacity</span>
+            <p class="kpi-value" id="totalCapacity">250–305</p>
+            <span class="kpi-sub" id="capacitySub">Computers across all 7 labs</span>
+          </article>
+          <article class="card kpi-card accent-amber">
+            <span class="kpi-label">Pending Bookings</span>
+            <p class="kpi-value" id="pendingBookings">0</p>
+            <span class="kpi-sub">Awaiting staff review</span>
+          </article>
+          <article class="card kpi-card accent-rose">
+            <span class="kpi-label">Open Fault Reports</span>
+            <p class="kpi-value" id="openReports">0</p>
+            <span class="kpi-sub">Awaiting resolution</span>
+          </article>
+        </section>
+
+        <div class="dashboard-mid-grid">
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2>Laboratory capacity overview</h2>
+                <p>Computer capacity ranges for all 7 FSKM laboratories</p>
+              </div>
+            </div>
+            <div class="capacity-list" id="capacityList"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2>Recent activities</h2>
+                <p>Live activity from the staff workspace</p>
+              </div>
+            </div>
+            <div class="activity-list" id="activityList"></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>Quick access</h2>
+              <p>Open a management area to review or update records.</p>
+            </div>
+          </div>
+          <div class="admin-quick-grid">
+            <a href="admin-users.html" class="admin-quick-item">
+              <strong>Manage Users</strong>
+              <p>Accounts, roles, and access</p>
+              <span>Open section &rarr;</span>
+            </a>
+            <a href="admin-bookings.html" class="admin-quick-item">
+              <strong>Manage Bookings</strong>
+              <p>Review reservation requests</p>
+              <span>Open section &rarr;</span>
+            </a>
+            <a href="admin-labs.html" class="admin-quick-item">
+              <strong>Laboratories &amp; Computers</strong>
+              <p>Maintain rooms and equipment</p>
+              <span>Open section &rarr;</span>
+            </a>
+            <a href="admin-reports.html" class="admin-quick-item">
+              <strong>Maintenance Reports</strong>
+              <p>Track open faults and progress</p>
+              <span>Open section &rarr;</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Universiti Malaysia Terengganu</span>
+      <span>Computer Laboratory Management System</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratories &amp; Computer Availability | UMT CLMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/directory.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/directory.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo-wrap"><img src="images/UMT-logo.png" alt="Universiti Malaysia Terengganu logo"></span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong class="brand-title">UMT <span class="brand-accent">CLMS</span></strong>
+          <small class="brand-sub">Computer Laboratory Management System</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="labs.html" class="active">Laboratories</a>
+        <a href="booking.html">Booking</a>
+        <a href="maintenance.html">Maintenance</a>
+        <a href="login.html">Login / Register</a>
+      </nav>
+      <div class="header-actions">
+        <span class="user-pill">Guest</span>
+       <a class="profile-link" href="login.html" title="Account Login"><img src="images/icon.jpg" alt="Profile"></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Laboratories &amp; Computer Availability</h1>
+      <p>Browse the 7 FSKM computer laboratories and check the availability of individual computers.</p>
+    </div>
+
+    <section class="card filter-card" aria-label="Laboratory filters">
+      <div class="filter-field grow">
+        <label for="labSearch">Search by laboratory name</label>
+        <input type="search" id="labSearch" placeholder="e.g. Computer Laboratory 1">
+      </div>
+      <div class="filter-field">
+        <label for="labFilter">Filter by laboratory</label>
+        <select id="labFilter"><option value="">All laboratories</option></select>
+      </div>
+      <div class="filter-field">
+        <label for="statusFilter">Filter by computer status</label>
+        <select id="statusFilter">
+          <option value="">All statuses</option>
+          <option value="Available">Available</option>
+          <option value="Occupied">Occupied</option>
+          <option value="Under Maintenance">Under Maintenance</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" id="applyFilters" type="button">Apply filters</button>
+    </section>
+
+    <div class="section-title-row">
+      <h2>Laboratory directory</h2>
+      <span class="muted" id="labCountText">7 laboratories · Sample locations and facilities</span>
+    </div>
+    <section class="lab-grid" id="labGrid" aria-live="polite"></section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2>Computer availability</h2>
+        </div>
+        <span class="muted" id="pcCountText">Sample computer records</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Computer ID</th>
+              <th>Laboratory</th>
+              <th>Computer Status</th>
+            </tr>
+          </thead>
+          <tbody id="computerTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="labDetailModal" role="dialog" aria-modal="true" aria-labelledby="labModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="labModalTitle">Laboratory Details</h2>
+        <button class="icon-close" type="button" data-close-modal="labDetailModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="labModalBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" type="button" data-close-modal="labDetailModal">Close</button>
+        <a class="btn btn-primary" href="booking.html">Book this Laboratory</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; 2026 Universiti Malaysia Terengganu</span>
+      <span>Computer Laboratory Management System</span>
+    </div>
+  </footer>
+</body>
+</html>
